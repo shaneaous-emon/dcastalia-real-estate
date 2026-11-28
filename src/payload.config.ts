@@ -1,0 +1,69 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { resendAdapter } from '@payloadcms/email-resend'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
+import path from 'path'
+import { buildConfig } from 'payload'
+import sharp from 'sharp'
+import { fileURLToPath } from 'url'
+
+import { Clients } from './collections/Clients'
+import { Leads } from './collections/Leads'
+import { Media } from './collections/Media'
+import { Testimonials } from './collections/Testimonials'
+import { Users } from './collections/Users'
+import { Works } from './collections/Works'
+import { PageContent } from './globals/PageContent'
+import { SiteSettings } from './globals/SiteSettings'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || ''
+
+export default buildConfig({
+  serverURL,
+  admin: {
+    user: Users.slug,
+    avatar: 'default',
+    importMap: { baseDir: path.resolve(dirname) },
+    meta: {
+      titleSuffix: ' · Dcastalia Real Estate',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/dcastalia-icon.svg' }],
+    },
+    components: {
+      graphics: {
+        Logo: '@/components/admin/Logo#Logo',
+        Icon: '@/components/admin/Icon#Icon',
+      },
+      beforeDashboard: ['@/components/admin/Welcome#Welcome'],
+    },
+  },
+  collections: [Clients, Works, Testimonials, Leads, Media, Users],
+  globals: [PageContent, SiteSettings],
+  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URL || '' },
+    // Local dev pushes schema automatically; production uses migrations (see /src/migrations)
+    push: process.env.NODE_ENV !== 'production',
+    migrationDir: path.resolve(dirname, 'migrations'),
+  }),
+  email: process.env.RESEND_API_KEY
+    ? resendAdapter({
+        apiKey: process.env.RESEND_API_KEY,
+        defaultFromAddress: process.env.EMAIL_FROM || 'onboarding@resend.dev',
+        defaultFromName: 'Dcastalia Real Estate',
+      })
+    : undefined,
+  sharp,
+  plugins: [
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN || '',
+      clientUploads: true,
+    }),
+  ],
+})
