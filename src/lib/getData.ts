@@ -23,7 +23,7 @@ export const getPageData = cache(async () => {
     payload.findGlobal({ slug: 'page-content', depth: 1 }) as Promise<PageContent>,
     payload.findGlobal({ slug: 'site-settings', depth: 1 }) as Promise<SiteSetting>,
     payload.find({ collection: 'clients', where: { published: { equals: true } }, sort: '_order', limit: 1000, depth: 1, pagination: false }),
-    payload.find({ collection: 'works', where: { published: { equals: true } }, sort: '_order', limit: 12, depth: 1, pagination: false }),
+    payload.find({ collection: 'works', where: { published: { equals: true } }, sort: '_order', limit: 50, depth: 1, pagination: false }),
     payload.find({ collection: 'testimonials', where: { published: { equals: true } }, sort: '_order', limit: 24, depth: 0, pagination: false }),
   ])
   return {

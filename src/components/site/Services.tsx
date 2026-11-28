@@ -1,5 +1,6 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { EASE, gsap, prefersReducedMotion } from '../../lib/motion'
 
 type Group = { id?: string | null; title: string; items?: { id?: string | null; text: string }[] | null }
 
@@ -13,10 +14,33 @@ const ICONS = [
 ]
 
 export function Services({ title, subtitle, groups }: { title: string; subtitle?: string | null; groups: Group[] }) {
-  const [open, setOpen] = useState(0)
+  const [open, setOpen] = useState(1)
+  const root = useRef<HTMLElement>(null)
   const heading = title.split('\n')
+
+  useEffect(() => {
+    const el = root.current
+    if (!el || prefersReducedMotion() || !window.matchMedia('(min-width: 768px)').matches) return
+    const grid = el.querySelector<HTMLElement>('.services__grid')
+    if (!grid) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return
+        io.disconnect()
+        gsap.fromTo(
+          el.querySelectorAll('.svc'),
+          { y: 24, opacity: 0.01 },
+          { y: 0, opacity: 1, duration: 1.0, ease: EASE, stagger: 0.11 },
+        )
+      },
+      { rootMargin: '0px 0px -6% 0px' },
+    )
+    io.observe(grid)
+    return () => io.disconnect()
+  }, [])
+
   return (
-    <section id="services" className="section section--dark services">
+    <section id="services" className="section section--dark services" ref={root}>
       <div className="wrap">
         <header className="section-head">
           <h2 className="section-title">
@@ -33,7 +57,7 @@ export function Services({ title, subtitle, groups }: { title: string; subtitle?
                 <h3 className="svc__title">
                   <button type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(isOpen ? -1 : i)}>
                     <span>{g.title}</span>
-                    <svg className="svc__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
+                    <svg className="svc__icon" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
                       {ICONS[i % ICONS.length]}
                     </svg>
                     <span className="svc__plus" aria-hidden="true" />

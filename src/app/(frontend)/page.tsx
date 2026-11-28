@@ -58,11 +58,16 @@ export default async function Page() {
         />
         <Marquee
           title={c.marqueeTitle || 'Trusted by 150+ real estate brands'}
+          speed={c.marqueeSpeed}
           items={clients.filter((x) => x.inMarquee).map((x) => ({ id: x.id, name: x.name, logo: img(x.logo) }))}
         />
         <Works
           title={c.workTitle || ''}
           subtitle={c.workSubtitle}
+          desktopInitial={c.worksDesktopInitial}
+          mobileInitial={c.worksMobileInitial}
+          mobileLayout={c.worksMobileLayout === 'slider' ? 'slider' : 'stack'}
+          moreLabel={c.worksMoreLabel}
           items={works.map((w) => ({ id: w.id, name: w.name, description: w.description, url: w.url, linkType: w.linkType, thumb: img(w.thumbnail, 'card') }))}
         />
         <Services title={c.servicesTitle || ''} subtitle={c.servicesSubtitle} groups={c.serviceGroups || []} />
@@ -70,6 +75,7 @@ export default async function Page() {
           title={c.clientsTitle || ''}
           subtitle={c.clientsSubtitle}
           initial={c.clientsInitial || 16}
+          mobileInitial={c.clientsMobileInitial}
           moreLabel={c.clientsMoreLabel || 'Show all brands'}
           clients={clients.map((x) => ({
             id: x.id, name: x.name, logo: img(x.logo), liveUrl: x.liveUrl, caseStudyUrl: x.caseStudyUrl, behanceUrl: x.behanceUrl, archived: x.archived,

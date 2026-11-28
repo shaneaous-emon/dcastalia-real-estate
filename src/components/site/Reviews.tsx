@@ -1,5 +1,6 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { EASE, gsap, prefersReducedMotion } from '../../lib/motion'
 import { Arrow } from './Arrow'
 
 type Rating = { id?: string | null; value?: string | null; title: string; note?: string | null; showStars?: boolean | null }
@@ -31,6 +32,7 @@ export function Reviews({ title, ratings, quotes, linkLabel, linkUrl }: {
   linkLabel?: string | null
   linkUrl?: string | null
 }) {
+  const root = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const [canPrev, setCanPrev] = useState(false)
@@ -49,13 +51,65 @@ export function Reviews({ title, ratings, quotes, linkLabel, linkUrl }: {
   useEffect(() => {
     update()
     const t = track.current
-    t?.addEventListener('scroll', update, { passive: true })
+    if (!t) return
+    t.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
+
+    // Mouse drag-to-scroll for testimonials track
+    let down = false
+    let startX = 0
+    let startLeft = 0
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      down = true
+      startX = e.clientX
+      startLeft = t.scrollLeft
+      t.classList.add('is-dragging')
+    }
+    const onMove = (e: PointerEvent) => {
+      if (!down) return
+      t.scrollLeft = startLeft - (e.clientX - startX)
+    }
+    const onUp = () => {
+      down = false
+      t.classList.remove('is-dragging')
+    }
+    t.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+
     return () => {
-      t?.removeEventListener('scroll', update)
+      t.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
+      t.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
     }
   }, [update])
+
+  useEffect(() => {
+    const el = root.current
+    if (!el || prefersReducedMotion()) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return
+        io.disconnect()
+        gsap.fromTo(
+          el.querySelectorAll('.rating'),
+          { y: 16, opacity: 0.01 },
+          { y: 0, opacity: 1, duration: 0.85, ease: EASE, stagger: 0.07 },
+        )
+        gsap.fromTo(
+          el.querySelectorAll('.quote'),
+          { y: 20, opacity: 0.01 },
+          { y: 0, opacity: 1, duration: 0.9, ease: EASE, stagger: 0.09, delay: 0.12 },
+        )
+      },
+      { rootMargin: '0px 0px -6% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   const go = (dir: number) => {
     const t = track.current
@@ -72,7 +126,7 @@ export function Reviews({ title, ratings, quotes, linkLabel, linkUrl }: {
 
   const heading = title.split('\n')
   return (
-    <section id="reviews" className="section reviews">
+    <section id="reviews" className="section reviews" ref={root}>
       <div className="wrap">
         <header className="section-head reviews__head">
           <h2 className="section-title">

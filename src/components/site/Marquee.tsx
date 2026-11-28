@@ -1,12 +1,17 @@
+import type { CSSProperties } from 'react'
 import type { Img } from '../../lib/getData'
 import { ClientLogo } from './ClientLogo'
 
 type Item = { id: number | string; name: string; logo: Img }
 
-function Row({ items, dir }: { items: Item[]; dir: 'left' | 'right' }) {
-  // The list is rendered twice so the loop is seamless; the copy is hidden from assistive tech.
+function Row({ items, dir, speed }: { items: Item[]; dir: 'left' | 'right'; speed: number }) {
+  const style = {
+    '--dur': `${speed}s`,
+    '--dur-mobile': `${Math.max(18, Math.round(speed * 0.75))}s`,
+  } as CSSProperties
+
   return (
-    <div className={`marquee__row marquee__row--${dir}`}>
+    <div className={`marquee__row marquee__row--${dir}`} style={style}>
       <div className="marquee__track">
         {[0, 1].map((copy) => (
           <ul key={copy} className="marquee__list" aria-hidden={copy === 1 || undefined}>
@@ -22,16 +27,17 @@ function Row({ items, dir }: { items: Item[]; dir: 'left' | 'right' }) {
   )
 }
 
-export function Marquee({ title, items }: { title: string; items: Item[] }) {
+export function Marquee({ title, items, speed = 40 }: { title: string; items: Item[]; speed?: number | null }) {
   if (!items.length) return null
+  const dur = Math.min(90, Math.max(15, speed || 40))
   const half = Math.ceil(items.length / 2)
   const a = items.slice(0, half)
   const b = items.slice(half)
   return (
     <section className="marquee" aria-label={title}>
       <p className="marquee__title wrap">{title}</p>
-      <Row items={a} dir="left" />
-      {b.length > 0 && <Row items={b} dir="right" />}
+      <Row items={a} dir="left" speed={dur} />
+      {b.length > 0 && <Row items={b} dir="right" speed={dur} />}
     </section>
   )
 }

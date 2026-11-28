@@ -15,22 +15,56 @@ export function Hero({ title, subtitle, stats }: { title: string; subtitle?: str
     const el = root.current
     if (!el || prefersReducedMotion()) return
     const ctx = gsap.context(() => {
-      const art = el.querySelectorAll<SVGLineElement>('.art-line')
-      gsap.set(art, { strokeDasharray: 1, strokeDashoffset: 1 })
-      gsap.to(art, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: { amount: 0.9, from: 'start' }, delay: 0.15 })
+      const ground = el.querySelectorAll<SVGLineElement>('.art-ground')
+      const frames = el.querySelectorAll<SVGLineElement>('.art-frame')
+      const details = el.querySelectorAll<SVGLineElement>('.art-detail')
+      const crane = el.querySelectorAll<SVGLineElement>('.art-crane')
+      const hook = el.querySelectorAll<SVGLineElement>('.art-hook')
+      const allLines = el.querySelectorAll<SVGLineElement>('.art-line')
 
-      if (window.matchMedia('(min-width: 768px)').matches) {
-        gsap.from('.hero__line > span', { yPercent: 110, duration: 1.1, ease: EASE, stagger: 0.12, delay: 0.1 })
-      } else {
-        gsap.from('.hero__line > span', { y: 14, duration: 0.9, ease: EASE, stagger: 0.1 })
-      }
-      gsap.from('.hero__sub', { y: 16, opacity: 0, duration: 1, ease: EASE, delay: 0.45 })
+      // Architectural blueprint draw sequence: calm, deliberate, layered.
+      gsap.set(allLines, { strokeDasharray: 1.04, strokeDashoffset: 1.04 })
+      const artTl = gsap.timeline({ delay: 0.15 })
+      artTl
+        .to(ground, { strokeDashoffset: 0, duration: 1.35, ease: EASE, stagger: 0.1 }, 0)
+        .to(frames, { strokeDashoffset: 0, duration: 1.55, ease: EASE, stagger: { amount: 0.55, from: 'start' } }, 0.25)
+        .to(details, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', stagger: { amount: 1.1, from: 'start' } }, 0.65)
+        .to(crane, { strokeDashoffset: 0, duration: 1.5, ease: EASE, stagger: { amount: 0.85, from: 'start' } }, 1.05)
+        .to(hook, { strokeDashoffset: 0, duration: 1.15, ease: EASE, stagger: 0.08 }, 1.75)
+
+      // Subtle living motion on the suspended crane hook after it finishes drawing.
+      gsap.to('.art-hook-group', {
+        y: 5,
+        duration: 4.2,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
+        delay: 2.9,
+      })
+
+      // Subtle scroll-linked architectural parallax depth on desktop.
+      const mm = gsap.matchMedia()
+      mm.add('(min-width: 768px)', () => {
+        gsap.to('.hero__art', {
+          y: 56,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: 1.1 },
+        })
+        gsap.from('.hero__line > span', { yPercent: 110, duration: 1.15, ease: EASE, stagger: 0.12, delay: 0.12 })
+      })
+      mm.add('(max-width: 767px)', () => {
+        // Never hide H1 with opacity: 0 on mobile (protects LCP).
+        gsap.from('.hero__line > span', { y: 12, duration: 0.9, ease: EASE, stagger: 0.1 })
+      })
+
+      gsap.from('.hero__sub', { y: 16, opacity: 0, duration: 1.05, ease: EASE, delay: 0.42 })
 
       const nums = el.querySelectorAll<HTMLElement>('[data-count]')
       nums.forEach((n) => (n.textContent = '0'))
       gsap.set('.stat__rule', { scaleX: 0, transformOrigin: '0 50%' })
       gsap.timeline({ scrollTrigger: { trigger: '.hero__stats', start: 'top 92%', once: true } })
-        .to('.stat__rule', { scaleX: 1, duration: 1.1, ease: EASE, stagger: 0.15 }, 0)
+        .to('.stat__rule', { scaleX: 1, duration: 1.15, ease: EASE, stagger: 0.15 }, 0)
+        .from('.stat__text', { y: 10, opacity: 0, duration: 0.9, ease: EASE, stagger: 0.14 }, 0.15)
         .add(() => {
           nums.forEach((n) => {
             const to = Number(n.dataset.count || 0)
