@@ -51,7 +51,8 @@
       "sharp",
       "esbuild",
       "unrs-resolver",
-      "@embedded-postgres/linux-x64"
+      "@embedded-postgres/linux-x64",
+      "@embedded-postgres/windows-x64"
     ]
   }
 }
