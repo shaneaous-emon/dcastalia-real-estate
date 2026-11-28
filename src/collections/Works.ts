@@ -9,8 +9,11 @@ export const Works: CollectionConfig = {
   admin: {
     group: 'Content',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'thumbnail', 'linkType', 'published'],
-    description: 'The featured projects in "Digital flagships". Six look best. Drag to reorder.',
+    defaultColumns: ['name', 'thumbnail', 'linkType', 'url', 'published'],
+    listSearchableFields: ['name', 'description'],
+    pagination: { defaultLimit: 25, limits: [10, 25, 50] },
+    description: 'Featured projects in "Digital flagships". Drag rows by the handle to change the live serial order.',
+    components: { beforeListTable: ['@/components/admin/WorksTools#WorksTools'] },
   },
   access: { read: publishedOrLoggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },

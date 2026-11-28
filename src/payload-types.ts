@@ -163,7 +163,6 @@ export interface Client {
 export interface Media {
   id: number;
   alt?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -203,7 +202,7 @@ export interface Media {
   };
 }
 /**
- * The featured projects in "Digital flagships". Six look best. Drag to reorder.
+ * Featured projects in "Digital flagships". Drag rows by the handle to change the live serial order.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "works".
@@ -461,7 +460,6 @@ export interface LeadsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -599,10 +597,27 @@ export interface PageContent {
     | null;
   marqueeTitle?: string | null;
   /**
+   * Lower is faster. Default is 40s on desktop (30s on mobile).
+   */
+  marqueeSpeed?: number | null;
+  /**
    * Press Enter where the line should break on desktop.
    */
   workTitle?: string | null;
   workSubtitle?: string | null;
+  /**
+   * How many projects appear before "Load more" on desktop (e.g. 6 or 8).
+   */
+  worksDesktopInitial?: number | null;
+  /**
+   * How many projects appear initially on mobile in stacked mode (e.g. 4).
+   */
+  worksMobileInitial?: number | null;
+  /**
+   * Switch between vertical stack with Load more or horizontal drag-to-scroll on mobile.
+   */
+  worksMobileLayout?: ('stack' | 'slider') | null;
+  worksMoreLabel?: string | null;
   /**
    * Press Enter where the line should break on desktop.
    */
@@ -626,6 +641,7 @@ export interface PageContent {
   clientsTitle?: string | null;
   clientsSubtitle?: string | null;
   clientsInitial?: number | null;
+  clientsMobileInitial?: number | null;
   clientsMoreLabel?: string | null;
   /**
    * Press Enter where the line should break on desktop.
@@ -708,8 +724,13 @@ export interface PageContentSelect<T extends boolean = true> {
         id?: T;
       };
   marqueeTitle?: T;
+  marqueeSpeed?: T;
   workTitle?: T;
   workSubtitle?: T;
+  worksDesktopInitial?: T;
+  worksMobileInitial?: T;
+  worksMobileLayout?: T;
+  worksMoreLabel?: T;
   servicesTitle?: T;
   servicesSubtitle?: T;
   serviceGroups?:
@@ -727,6 +748,7 @@ export interface PageContentSelect<T extends boolean = true> {
   clientsTitle?: T;
   clientsSubtitle?: T;
   clientsInitial?: T;
+  clientsMobileInitial?: T;
   clientsMoreLabel?: T;
   reviewsTitle?: T;
   ratings?:

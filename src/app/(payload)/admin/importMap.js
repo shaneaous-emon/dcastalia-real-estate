@@ -1,4 +1,5 @@
 import { ClientTools as ClientTools_5387057d243ad003414106497965c6e5 } from '@/components/admin/ClientTools'
+import { WorksTools as WorksTools_a62316da07dedaedf97b09c33e722322 } from '@/components/admin/WorksTools'
 import { MarqueeHint as MarqueeHint_a39437873ba34ac20671cf01dc3ab2e4 } from '@/components/admin/Hint'
 import { Icon as Icon_534076e2c753ea5d539a54b05f456b1b } from '@/components/admin/Icon'
 import { Logo as Logo_a44df17d0fc3dcd873dae43dc3bf66bd } from '@/components/admin/Logo'
@@ -9,6 +10,7 @@ import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e
 /** @type import('payload').ImportMap */
 export const importMap = {
   "@/components/admin/ClientTools#ClientTools": ClientTools_5387057d243ad003414106497965c6e5,
+  "@/components/admin/WorksTools#WorksTools": WorksTools_a62316da07dedaedf97b09c33e722322,
   "@/components/admin/Hint#MarqueeHint": MarqueeHint_a39437873ba34ac20671cf01dc3ab2e4,
   "@/components/admin/Icon#Icon": Icon_534076e2c753ea5d539a54b05f456b1b,
   "@/components/admin/Logo#Logo": Logo_a44df17d0fc3dcd873dae43dc3bf66bd,

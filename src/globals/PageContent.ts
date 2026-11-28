@@ -51,6 +51,15 @@ export const PageContent: GlobalConfig = {
           label: 'Logo marquee',
           fields: [
             { name: 'marqueeTitle', type: 'text', defaultValue: 'Trusted by 150+ real estate brands' },
+            {
+              name: 'marqueeSpeed',
+              label: 'Scroll speed (seconds per loop)',
+              type: 'number',
+              defaultValue: 40,
+              min: 15,
+              max: 90,
+              admin: { description: 'Lower is faster. Default is 40s on desktop (30s on mobile).' },
+            },
             { name: 'marqueeNote', type: 'ui', admin: { components: { Field: '@/components/admin/Hint#MarqueeHint' } } },
           ],
         },
@@ -59,6 +68,51 @@ export const PageContent: GlobalConfig = {
           fields: [
             heading('workTitle', 'Heading', 'Digital flagships\nbuilt for real estate.'),
             { name: 'workSubtitle', type: 'textarea', defaultValue: 'A look at recent engagements spanning luxury residential websites, interactive maps, and integrated buyer platforms.' },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'worksDesktopInitial',
+                  label: 'Projects shown initially (Desktop)',
+                  type: 'number',
+                  defaultValue: 6,
+                  min: 2,
+                  max: 24,
+                  admin: { description: 'How many projects appear before "Load more" on desktop (e.g. 6 or 8).' },
+                },
+                {
+                  name: 'worksMobileInitial',
+                  label: 'Projects shown initially (Mobile)',
+                  type: 'number',
+                  defaultValue: 4,
+                  min: 1,
+                  max: 24,
+                  admin: { description: 'How many projects appear initially on mobile in stacked mode (e.g. 4).' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'worksMobileLayout',
+                  label: 'Mobile layout mode',
+                  type: 'select',
+                  defaultValue: 'stack',
+                  options: [
+                    { label: 'Stacked list with "Load more" (like desktop)', value: 'stack' },
+                    { label: 'Horizontal drag-to-scroll slider', value: 'slider' },
+                  ],
+                  admin: { description: 'Switch between vertical stack with Load more or horizontal drag-to-scroll on mobile.' },
+                },
+                {
+                  name: 'worksMoreLabel',
+                  label: '"Load more" button text',
+                  type: 'text',
+                  defaultValue: 'Show more projects',
+                },
+              ],
+            },
           ],
         },
         {
@@ -87,7 +141,13 @@ export const PageContent: GlobalConfig = {
           fields: [
             heading('clientsTitle', 'Heading', '150+ real estate brands\n& counting.'),
             { name: 'clientsSubtitle', type: 'text', defaultValue: 'Tap a brand to visit its live site or read the case study.' },
-            { name: 'clientsInitial', type: 'number', label: 'Cards shown before "Show all"', defaultValue: 16, min: 4 },
+            {
+              type: 'row',
+              fields: [
+                { name: 'clientsInitial', type: 'number', label: 'Cards shown initially (Desktop)', defaultValue: 16, min: 4, max: 100 },
+                { name: 'clientsMobileInitial', type: 'number', label: 'Cards shown initially (Mobile)', defaultValue: 10, min: 4, max: 50 },
+              ],
+            },
             { name: 'clientsMoreLabel', type: 'text', defaultValue: 'Show all 150+ brands' },
           ],
         },
@@ -117,7 +177,7 @@ export const PageContent: GlobalConfig = {
             },
             { type: 'row', fields: [
               { name: 'reviewsLinkLabel', type: 'text', defaultValue: 'Read all reviews on Clutch' },
-              { name: 'reviewsLinkUrl', type: 'text', defaultValue: '', admin: { description: 'Your Clutch profile link. Hidden when empty.' } },
+              { name: 'reviewsLinkUrl', type: 'text', defaultValue: 'https://clutch.co/profile/dcastalia-limited', admin: { description: 'Your Clutch profile link. Hidden when empty.' } },
             ] },
           ],
         },

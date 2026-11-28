@@ -27,9 +27,9 @@ export const SiteSettings: GlobalConfig = {
               name: 'socials',
               type: 'array',
               defaultValue: [
-                { label: 'LinkedIn', url: '' },
-                { label: 'Facebook', url: '' },
-                { label: 'Instagram', url: '' },
+                { label: 'LinkedIn', url: 'https://www.linkedin.com/company/dcastalia/' },
+                { label: 'Facebook', url: 'https://www.facebook.com/Dcastalia' },
+                { label: 'Instagram', url: 'https://www.instagram.com/dcastalia.ltd/' },
                 { label: 'Behance', url: 'https://www.behance.net/dcastalia' },
               ],
               fields: [{ type: 'row', fields: [{ name: 'label', type: 'text', required: true }, { name: 'url', type: 'text', admin: { description: 'Empty links are hidden.' } }] }],

@@ -6,14 +6,38 @@ export type ClientLinkFields = {
   archived?: boolean | null
 }
 
+export type CopyMode = 'best' | 'live' | 'case' | 'all' | 'names'
+
 /** Best single link for sharing: live site, then case study, then Behance. */
 export function bestLink(c: ClientLinkFields): string | null {
   if (c.liveUrl && !c.archived) return c.liveUrl
   return c.caseStudyUrl || c.behanceUrl || null
 }
 
-/** Numbered list ready to paste into WhatsApp. */
-export function whatsappList(clients: ClientLinkFields[]): string {
+/** Numbered list ready to paste into WhatsApp, email, or proposals. */
+export function whatsappList(clients: ClientLinkFields[], mode: CopyMode = 'best'): string {
+  if (mode === 'live') {
+    const filtered = clients.filter((c) => !c.archived && c.liveUrl)
+    return filtered.map((c, i) => `${i + 1}. ${c.name} - ${c.liveUrl}`).join('\n')
+  }
+  if (mode === 'case') {
+    const filtered = clients.filter((c) => c.caseStudyUrl)
+    return filtered.map((c, i) => `${i + 1}. ${c.name} - ${c.caseStudyUrl}`).join('\n')
+  }
+  if (mode === 'names') {
+    return clients.map((c, i) => `${i + 1}. ${c.name}`).join('\n')
+  }
+  if (mode === 'all') {
+    return clients
+      .map((c, i) => {
+        const parts: string[] = []
+        if (!c.archived && c.liveUrl) parts.push(`Live: ${c.liveUrl}`)
+        if (c.caseStudyUrl) parts.push(`Case study: ${c.caseStudyUrl}`)
+        if (c.behanceUrl) parts.push(`Behance: ${c.behanceUrl}`)
+        return `${i + 1}. ${c.name}${parts.length ? ` (${parts.join(' | ')})` : ''}`
+      })
+      .join('\n')
+  }
   return clients
     .map((c, i) => {
       const link = bestLink(c)
@@ -36,7 +60,7 @@ export function parseCSV(text: string): Record<string, string>[] {
   let row: string[] = []
   let field = ''
   let q = false
-  const src = text.replace(/^﻿/, '')
+  const src = text.replace(/^\uFEFF/, '')
   for (let i = 0; i < src.length; i++) {
     const ch = src[i]
     if (q) {

@@ -2,7 +2,7 @@
 import { Button, toast } from '@payloadcms/ui'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
-import { parseCSV, slugify, toCSV, whatsappList } from '../../lib/clientLinks'
+import { type CopyMode, parseCSV, slugify, toCSV, whatsappList } from '../../lib/clientLinks'
 
 type Client = {
   id: number | string
@@ -34,15 +34,37 @@ export function ClientTools() {
   const csvInput = useRef<HTMLInputElement>(null)
   const logoInput = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState<string | null>(null)
+  const [mode, setMode] = useState<CopyMode>('best')
+  const [preview, setPreview] = useState<string | null>(null)
 
   const copyWhatsApp = async () => {
     setBusy('copy')
     try {
-      const list = whatsappList(await allClients(true))
+      const list = whatsappList(await allClients(true), mode)
+      if (!list) {
+        toast.info('No matching clients found.')
+        return
+      }
       await navigator.clipboard.writeText(list)
-      toast.success(`Copied ${list.split('\n').length} clients. Paste it into WhatsApp.`)
+      toast.success(`Copied ${list.split('\n').length} clients. Ready to paste into WhatsApp.`)
     } catch (e) {
       toast.error(`Could not copy: ${(e as Error).message}`)
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const togglePreview = async () => {
+    if (preview !== null) {
+      setPreview(null)
+      return
+    }
+    setBusy('preview')
+    try {
+      const list = whatsappList(await allClients(true), mode)
+      setPreview(list || 'No published clients match this filter.')
+    } catch (e) {
+      toast.error((e as Error).message)
     } finally {
       setBusy(null)
     }
@@ -130,24 +152,42 @@ export function ClientTools() {
         <Button buttonStyle="primary" size="small" margin={false} onClick={copyWhatsApp} disabled={!!busy}>
           {busy === 'copy' ? 'Copying…' : 'Copy for WhatsApp'}
         </Button>
-        <span className="dre-tools__note">Numbered list in the order below, each with its best link (live site, then case study, then Behance).</span>
+        <select
+          className="dre-select"
+          aria-label="Copy format"
+          value={mode}
+          onChange={(e) => { setMode(e.target.value as CopyMode); setPreview(null) }}
+        >
+          <option value="best">Best link (Live → Case study → Behance)</option>
+          <option value="live">Live websites only</option>
+          <option value="case">Case studies only</option>
+          <option value="all">All links per client</option>
+          <option value="names">Brand names only</option>
+        </select>
+        <Button buttonStyle="secondary" size="small" margin={false} onClick={togglePreview} disabled={!!busy}>
+          {preview !== null ? 'Hide preview' : 'Preview'}
+        </Button>
       </div>
+
+      {preview !== null && <pre className="dre-preview">{preview}</pre>}
+
       <div className="dre-tools__more">
         <Button buttonStyle="secondary" size="small" margin={false} onClick={() => csvInput.current?.click()} disabled={!!busy}>
           {busy === 'csv' ? 'Importing…' : 'Import CSV'}
         </Button>
         <Button buttonStyle="secondary" size="small" margin={false} onClick={() => logoInput.current?.click()} disabled={!!busy}>
-          {busy === 'logos' ? 'Uploading…' : 'Upload logos'}
+          {busy === 'logos' ? 'Uploading…' : 'Bulk upload logos'}
         </Button>
         <Button buttonStyle="subtle" size="small" margin={false} onClick={exportCSV} disabled={!!busy}>
           Download CSV
         </Button>
-        <a className="dre-tools__help" href="/admin-help/clients-template.csv" download>CSV template</a>
+        <a className="dre-tools__help" href="/admin-help/clients-template.csv" download>CSV template ↓</a>
       </div>
       <input ref={csvInput} type="file" accept=".csv,text/csv" hidden onChange={(e) => e.target.files?.[0] && importCSV(e.target.files[0])} />
       <input ref={logoInput} type="file" accept="image/*" multiple hidden onChange={(e) => e.target.files?.length && uploadLogos(e.target.files)} />
       <p className="dre-tools__hint">
-        Upload logos: select many files at once. Name each file after the client (e.g. <code>sheltech.svg</code>) and it is attached automatically.
+        <strong>Serial order:</strong> Drag rows by the handle on the left to rearrange both the live Client Wall and the WhatsApp copy list.{' '}
+        <strong>Bulk logos:</strong> Name each file after the client (e.g. <code>sheltech.svg</code>) to auto-match.
       </p>
     </div>
   )
