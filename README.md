@@ -53,7 +53,7 @@ SEED_ADMIN_EMAIL=you@dcastalia.com SEED_ADMIN_PASSWORD='...' pnpm seed
 
 Environment variables: `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `BLOB_READ_WRITE_TOKEN` (connect a Blob store), optional `RESEND_API_KEY` + `EMAIL_FROM` for enquiry emails.
 
-The build command `pnpm vercel-build` runs database migrations (`payload migrate`) before `next build`. After changing collections, create a migration locally with `pnpm payload migrate:create <name>` and commit it.
+The build command `pnpm vercel-build` runs database migrations (`payload migrate`), seeds the starter content into an empty database (first deploy only), then runs `next build`. On first visit to `/admin` Payload asks you to create the first admin user. After changing collections, create a migration locally with `pnpm payload migrate:create <name>` and commit it.
 
 ## Serving it at dcastalia.com/real-estate
 

@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=6000\" next build",
-    "vercel-build": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && pnpm build",
+    "vercel-build": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && pnpm seed && pnpm build",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",

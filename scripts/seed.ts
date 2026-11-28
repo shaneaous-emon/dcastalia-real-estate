@@ -89,6 +89,13 @@ async function main() {
     }
   }
 
+  // Content is only seeded into an empty database, so clients deleted in the admin never come back.
+  const hasContent = (await payload.count({ collection: 'clients' })).totalDocs > 0
+  if (hasContent) {
+    payload.logger.info('Database already has content, skipping content seed')
+    process.exit(0)
+  }
+
   for (const [name, file, inMarquee, archived] of CLIENTS) {
     const found = await payload.find({ collection: 'clients', where: { name: { equals: name } }, limit: 1 })
     if (found.docs.length) continue
