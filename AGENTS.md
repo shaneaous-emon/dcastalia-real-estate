@@ -114,6 +114,14 @@ _versions.md, _backups/    version log; saved content + media per version (`scri
 8. **Contact** (`#contact`, dark): phone and email, a 4-field form (Name, Phone/WhatsApp, Company, "What do you need?" select), "Send enquiry", and an "or chat on WhatsApp" text link.
 9. **Footer**: © line, address, social links (empty URLs are hidden).
 
+### Design option B (`/b`, draft, noindex)
+
+The same content from the same admin, in a different design, for the user to compare with `/`. Components in
+`src/components/site-b/`, styles in `src/app/(frontend)/b/b.css` (everything scoped under `.b`). The hero building
+takes covers from Works and logos from Clients with `inMarquee`, in admin order; its layout is `PLAN` in `HeroB.tsx`.
+If B is chosen, move its page to `/` and drop `noindex`; if not, delete the two folders. The enquiry form
+(`site/EnquiryForm.tsx`) is shared by both.
+
 ## 5. Design system (do not drift from this)
 
 - **Colours:**

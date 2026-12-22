@@ -22,6 +22,8 @@ export function logoBox(width: number, height: number, area: number, maxW: numbe
 const PRESET = {
   marquee: { area: 6200, maxW: 192, maxH: 56 },
   card: { area: 8600, maxW: 190, maxH: 76 },
+  /** Small tiles in design option B; the tile scales it with --logo-k. */
+  bay: { area: 3600, maxW: 104, maxH: 58 },
 }
 
 export function ClientLogo({
