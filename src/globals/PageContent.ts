@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { loggedIn } from '../lib/access'
+import { SERVICES_DEFAULT } from '../lib/servicesContent'
 import { revalidateGlobal } from '../lib/revalidate'
 
 const heading = (name: string, label: string, defaultValue: string) => ({
@@ -118,19 +119,17 @@ export const PageContent: GlobalConfig = {
         {
           label: 'Services',
           fields: [
-            heading('servicesTitle', 'Heading', 'One partner,\nbrand to software.'),
-            { name: 'servicesSubtitle', type: 'textarea', defaultValue: 'We help real estate developers showcase their projects, connect with buyers and landowners, and manage sales and customer service.' },
+            heading('servicesTitle', 'Heading', SERVICES_DEFAULT.title),
+            { name: 'servicesSubtitle', type: 'textarea', defaultValue: SERVICES_DEFAULT.subtitle },
             {
               name: 'serviceGroups',
               type: 'array',
               maxRows: 4,
-              defaultValue: [
-                { title: 'Brand & design', items: [{ text: 'Brand identity' }, { text: 'UI/UX design' }, { text: 'Content & copywriting' }, { text: 'Motion & visuals' }] },
-                { title: 'Websites', items: [{ text: 'Corporate websites' }, { text: 'Project & campaign pages' }, { text: 'Interactive maps & virtual tours' }, { text: 'CMS for listings & content' }] },
-                { title: 'Software & apps', items: [{ text: 'CRM & sales pipeline' }, { text: 'ERP systems' }, { text: 'Customer & landowner portals' }, { text: 'iOS & Android apps' }] },
-              ],
+              admin: { description: 'Each group is one problem a developer has, and what we build to solve it.' },
+              defaultValue: SERVICES_DEFAULT.groups,
               fields: [
-                { name: 'title', type: 'text', required: true },
+                { name: 'title', type: 'text', required: true, admin: { description: 'The outcome, in a few words.' } },
+                { name: 'problem', type: 'text', admin: { description: 'One short line naming the problem this group solves. Hidden when empty.' } },
                 { name: 'items', type: 'array', fields: [{ name: 'text', type: 'text', required: true }] },
               ],
             },

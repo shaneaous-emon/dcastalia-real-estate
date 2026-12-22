@@ -31,6 +31,13 @@ export const Clients: CollectionConfig = {
     { name: 'name', type: 'text', required: true },
     { name: 'logo', type: 'upload', relationTo: 'media', admin: { description: 'Original-colour logo. SVG or transparent PNG works best.' } },
     {
+      name: 'logoOnDark',
+      type: 'checkbox',
+      label: 'Logo is white or light (show it on a dark tile)',
+      defaultValue: false,
+      admin: { description: 'Tick this when the logo is made for dark backgrounds, so it stays visible. The logo file itself is never recoloured on the card.' },
+    },
+    {
       type: 'row',
       fields: [url('liveUrl', 'Live website'), url('caseStudyUrl', 'Case study'), url('behanceUrl', 'Behance')],
     },

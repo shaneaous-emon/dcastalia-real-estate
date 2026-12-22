@@ -9,6 +9,7 @@ export type WallClient = {
   id: number | string
   name: string
   logo: Img
+  logoOnDark?: boolean | null
   liveUrl?: string | null
   caseStudyUrl?: string | null
   behanceUrl?: string | null
@@ -118,8 +119,8 @@ export function ClientWall({
         <ul className="wall__grid">
           {clients.map((c, i) => (
             <li key={c.id} className="client" hidden={!all && i >= limit}>
-              <div className="client__logo">
-                <ClientLogo logo={c.logo} name={c.name} sizes="(min-width: 768px) 160px, 112px" />
+              <div className={`client__logo${c.logo && c.logoOnDark ? ' client__logo--dark' : ''}`}>
+                <ClientLogo logo={c.logo} name={c.name} variant="card" />
               </div>
               <div className="client__foot">
                 <p className="client__name">{c.name}</p>

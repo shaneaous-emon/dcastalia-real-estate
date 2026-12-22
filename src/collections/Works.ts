@@ -20,7 +20,7 @@ export const Works: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true },
     { name: 'description', type: 'textarea', required: true, admin: { description: 'One short line.' }, maxLength: 140 },
-    { name: 'thumbnail', type: 'upload', relationTo: 'media', required: true, admin: { description: 'Homepage screenshot, 16:10, at least 1600px wide.' } },
+    { name: 'thumbnail', type: 'upload', relationTo: 'media', required: true, admin: { description: 'Case-study style cover (a designed mockup, not a plain homepage screenshot). 4:3, at least 1600px wide.' } },
     {
       type: 'row',
       fields: [

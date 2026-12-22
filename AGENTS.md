@@ -64,13 +64,18 @@ src/
     clientLinks.ts         bestLink(), whatsappList(), CSV parse/export, slugify
     motion.ts              gsap + ScrollTrigger registration, EASE, prefersReducedMotion
     access.ts              loggedIn / publishedOrLoggedIn
-  migrations/              Postgres migrations (committed, run on every Vercel build)
+  content/
+    data.ts                starter content: clients (verified links, logo files), selected work, quotes
+    sync.ts                seedContent() for an empty DB, updateContentV11() one-off update for a live DB
+  migrations/              Postgres migrations (committed, run on every Vercel build).
+                           `*_v1_1_content.ts` is a data-only migration that calls updateContentV11()
   payload.config.ts
   payload-types.ts         GENERATED: run `pnpm generate:types` after schema changes
 scripts/
   seed.ts                  seeds starter content ONLY into an empty DB
   local-db.mjs             embedded Postgres for local dev
-seed/logos, seed/thumbs    starter assets exported from Figma
+seed/logos                 client logos (transparent PNG, trimmed to the artwork)
+seed/covers                Selected work covers, 4:3 (Dcastalia Behance covers + device mockups)
 ```
 
 ## 4. Page sections (top to bottom)
@@ -81,14 +86,17 @@ seed/logos, seed/thumbs    starter assets exported from Figma
    - Subtitle, then 3 counters (17+, 150+, 250+).
    - Background: architecture line-art SVG (`HeroArt.tsx`) that draws itself with stroke-dashoffset.
 3. **Marquee** "Trusted by 150+ real estate brands": two rows moving in opposite directions (40s; 30s on mobile). Logos are grey by default and turn original colour on hover; hovering also pauses the row. Clients appear here when `inMarquee = true`.
-4. **Selected work** (`#work`, paper `#F4F5F5`): 6 projects.
+4. **Selected work** (`#work`, paper `#F4F5F5`): 6 projects shown first, 12 in total. Thumbnails are case-study style covers (a designed mockup), never a plain homepage screenshot.
    - Desktop: two-column parallax; column B starts lower.
    - Mobile: a single stacked list in order (no slider).
-5. **Services** (`#services`, dark): 3 groups.
-   - Desktop: three columns.
+5. **Services** (`#services`, dark): 3 groups written around real estate problems, not a generic service list. Each group has a title (the outcome), a `problem` line and the list of what we build.
+   - Desktop: three columns; title, problem and list share rows (CSS subgrid) so they line up.
    - Mobile: accordion with one group open at a time.
 6. **Client wall** (`#clients`, paper):
    - Cards have a white logo box (logo in original colours), a name, and text links (Visit site / Case study / Behance). A link shows only if its URL exists.
+   - Logo size is optical, not a fixed box: `ClientLogo.tsx` sizes each logo from its aspect ratio so wide wordmarks and compact emblems carry the same visual weight (`--logo-k` scales it per breakpoint).
+   - A white/light logo gets a dark tile (`logoOnDark`); it is never recoloured on the card. In the grey marquee it joins the mono row as a dark silhouette.
+   - A client with no logo shows its name as a text wordmark.
    - "Archive" shows only when `archived = true`.
    - Shows 16 cards on desktop and 10 on mobile, then a "Show all 150+ brands" button.
 7. **Reviews** (white):
@@ -138,7 +146,7 @@ seed/logos, seed/thumbs    starter assets exported from Figma
 ## 6. Content model (admin)
 
 **Collections**
-- **Clients**: `name`, `logo` (Media), `liveUrl`, `caseStudyUrl`, `behanceUrl`, `archived`, `inMarquee`, `published`.
+- **Clients**: `name`, `logo` (Media), `logoOnDark`, `liveUrl`, `caseStudyUrl`, `behanceUrl`, `archived`, `inMarquee`, `published`.
   - `orderable: true`: rows are drag-and-drop sorted, and the page sorts by `_order`.
   - The list view has **ClientTools**:
     - **Copy for WhatsApp**: a numbered list of names, each with its best link (live, then case study, then Behance; none = name only).
@@ -222,8 +230,8 @@ A missing migration means the production build fails with `errorMissingColumn`.
 
 ## 11. Open tasks / known gaps
 
-1. **Client URLs are empty.** Fill them via admin → Clients → Import CSV (template at `/admin-help/clients-template.csv`), then add the remaining ~115 clients and their logos.
-2. **Selected work thumbnails** are placeholders from the pitch deck. Replace them with real homepage screenshots of each client site (16:12 ratio, ≥1600px wide) and fill each work's `url`.
+1. **Clients without a logo or link.** 78 clients are in (v1.1). 24 of them still show by name only: add their logos via admin → Clients → Upload logos, and links via Import CSV (template at `/admin-help/clients-template.csv`). Then add the remaining real estate clients.
+2. **Selected work covers.** Six are Dcastalia's Behance covers; six are device mockups generated from the live site (Infinity Holdings, Signature11, JCX, Sanmar, Edison, Anwar Landmark). Swap in designer-made covers when they exist (4:3, ≥1600px wide).
 3. **Clutch profile URL** (Reviews link) and LinkedIn/Facebook/Instagram URLs are empty in the admin.
 4. **Logos** are PNG exports. Swap in SVGs when available ("Upload logos" button).
 5. **Graphik webfont:** if the licence allows, add `.woff2` files to `public/fonts` and point the `@font-face` rules at them.

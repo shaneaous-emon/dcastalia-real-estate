@@ -1,16 +1,52 @@
 import Image from 'next/image'
+import type { CSSProperties } from 'react'
 import type { Img } from '../../lib/getData'
 
-export function ClientLogo({ logo, name, sizes, className }: { logo: Img; name: string; sizes: string; className?: string }) {
+/**
+ * Optical sizing: every logo gets roughly the same visual weight.
+ * A wide wordmark is allowed to run wider (and so taller) than a fixed box would let it,
+ * while a compact emblem is held back, so neither looks squashed or oversized.
+ * Sizes are unitless and multiplied by --logo-k in CSS (smaller on mobile).
+ */
+export function logoBox(width: number, height: number, area: number, maxW: number, maxH: number) {
+  const ratio = Math.min(12, Math.max(0.4, width / Math.max(1, height)))
+  let h = Math.min(maxH, Math.sqrt(area / ratio))
+  let w = h * ratio
+  if (w > maxW) {
+    w = maxW
+    h = w / ratio
+  }
+  return { w: Math.round(w * 10) / 10, h: Math.round(h * 10) / 10 }
+}
+
+const PRESET = {
+  marquee: { area: 6200, maxW: 192, maxH: 56 },
+  card: { area: 8600, maxW: 190, maxH: 76 },
+}
+
+export function ClientLogo({
+  logo,
+  name,
+  variant,
+  className,
+}: {
+  logo: Img
+  name: string
+  variant: keyof typeof PRESET
+  className?: string
+}) {
   if (!logo) return <span className={`logo-fallback ${className || ''}`}>{name}</span>
+  const p = PRESET[variant]
+  const box = logoBox(logo.width, logo.height, p.area, p.maxW, p.maxH)
   return (
     <Image
-      className={className}
+      className={`logo-img ${className || ''}`}
+      style={{ '--lw': box.w, '--lh': box.h } as CSSProperties}
       src={logo.url}
       alt={logo.alt || `${name} logo`}
       width={logo.width}
       height={logo.height}
-      sizes={sizes}
+      sizes={`${Math.ceil(box.w)}px`}
       unoptimized={logo.url.endsWith('.svg')}
     />
   )
