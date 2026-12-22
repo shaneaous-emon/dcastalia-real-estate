@@ -132,7 +132,7 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Every client on the "150+ brands" wall. Drag rows to change the order shown on the page. Links are optional: a card shows only the links you fill in.
+ * Every client on the "150+ brands" wall and the logo marquee. Drag rows by the handle to change the sequence: the page follows this order everywhere. Links are optional: a card shows only the links you fill in.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "clients".
@@ -145,10 +145,6 @@ export interface Client {
    * Original-colour logo. SVG or transparent PNG works best.
    */
   logo?: (number | null) | Media;
-  /**
-   * Tick this when the logo is made for dark backgrounds, so it stays visible. The logo file itself is never recoloured on the card.
-   */
-  logoOnDark?: boolean | null;
   liveUrl?: string | null;
   caseStudyUrl?: string | null;
   behanceUrl?: string | null;
@@ -400,7 +396,6 @@ export interface ClientsSelect<T extends boolean = true> {
   _order?: T;
   name?: T;
   logo?: T;
-  logoOnDark?: T;
   liveUrl?: T;
   caseStudyUrl?: T;
   behanceUrl?: T;
@@ -629,18 +624,11 @@ export interface PageContent {
   servicesTitle?: string | null;
   servicesSubtitle?: string | null;
   /**
-   * Each group is one problem a developer has, and what we build to solve it.
+   * Keep it short: a group name and three or four items of a few words each.
    */
   serviceGroups?:
     | {
-        /**
-         * The outcome, in a few words.
-         */
         title: string;
-        /**
-         * One short line naming the problem this group solves. Hidden when empty.
-         */
-        problem?: string | null;
         items?:
           | {
               text: string;
@@ -752,7 +740,6 @@ export interface PageContentSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
-        problem?: T;
         items?:
           | T
           | {

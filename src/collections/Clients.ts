@@ -22,7 +22,7 @@ export const Clients: CollectionConfig = {
     listSearchableFields: ['name'],
     pagination: { defaultLimit: 50, limits: [25, 50, 100, 200] },
     description:
-      'Every client on the "150+ brands" wall. Drag rows to change the order shown on the page. Links are optional: a card shows only the links you fill in.',
+      'Every client on the "150+ brands" wall and the logo marquee. Drag rows by the handle to change the sequence: the page follows this order everywhere. Links are optional: a card shows only the links you fill in.',
     components: { beforeListTable: ['@/components/admin/ClientTools#ClientTools'] },
   },
   access: { read: publishedOrLoggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
@@ -30,13 +30,6 @@ export const Clients: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true },
     { name: 'logo', type: 'upload', relationTo: 'media', admin: { description: 'Original-colour logo. SVG or transparent PNG works best.' } },
-    {
-      name: 'logoOnDark',
-      type: 'checkbox',
-      label: 'Logo is white or light (show it on a dark tile)',
-      defaultValue: false,
-      admin: { description: 'Tick this when the logo is made for dark backgrounds, so it stays visible. The logo file itself is never recoloured on the card.' },
-    },
     {
       type: 'row',
       fields: [url('liveUrl', 'Live website'), url('caseStudyUrl', 'Case study'), url('behanceUrl', 'Behance')],

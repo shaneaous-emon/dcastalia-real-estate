@@ -2,15 +2,18 @@
  * Writes the content in ./data.ts into the database through Payload's Local API.
  *
  * - seedContent(): fills an empty database (local dev, first deploy).
- * - updateContentV11(): one-off update for a database that already has content. It only adds or
- *   fills in what v1.1 introduced, and never deletes a client or overwrites text that was edited
- *   in the admin.
+ * - updateContent(): one-off update for a database that already has content. It puts the clients
+ *   in the agreed sequence with the logos from the Figma branding file, swaps the Selected work
+ *   screenshots for case-study covers, and shortens the services copy. It never deletes a client
+ *   and never overwrites a link or text that was edited in the admin.
+ *
+ * After it has run, everything stays editable in the admin: drag rows to change any sequence.
  */
 import fs from 'fs'
 import path from 'path'
 import type { BasePayload, PayloadRequest } from 'payload'
 import { SERVICES_DEFAULT, SERVICES_OLD_TITLES } from '../lib/servicesContent'
-import { BASE_CLIENTS, CLIENTS, NEW_CLIENTS, QUOTES, WORKS, type SeedClient } from './data'
+import { CLIENTS, QUOTES, WORKS, type SeedClient } from './data'
 
 const seedDir = path.resolve(process.cwd(), 'seed')
 type Ctx = { payload: BasePayload; req?: PayloadRequest }
@@ -23,31 +26,70 @@ async function upload({ payload, req }: Ctx, file: string, alt: string) {
   return doc.id
 }
 
-const logoFile = (c: SeedClient) => (c.file ? path.join(seedDir, 'logos', `${c.file}.png`) : '')
+const logoFile = (c: SeedClient) => path.join(seedDir, 'logos', `${c.file}.png`)
 const coverFile = (cover: string) => path.join(seedDir, 'covers', `${cover}.jpg`)
 
-async function createClient(ctx: Ctx, c: SeedClient) {
-  const logo = c.file ? await upload(ctx, logoFile(c), `${c.name} logo`) : undefined
-  await ctx.payload.create({
-    collection: 'clients',
-    req: ctx.req,
-    data: {
-      name: c.name,
-      logo,
-      logoOnDark: !!c.logoOnDark && !!logo,
-      liveUrl: c.liveUrl || null,
-      caseStudyUrl: c.caseStudyUrl || null,
-      behanceUrl: c.behanceUrl || null,
-      inMarquee: !!c.inMarquee && !!logo,
-      archived: !!c.archived,
-      published: true,
-    },
-  })
-  ctx.payload.logger.info(`Client added: ${c.name}`)
+/**
+ * Position keys for Payload's drag-and-drop order. Digits only and equal length, so they sort the
+ * same way in every database collation, and the admin can still insert between them later.
+ */
+function orderKey(i: number) {
+  if (i > 99) throw new Error('orderKey supports up to 100 rows')
+  return { _order: `b${String(i).padStart(2, '0')}` } as Record<string, string>
 }
 
-/** Order keys that sort the same way in every database collation (digits only). */
-const orderKey = (i: number) => (i < 10 ? `a${i}` : `a9${i - 9}`)
+async function syncClients(ctx: Ctx) {
+  const { payload, req } = ctx
+  const listed = new Set<number | string>()
+  for (const [i, c] of CLIENTS.entries()) {
+    const logo = await upload(ctx, logoFile(c), `${c.name} logo`)
+    if (!logo) payload.logger.warn(`Logo missing for ${c.name}`)
+    const found = await payload.find({ collection: 'clients', where: { name: { equals: c.name } }, limit: 1, depth: 0, req })
+    const doc = found.docs[0]
+    if (doc) {
+      // Sequence, logo and marquee follow the agreed list. Links are only filled where still empty.
+      await payload.update({
+        collection: 'clients',
+        id: doc.id,
+        req,
+        data: {
+          ...(logo ? { logo } : {}),
+          inMarquee: !!c.inMarquee,
+          liveUrl: doc.liveUrl || c.liveUrl || null,
+          caseStudyUrl: doc.caseStudyUrl || c.caseStudyUrl || null,
+          behanceUrl: doc.behanceUrl || c.behanceUrl || null,
+          ...orderKey(i),
+        },
+      })
+      listed.add(doc.id)
+    } else {
+      const created = await payload.create({
+        collection: 'clients',
+        req,
+        data: {
+          name: c.name,
+          logo,
+          liveUrl: c.liveUrl || null,
+          caseStudyUrl: c.caseStudyUrl || null,
+          behanceUrl: c.behanceUrl || null,
+          inMarquee: !!c.inMarquee,
+          archived: !!c.archived,
+          published: true,
+          ...orderKey(i),
+        },
+      })
+      listed.add(created.id)
+      payload.logger.info(`Client added: ${c.name}`)
+    }
+  }
+  // Anything else already in the admin keeps its place after the agreed sequence.
+  const all = await payload.find({ collection: 'clients', sort: '_order', limit: 500, depth: 0, pagination: false, req })
+  let next = CLIENTS.length
+  for (const doc of all.docs) {
+    if (listed.has(doc.id)) continue
+    await payload.update({ collection: 'clients', id: doc.id, data: orderKey(next++), req })
+  }
+}
 
 async function syncWorks(ctx: Ctx) {
   const { payload, req } = ctx
@@ -58,13 +100,11 @@ async function syncWorks(ctx: Ctx) {
       continue
     }
     const found = await payload.find({ collection: 'works', where: { name: { equals: w.name } }, limit: 1, depth: 0, req })
-    const order = { _order: orderKey(i) } as Record<string, string>
     if (found.docs[0]) {
       // Keep the description and link as they are in the admin; only the cover and position change.
-      await payload.update({ collection: 'works', id: found.docs[0].id, data: { thumbnail, ...order }, req })
-      payload.logger.info(`Work cover updated: ${w.name}`)
+      await payload.update({ collection: 'works', id: found.docs[0].id, data: { thumbnail, ...orderKey(i) }, req })
     } else {
-      await payload.create({ collection: 'works', data: { name: w.name, description: w.description, thumbnail, linkType: w.linkType, url: w.url, published: true, ...order }, req })
+      await payload.create({ collection: 'works', data: { name: w.name, description: w.description, thumbnail, linkType: w.linkType, url: w.url, published: true, ...orderKey(i) }, req })
       payload.logger.info(`Work added: ${w.name}`)
     }
   }
@@ -72,10 +112,7 @@ async function syncWorks(ctx: Ctx) {
 
 export async function seedContent(ctx: Ctx) {
   const { payload, req } = ctx
-  for (const c of CLIENTS) {
-    const found = await payload.find({ collection: 'clients', where: { name: { equals: c.name } }, limit: 1, depth: 0, req })
-    if (!found.docs.length) await createClient(ctx, c)
-  }
+  await syncClients(ctx)
   await syncWorks(ctx)
   for (const q of QUOTES) {
     const found = await payload.find({ collection: 'testimonials', where: { author: { equals: q.author } }, limit: 1, depth: 0, req })
@@ -87,31 +124,17 @@ export async function seedContent(ctx: Ctx) {
   await payload.updateGlobal({ slug: 'site-settings', data: {}, req })
 }
 
-export async function updateContentV11(ctx: Ctx) {
+export async function updateContent(ctx: Ctx) {
   const { payload, req } = ctx
   const total = (await payload.count({ collection: 'clients', req })).totalDocs
   if (!total) {
-    payload.logger.info('v1.1 content update: empty database, the seed will add everything')
+    payload.logger.info('Content update: empty database, the seed will add everything')
     return
   }
-
-  // 1. New clients. Existing ones (matched by name) are left exactly as they are.
-  for (const c of NEW_CLIENTS) {
-    const found = await payload.find({ collection: 'clients', where: { name: { equals: c.name } }, limit: 1, depth: 0, req })
-    if (!found.docs.length) await createClient(ctx, c)
-  }
-
-  // 2. Behance case studies for clients already on the page, only where the field is still empty.
-  for (const c of BASE_CLIENTS.filter((x) => x.behanceUrl)) {
-    const found = await payload.find({ collection: 'clients', where: { name: { equals: c.name } }, limit: 1, depth: 0, req })
-    const doc = found.docs[0]
-    if (doc && !doc.behanceUrl) await payload.update({ collection: 'clients', id: doc.id, data: { behanceUrl: c.behanceUrl }, req })
-  }
-
-  // 3. Selected work: case-study covers instead of homepage screenshots, plus four new projects.
+  await syncClients(ctx)
   await syncWorks(ctx)
 
-  // 4. Services copy, only if it is still the original generic list.
+  // Services copy, only if it is still the original generic list.
   const content = await payload.findGlobal({ slug: 'page-content', depth: 0, req })
   const titles = (content.serviceGroups || []).map((g) => g.title)
   const untouched = titles.length === SERVICES_OLD_TITLES.length && titles.every((t, i) => t === SERVICES_OLD_TITLES[i])

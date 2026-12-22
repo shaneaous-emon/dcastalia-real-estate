@@ -59,7 +59,7 @@ export default async function Page() {
         <Marquee
           title={c.marqueeTitle || 'Trusted by 150+ real estate brands'}
           speed={c.marqueeSpeed}
-          items={clients.filter((x) => x.inMarquee).map((x) => ({ id: x.id, name: x.name, logo: img(x.logo), logoOnDark: x.logoOnDark }))}
+          items={clients.filter((x) => x.inMarquee).map((x) => ({ id: x.id, name: x.name, logo: img(x.logo) }))}
         />
         <Works
           title={c.workTitle || ''}
@@ -78,7 +78,7 @@ export default async function Page() {
           mobileInitial={c.clientsMobileInitial}
           moreLabel={c.clientsMoreLabel || 'Show all brands'}
           clients={clients.map((x) => ({
-            id: x.id, name: x.name, logo: img(x.logo), logoOnDark: x.logoOnDark, liveUrl: x.liveUrl, caseStudyUrl: x.caseStudyUrl, behanceUrl: x.behanceUrl, archived: x.archived,
+            id: x.id, name: x.name, logo: img(x.logo), liveUrl: x.liveUrl, caseStudyUrl: x.caseStudyUrl, behanceUrl: x.behanceUrl, archived: x.archived,
           }))}
         />
         <Reviews

@@ -42,14 +42,8 @@ export function Hero({ title, subtitle, stats }: { title: string; subtitle?: str
         delay: 2.9,
       })
 
-      // Subtle scroll-linked architectural parallax depth on desktop.
       const mm = gsap.matchMedia()
       mm.add('(min-width: 768px)', () => {
-        gsap.to('.hero__art', {
-          y: 56,
-          ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: 1.1 },
-        })
         gsap.from('.hero__line > span', { yPercent: 110, duration: 1.15, ease: EASE, stagger: 0.12, delay: 0.12 })
       })
       mm.add('(max-width: 767px)', () => {

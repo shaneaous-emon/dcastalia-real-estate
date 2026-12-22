@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import type { Img } from '../../lib/getData'
 import { ClientLogo } from './ClientLogo'
 
-type Item = { id: number | string; name: string; logo: Img; logoOnDark?: boolean | null }
+type Item = { id: number | string; name: string; logo: Img }
 
 function Row({ items, dir, speed }: { items: Item[]; dir: 'left' | 'right'; speed: number }) {
   const style = {
@@ -16,7 +16,7 @@ function Row({ items, dir, speed }: { items: Item[]; dir: 'left' | 'right'; spee
         {[0, 1].map((copy) => (
           <ul key={copy} className="marquee__list" aria-hidden={copy === 1 || undefined}>
             {items.map((c) => (
-              <li key={`${copy}-${c.id}`} className={`marquee__item${c.logoOnDark ? ' marquee__item--light' : ''}`}>
+              <li key={`${copy}-${c.id}`} className="marquee__item">
                 <ClientLogo logo={c.logo} name={c.name} variant="marquee" />
               </li>
             ))}

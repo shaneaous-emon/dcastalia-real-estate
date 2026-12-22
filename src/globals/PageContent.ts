@@ -125,11 +125,10 @@ export const PageContent: GlobalConfig = {
               name: 'serviceGroups',
               type: 'array',
               maxRows: 4,
-              admin: { description: 'Each group is one problem a developer has, and what we build to solve it.' },
+              admin: { description: 'Keep it short: a group name and three or four items of a few words each.' },
               defaultValue: SERVICES_DEFAULT.groups,
               fields: [
-                { name: 'title', type: 'text', required: true, admin: { description: 'The outcome, in a few words.' } },
-                { name: 'problem', type: 'text', admin: { description: 'One short line naming the problem this group solves. Hidden when empty.' } },
+                { name: 'title', type: 'text', required: true },
                 { name: 'items', type: 'array', fields: [{ name: 'text', type: 'text', required: true }] },
               ],
             },

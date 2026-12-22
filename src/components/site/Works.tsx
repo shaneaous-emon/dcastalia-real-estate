@@ -22,7 +22,9 @@ function Card({ w, order, hidden }: { w: WorkItem; order: number; hidden?: boole
     <>
       <div className="work__media">
         {w.thumb ? (
-          <Image src={w.thumb.url} alt={w.thumb.alt || `${w.name} website`} fill sizes="(min-width: 768px) 44vw, 90vw" />
+          <span className="work__img">
+            <Image src={w.thumb.url} alt={w.thumb.alt || `${w.name} website`} fill sizes="(min-width: 768px) 44vw, 90vw" />
+          </span>
         ) : (
           <span className="work__placeholder">{w.name}</span>
         )}
@@ -143,7 +145,9 @@ export function Works({
     }
   }, [isMobile, mode, updateSlide])
 
-  // GSAP clip-path reveal + desktop staggered parallax
+  // Covers reveal with a clip-path as they enter. On desktop each cover also drifts a few pixels
+  // inside its own frame while it crosses the screen. Nothing outside the frame ever moves, so the
+  // layout (gaps, the "Show more" button, the next section) stays exactly where CSS puts it.
   useEffect(() => {
     const el = root.current
     if (!el || prefersReducedMotion()) return
@@ -162,29 +166,18 @@ export function Works({
         )
       })
       const mm = gsap.matchMedia()
-      mm.add('(min-width: 768px)', () => {
-        gsap.fromTo(
-          '.works__col--b',
-          { yPercent: -3 },
-          {
-            yPercent: 5,
-            ease: 'none',
-            scrollTrigger: { trigger: '.works__grid', start: 'top bottom', end: 'bottom top', scrub: true },
-          },
-        )
-        gsap.fromTo(
-          '.works__col--a',
-          { yPercent: 2 },
-          {
-            yPercent: -2,
-            ease: 'none',
-            scrollTrigger: { trigger: '.works__grid', start: 'top bottom', end: 'bottom top', scrub: true },
-          },
-        )
+      mm.add('(min-width: 768px) and (pointer: fine)', () => {
+        gsap.utils.toArray<HTMLElement>('.work:not([hidden]) .work__img').forEach((img) => {
+          gsap.fromTo(
+            img,
+            { yPercent: -2.1 },
+            { yPercent: 2.1, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } },
+          )
+        })
       })
     }, el)
     return () => ctx.revert()
-  }, [items.length, mode])
+  }, [items.length, mode, expanded])
 
   const handleLoadMore = () => {
     setExpanded(true)

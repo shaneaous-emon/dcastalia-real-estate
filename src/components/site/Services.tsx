@@ -2,14 +2,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { EASE, gsap, prefersReducedMotion } from '../../lib/motion'
 
-type Group = { id?: string | null; title: string; problem?: string | null; items?: { id?: string | null; text: string }[] | null }
+type Group = { id?: string | null; title: string; items?: { id?: string | null; text: string }[] | null }
 
 const ICONS = [
-  // launch: a building going up
+  // brand & launch: a building going up
   <g key="a"><path d="M3 14V4.5L8 2l5 2.5V14" /><path d="M6.5 14v-3h3v3M6.5 6.5h3M6.5 8.75h3" /></g>,
-  // buyers: location pin
-  <g key="b"><path d="M8 14.5s4.5-4.2 4.5-7.8A4.5 4.5 0 0 0 3.5 6.7C3.5 10.3 8 14.5 8 14.5z" /><circle cx="8" cy="6.6" r="1.6" /></g>,
-  // handover: key
+  // websites: browser window
+  <g key="b"><rect x="2" y="3" width="12" height="10" rx="1.2" /><path d="M2 6h12M4.2 4.5h.01M6 4.5h.01" /></g>,
+  // software: key
   <g key="c"><circle cx="5.2" cy="10.8" r="2.7" /><path d="M7.2 8.8 13.5 2.5M11 5l1.8 1.8M9.4 6.6l1.3 1.3" /></g>,
 ]
 
@@ -64,12 +64,9 @@ export function Services({ title, subtitle, groups }: { title: string; subtitle?
                   </button>
                 </h3>
                 <div className="svc__panel" id={panelId}>
-                  <div className="svc__body">
-                  {g.problem && <p className="svc__problem">{g.problem}</p>}
                   <ul>
                     {(g.items || []).map((it, j) => <li key={it.id || j}>{it.text}</li>)}
                   </ul>
-                  </div>
                 </div>
               </div>
             )

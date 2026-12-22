@@ -214,10 +214,6 @@ ul { padding: 0; list-style: none; }
 .marquee__item { display: flex; align-items: center; justify-content: center; height: 64px; }
 .marquee__item img { filter: grayscale(1); opacity: .68; transition: filter .25s var(--ease), opacity .25s var(--ease), transform .35s var(--ease); }
 .marquee__item:hover img { filter: none; opacity: 1; transform: scale(1.04); }
-/* White logos would vanish on the white marquee, so they join the mono row as dark silhouettes. */
-.marquee__item--light img, .marquee__item--light:hover img { filter: brightness(0); }
-.marquee__item--light img { opacity: .5; }
-.marquee__item--light:hover img { opacity: .82; }
 .marquee__item .logo-fallback { font-size: 15px; color: var(--grey); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (max-width: 767px) {
@@ -232,10 +228,13 @@ ul { padding: 0; list-style: none; }
 /* Selected work */
 .works .section-head { margin-bottom: 72px; }
 .works__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; }
-.works__col { display: flex; flex-direction: column; gap: 88px; will-change: transform; }
+.works__col { display: flex; flex-direction: column; gap: 88px; }
 .works__col--b { padding-top: 200px; }
 .work > a, .work > div { display: block; }
 .work__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: #e4e7e8; }
+/* The cover sits in a wrapper slightly taller than its 4:3 frame (our covers are a touch taller than
+   4:3, so nothing is cropped). On desktop it drifts those few pixels as the card crosses the screen. */
+.work__img { position: absolute; inset: -2.2% 0; }
 .work__media img { object-fit: cover; transition: transform 1.2s var(--ease); }
 .work:hover .work__media img { transform: scale(1.04); }
 .work__placeholder { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 300; color: var(--grey); }
@@ -279,12 +278,10 @@ ul { padding: 0; list-style: none; }
 .svc__title button { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; padding: 0 0 36px; border: 0; background: none; text-align: left; font-size: 30px; font-weight: 300; letter-spacing: -0.6px; line-height: 1.15; cursor: default; }
 .svc__icon { flex: none; margin-top: 6px; color: var(--soft); }
 .svc__plus { display: none; }
-.svc__problem { margin: -14px 0 26px; max-width: 30ch; font-size: 15px; line-height: 1.45; color: var(--grey); }
+/* Title and list share rows across the three cards, so the lists start on one line even when a title wraps. */
 @media (min-width: 768px) {
-  /* Title, problem line and list share rows across the three columns, so they line up even when a title wraps. */
-  .services__grid { grid-template-rows: auto auto 1fr; }
-  .svc { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
-  .svc__panel, .svc__body { display: contents; }
+  .services__grid { grid-template-rows: auto 1fr; }
+  .svc { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
 }
 .svc__panel li { padding: 13px 0; border-top: 1px solid var(--line-dark); font-size: 15px; line-height: 1.4; color: #d9dee0; }
 @media (max-width: 767px) {
@@ -298,8 +295,7 @@ ul { padding: 0; list-style: none; }
   .svc.is-open .svc__plus::after { transform: rotate(0deg); }
   .svc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
   .svc.is-open .svc__panel { grid-template-rows: 1fr; }
-  .svc__body { overflow: hidden; min-height: 0; }
-  .svc__problem { margin: 0 0 14px; max-width: none; font-size: 14px; }
+  .svc__panel ul { overflow: hidden; }
   .svc__panel li { padding: 11px 0; font-size: 14px; border-top: 1px solid rgba(255, 255, 255, .07); color: var(--soft); }
   .svc__panel li:last-child { padding-bottom: 22px; }
 }
@@ -314,7 +310,6 @@ ul { padding: 0; list-style: none; }
 .client:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgba(23, 26, 28, .28); }
 .client__logo { display: flex; align-items: center; justify-content: center; height: 176px; padding: 24px 40px; border-bottom: 1px solid #eef0f1; }
 .client__logo img { max-width: 100%; transition: transform .45s var(--ease); }
-.client__logo--dark { background: var(--ink-2); border-bottom-color: var(--ink-2); border-radius: 6px 6px 0 0; }
 .client:hover .client__logo img { transform: scale(1.04); }
 /* No logo yet: the name is set as a quiet wordmark so the tile still reads as intended, not broken. */
 .logo-fallback { max-width: 13ch; font-size: 21px; font-weight: 300; letter-spacing: -0.5px; line-height: 1.18; color: var(--slate); text-align: center; text-wrap: balance; }
@@ -378,10 +373,13 @@ ul { padding: 0; list-style: none; }
 .dots button { width: 24px; height: 24px; padding: 9px; border: 0; border-radius: 999px; background: #c7ced1; background-clip: content-box; transition: width .4s var(--ease), background-color .3s; }
 .dots button.is-active { width: 40px; background: var(--ink); background-clip: content-box; }
 @media (max-width: 1023px) {
+  /* Tablet: keep the title on the left and the arrows on the right, on one line. */
+  .reviews__head { flex-direction: row; justify-content: space-between; }
   .ratings { grid-template-columns: 1fr 1fr; }
   .quotes { grid-auto-columns: calc((100% - 12px) / 2); }
 }
 @media (max-width: 767px) {
+  .reviews__head { flex-direction: column; align-items: flex-start; }
   .slider-nav { display: none; }
   .ratings { gap: 8px; margin-bottom: 36px; }
   .rating { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }

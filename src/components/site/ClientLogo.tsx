@@ -47,6 +47,10 @@ export function ClientLogo({
       width={logo.width}
       height={logo.height}
       sizes={`${Math.ceil(box.w)}px`}
+      // The marquee keeps moving, so its logos load up front (at low priority) instead of popping in
+      // as they slide into view. Wall logos stay lazy.
+      loading={variant === 'marquee' ? 'eager' : 'lazy'}
+      fetchPriority={variant === 'marquee' ? 'low' : undefined}
       unoptimized={logo.url.endsWith('.svg')}
     />
   )
