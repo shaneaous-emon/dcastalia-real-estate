@@ -5,3 +5,19 @@
 | v1.0 | 2026-11-28 | First live version: landing page with Payload admin, 35 clients, 8 selected works (homepage screenshots). Commit `d3824e5`. | Confirmed, live |
 | v1.1 | 2026-12-23 | Selected work covers changed to case-study style (6 Behance covers + 6 device mockups), 4 works added (12 total). 43 real estate clients added (78 total), 19 with logos. Logo sizing fixed (optical sizing, dark tile for white logos). Services rewritten around real estate problems. | Draft, replaced by v1.2 (never deployed) |
 | v1.2 | 2026-12-23 | Clients rebuilt from the Figma file "DC - Real Estate Branding": 67 logos in the carousel sequence (plus Swadesh Properties and Asian Town Development kept at the end), all on white tiles, dark tiles removed. 16 clients added in v1.1 that are not in the Figma list were taken out again. Services shortened to three simple groups. Scroll parallax that moved the work columns and hero art removed (it overlapped the "Show more" button); covers now drift only inside their own frame. Six covers remade (client headline, laptop and phone). Tablet fixes: services lists aligned, reviews header. Marquee logos load up front. | Draft, local only |
+| v1.3 | 2026-12-23 | Selected work: 18 projects. 14 use Dcastalia's own Behance covers (8 newly added: Sanmar, JCX, Sheltech, Rupayan City, Coral Reef, Kopotakkho, Rancon, Rangs); 4 without a Behance case study (Infinity, Signature11, Edison, Anwar) have new scene covers with the real site on screen. Client links corrected: live sites added (Kopotakkho, Mutual Living, ACTS Asset, Brissie, Rangs), 8 Behance links added, live links removed where another agency is credited or the new site is not up (GLG, Shanta, Amin Mohammad, Swadesh, Purbachal East Wood, Bhaiya). Version save/restore tool added. | Draft, local only |
+
+## Going back to a version
+
+Every version has two parts: the code (a git tag, `v1.3_D` for a draft, `v1.3` once confirmed) and the
+content with its images (a folder in `_backups/`, on this computer only).
+
+```
+git checkout v1.3_D                      # the code of that version
+node scripts/version.mjs restore v1.3    # its content and images (local database only)
+```
+
+- `node scripts/version.mjs list` shows what is saved; `save vX.Y` saves the current content.
+- A saved version is never overwritten. Restoring first saves the present state, so it can be undone.
+- Going back to an old version and changing it gets the next new number, noted in the table above.
+- Live site: Vercel keeps every deployment, so the code can be rolled back from Vercel > Deployments.

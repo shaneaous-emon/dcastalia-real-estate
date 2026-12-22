@@ -51,3 +51,7 @@ node_modules/
 
 /seed/.cache
 /.localdb
+
+# version backups (content + media), kept locally
+/_backups
+/_downloads

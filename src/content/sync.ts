@@ -13,7 +13,7 @@ import fs from 'fs'
 import path from 'path'
 import type { BasePayload, PayloadRequest } from 'payload'
 import { SERVICES_DEFAULT, SERVICES_OLD_TITLES } from '../lib/servicesContent'
-import { CLIENTS, QUOTES, WORKS, type SeedClient } from './data'
+import { CLIENTS, QUOTES, RETIRED_LIVE_LINKS, WORKS, type SeedClient } from './data'
 
 const seedDir = path.resolve(process.cwd(), 'seed')
 type Ctx = { payload: BasePayload; req?: PayloadRequest }
@@ -47,7 +47,8 @@ async function syncClients(ctx: Ctx) {
     const found = await payload.find({ collection: 'clients', where: { name: { equals: c.name } }, limit: 1, depth: 0, req })
     const doc = found.docs[0]
     if (doc) {
-      // Sequence, logo and marquee follow the agreed list. Links are only filled where still empty.
+      // Sequence, logo and marquee follow the agreed list. Links are filled where still empty, and
+      // the retired live links come off.
       await payload.update({
         collection: 'clients',
         id: doc.id,
@@ -55,7 +56,7 @@ async function syncClients(ctx: Ctx) {
         data: {
           ...(logo ? { logo } : {}),
           inMarquee: !!c.inMarquee,
-          liveUrl: doc.liveUrl || c.liveUrl || null,
+          liveUrl: (doc.liveUrl && !RETIRED_LIVE_LINKS.includes(doc.liveUrl) ? doc.liveUrl : c.liveUrl) || null,
           caseStudyUrl: doc.caseStudyUrl || c.caseStudyUrl || null,
           behanceUrl: doc.behanceUrl || c.behanceUrl || null,
           ...orderKey(i),

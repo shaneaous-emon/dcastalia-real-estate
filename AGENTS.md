@@ -75,10 +75,12 @@ src/
 scripts/
   seed.ts                  seeds starter content ONLY into an empty DB
   local-db.mjs             embedded Postgres for local dev
+  version.mjs              save / restore a version's content and media (see _versions.md)
 seed/logos                 client logos (transparent PNG, trimmed). `logo-*.png` are exported from the Figma
                            file "DC - Real Estate Branding" (logo carousel), in the client's own colours
-seed/covers                Selected work covers (Dcastalia Behance covers + `*-v2.jpg` covers built from
-                           the live site: the client's own headline, laptop and phone)
+seed/covers                Selected work covers: Dcastalia's Behance covers (`*-case.jpg` and the first six) and
+                           `*-v3.jpg` scene covers (real site on the screen, the client's own logo)
+_versions.md, _backups/    version log; saved content + media per version (`scripts/version.mjs`, not in git)
 ```
 
 ## 4. Page sections (top to bottom)
@@ -89,7 +91,7 @@ seed/covers                Selected work covers (Dcastalia Behance covers + `*-v
    - Subtitle, then 3 counters (17+, 150+, 250+).
    - Background: architecture line-art SVG (`HeroArt.tsx`) that draws itself with stroke-dashoffset.
 3. **Marquee** "Trusted by 150+ real estate brands": two rows moving in opposite directions (40s; 30s on mobile). Logos are grey by default and turn original colour on hover; hovering also pauses the row. Clients appear here when `inMarquee = true`.
-4. **Selected work** (`#work`, paper `#F4F5F5`): 6 projects shown first, 12 in total. Thumbnails are case-study style covers (a designed mockup), never a plain homepage screenshot.
+4. **Selected work** (`#work`, paper `#F4F5F5`): 6 projects shown first, 18 in total. Thumbnails are case-study style covers (a designed mockup), never a plain homepage screenshot.
    - Desktop: two columns; column B starts lower (a fixed CSS offset). The columns never move on
      scroll. Each cover only drifts a few pixels inside its own frame (`.work__img`), so gaps and the
      "Show more" button stay where CSS puts them.
@@ -236,8 +238,8 @@ A missing migration means the production build fails with `errorMissingColumn`.
 
 ## 11. Open tasks / known gaps
 
-1. **Clients.** 69 clients are in (v1.2), all with logos, in the Figma sequence. Links are only filled where verified; add the rest via admin → Clients (or Import CSV, template at `/admin-help/clients-template.csv`).
-2. **Selected work covers.** Six are Dcastalia's Behance covers; six (`*-v2.jpg`) are built from the live site (Infinity Holdings, Signature11, JCX, Sanmar, Edison, Anwar Landmark). Swap in designer-made covers when they exist (4:3 or slightly taller, ≥1600px wide).
+1. **Clients.** 69 clients, all with logos, in the Figma sequence. "Visit site" appears only when the live site is Dcastalia's work (credit on the site, or linked from Dcastalia's case study). No link while a site is under construction or when another agency is credited.
+2. **Selected work covers.** 18 projects: 14 Behance covers, 4 scene covers (`*-v3.jpg`: Infinity Holdings, Signature11, Edison, Anwar Landmark). When a Behance case study is published for one of those, use its cover.
 3. **Clutch profile URL** (Reviews link) and LinkedIn/Facebook/Instagram URLs are empty in the admin.
 4. **Logos** are PNG exports. Swap in SVGs when available ("Upload logos" button).
 5. **Graphik webfont:** if the licence allows, add `.woff2` files to `public/fonts` and point the `@font-face` rules at them.
