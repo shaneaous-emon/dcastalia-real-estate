@@ -213,3 +213,12 @@ export async function updateV22(ctx: Ctx) {
     if (thumbnail) await payload.update({ collection: 'works', id: work.id, data: { thumbnail }, req })
   }
 }
+
+/**
+ * v2.2: phones show Selected work as the agreed two-column grid. The live admin still had the old
+ * "one row, swipe sideways" choice from v1.0. It can be switched back in the admin at any time.
+ */
+export async function useMobileGrid({ payload, req }: Ctx) {
+  const content = await payload.findGlobal({ slug: 'page-content', depth: 0, req })
+  if (content.worksMobileLayout === 'slider') await payload.updateGlobal({ slug: 'page-content', data: { worksMobileLayout: 'stack' }, req })
+}
