@@ -20,10 +20,8 @@ export function HeroPixels({ labels }: { labels: string[] }) {
     const start = async () => {
       try {
         const { pixels } = await import('../../lib/pixels')
-        const font = getComputedStyle(document.body).fontFamily
-        await document.fonts?.ready
         if (gone || !canvas.current) return
-        api.current = pixels(canvas.current, { font, still: quiet, onShape: setOn, onFail: () => setState('fail') })
+        api.current = pixels(canvas.current, { still: quiet, onShape: setOn, onFail: () => setState('fail') })
         setState(api.current ? 'run' : 'fail')
       } catch { if (!gone) setState('fail') }
     }

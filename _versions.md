@@ -12,6 +12,7 @@
 | v2.3 | 2026-12-23 | Header (both designs) uses the supplied Dcastalia text logo, white on dark and graphite on light, instead of the icon with typed text. Pictures: covers and logos are ready-made sharp sizes in `public/img`; Vercel's image service is off (its monthly limit ran out and pictures failed with 402). Hero of `/`: smaller headline (58px at most, was 96), the skyline drawing stands clear on the right with a few windows that light up, no project picture, counters in a slim row; on phones the headline is two lines and the whole hero fits one screen. | Confirmed, live (`/` is design A, `/b` is design B) |
 | v2.4 | 2026-12-24 | Hero: pixels form the project, its website, its sales software and its app in turn (plain WebGL, 5 KB, no 3D library), with four buttons and a pause button; the skyline line drawing is gone. The four names can be edited in the admin (Page content > Hero > Picture labels). | live |
 | v2.5 | 2026-12-24 | The still picture that stands in for the hero's pixels (browsers without WebGL) is see-through, so no box shows behind it. | live |
+| v2.6 | 2026-12-24 | Hero pixels: the words are drawn by hand, no longer with the visitor's font (an installed Graphik made them unreadable), so they read the same on every device; sales software shows the chart view from the demo again; squares are drawn finer on ordinary screens. | live |
 
 ## Going back to a version
 

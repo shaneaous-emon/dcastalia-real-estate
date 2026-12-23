@@ -58,44 +58,71 @@ const tower = (g: CanvasRenderingContext2D, r: R, x: number, top: number, w: num
   for (let y = top + 4; y < base - 2; y += 4) g.clearRect(x + 2, y, w - 4, 2)
 }
 
+/** Letters drawn by hand, one character per pixel. Never use a font here: at this size every computer draws a font
+    differently (an installed Graphik turns into blobs), and the words must read the same everywhere. */
+const GLYPHS: Record<string, string> = {
+  A: '...11...|..1111..|..1111..|.11..11.|.11..11.|.11..11.|.111111.|11....11|11....11|11....11',
+  Y: '11....11|11....11|.11..11.|.11..11.|..1111..|...11...|...11...|...11...|...11...|...11...',
+  a: '||| .1111.|....11|....11|.11111|11..11|11..11|.11111',
+  d: '....11|....11|....11|.11111|11..11|11..11|11..11|11..11|11..11|.11111',
+  e: '|||.1111.|11..11|11..11|111111|11....|11...1|.1111.',
+  h: '11....|11....|11....|11111.|11..11|11..11|11..11|11..11|11..11|11..11',
+  m: '|||111111111.|11..11..11|11..11..11|11..11..11|11..11..11|11..11..11|11..11..11',
+  n: '|||11111.|11..11|11..11|11..11|11..11|11..11|11..11',
+  o: '|||.1111.|11..11|11..11|11..11|11..11|11..11|.1111.',
+  r: '|||11.11|11111|111..|11...|11...|11...|11...',
+  s: '|||.11111|11....|11....|.1111.|....11|....11|11111.',
+  u: '|||11..11|11..11|11..11|11..11|11..11|11..11|.11111',
+  w: '|||11..11..11|11..11..11|11..11..11|11..11..11|11..11..11|.1111111.|..11..11..',
+}
+function write(r: R, word: string, x: number, y: number) {
+  for (const ch of word) {
+    if (ch === ' ') { x += 4; continue }
+    const rows = GLYPHS[ch].replaceAll(' ', '').split('|')
+    rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] === '1') r(x + i, y + j, 1, 1, 1) })
+    x += Math.max(...rows.map((w) => w.length)) + 2
+  }
+}
+
 /** A property website: photo of the project, headline, a button, three residences below. */
-const website = (font: string) => screens([
+const website = () => screens([
   { w: 150, h: 98, z: 0, draw(_g, r) { frame(r, 150, 98); r(0, 10, 150, 1, 0.6); r(5, 4, 14, 3, 0.95); for (const x of [94, 108, 122]) r(x, 5, 9, 1, 0.5); r(136, 3, 10, 5, 0.9) } },
   { w: 136, h: 50, z: 0.7, y: 1.3, draw(g, r) {
     for (let y = 0; y < 50; y++) for (let x = 0; x < 136; x++) if ((x + y) % 2 === 0) r(x, y, 1, 1, 0.1 + (y / 50) * 0.28)
     g.clearRect(6, 9, 70, 37); g.clearRect(83, 2, 51, 48)
     tower(g, r, 84, 14, 18, 50, 0.75); tower(g, r, 104, 4, 15, 50, 0.95); tower(g, r, 121, 22, 13, 50, 0.6)
-    g.fillStyle = '#ffff00'; g.font = `600 13px ${font}`; g.fillText('A new', 9, 22); g.fillText('address', 9, 35); r(9, 40, 22, 5, TEAL)
+    write(r, 'A new', 11, 11); write(r, 'address', 11, 24); r(11, 38, 24, 6, TEAL)
   } },
   ...[0, 1, 2].map((i): Layer => ({ w: 40, h: 24, z: 1.1 + i * 0.15, x: -4.55 + i * 4.75, y: -3.1, draw(g, r) {
     frame(r, 40, 24, 0.7); for (let y = 2; y < 14; y++) for (let x = 2; x < 38; x++) if ((x * 2 + y) % 3 === 0) r(x, y, 1, 1, 0.3)
-    g.clearRect(12 + i * 3, 4, 10, 10); tower(g, r, 13 + i * 3, 5, 8, 14, 0.85); r(3, 17, 20, 2, 0.95); r(3, 20, 12, 1, 0.45)
+    g.clearRect(9 + i * 3, 2, 20, 12); r(10 + i * 3, [7, 4, 8][i], 5, [7, 10, 6][i], 0.55); r(17 + i * 3, [3, 6, 4][i], 5, [11, 8, 10][i], 0.95); r(24 + i * 3, [9, 8, 6][i], 4, [5, 6, 8][i], 0.4); r(3, 17, 20, 2, 0.95); r(3, 20, 12, 1, 0.45)
   } })),
 ], 0.1)
 
-/** Sales software: which unit on which floor is free, and the buyers in the pipeline. */
-const software = (font: string) => screens([
-  { w: 150, h: 98, z: 0, draw(_g, r) { frame(r, 150, 98); r(22, 0, 1, 98, 0.5); r(5, 5, 12, 3, 0.95); for (let i = 0; i < 6; i++) { r(5, 18 + i * 10, 3, 3, i === 1 ? TEAL : 0.6); r(11, 18 + i * 10, 8, 2, i === 1 ? 0.95 : 0.35) } } },
-  { w: 78, h: 82, z: 0.8, x: -0.95, draw(g, r) {
-    frame(r, 78, 82, 0.5); g.fillStyle = '#ffff00'; g.font = `600 10px ${font}`; g.fillText('Units', 5, 12)
-    const k = rng(21)
-    for (let f = 0; f < 9; f++) { r(5, 19 + f * 7, 3, 2, 0.4); for (let u = 0; u < 6; u++) { const v = k(); r(12 + u * 10.4, 17 + f * 7, 8, 5, v < 0.4 ? TEAL : v < 0.68 ? 0.95 : 0.3) } }
-  } },
-  ...[0, 1, 2].map((i): Layer => ({ w: 38, h: 24, z: 1.2 + i * 0.12, x: 5.15, y: 2.9 - i * 2.9, draw(_g, r) {
-    frame(r, 38, 24, 0.65); r(4, 4, 5, 5, i === 1 ? TEAL : 0.75); r(12, 4, 18, 2, 0.95); r(12, 7, 11, 1, 0.45); r(4, 15, 30, 3, 0.25); r(4, 15, [12, 21, 30][i], 3, TEAL)
+/** Sales software: collections month by month, and the buyers in three stages below. */
+const software = () => screens([
+  { w: 150, h: 98, z: 0, draw(_g, r) { frame(r, 150, 98); r(25, 0, 1, 98, 0.5); r(5, 4, 14, 4, 0.95); for (let i = 0; i < 6; i++) { r(5, 14 + i * 10, 3, 3, i === 1 ? TEAL : 0.6); r(11, 14 + i * 10, 10, 2, i === 1 ? 0.95 : 0.35) } } },
+  { w: 112, h: 40, z: 0.8, x: 1.35, y: 2.3, draw(_g, r) { frame(r, 112, 40, 0.5); [9, 13, 11, 17, 14, 21, 18, 25, 22, 29, 26, 33].forEach((v, i) => r(6 + i * 9, 38 - v, 6, v, i === 9 ? TEAL : 0.6)) } },
+  ...[0, 1, 2].map((i): Layer => ({ w: 34, h: 42, z: 1.2 + i * 0.12, x: -2.4 + i * 3.85, y: -2.3, draw(_g, r) {
+    frame(r, 34, 42, 0.45); r(3, 3, 14, 2, 0.95)
+    for (let k = 0; k < 3; k++) {
+      const y = 9 + k * 11
+      r(3, y, 28, 1, 0.6); r(3, y + 8, 28, 1, 0.6); r(3, y, 1, 9, 0.6); r(30, y, 1, 9, 0.6)
+      r(6, y + 3, 3, 3, (k + i) % 3 ? 0.7 : TEAL); r(11, y + 3, 14, 1, 0.95); r(11, y + 5, 9, 1, 0.45)
+    }
   } })),
 ], 0.1)
 
 /** The buyer's app: their home, how far the building is, and what is paid. */
-const app = (font: string) => screens([
+const app = () => screens([
   { w: 58, h: 112, z: 0, draw(g, r) { g.strokeStyle = 'rgb(240,240,0)'; g.lineWidth = 1.6; g.beginPath(); g.roundRect(1, 1, 56, 110, 9); g.stroke(); r(22, 4, 14, 2, 0.6) } },
-  { w: 48, h: 36, z: 0.4, x: 0.15, y: 2.75, draw(g, r) { frame(r, 48, 36, 0.8); tower(g, r, 14, 9, 9, 34, 0.7); tower(g, r, 25, 4, 9, 34, 0.95) } },
-  { w: 48, h: 12, z: 0.45, x: 0.15, y: 0.2, draw(g) { g.fillStyle = '#ffff00'; g.font = `600 10px ${font}`; g.fillText('My home', 0, 9) } },
-  { w: 48, h: 5, z: 0.5, x: 0.15, y: -0.65, draw(_g, r) { r(0, 1, 48, 3, 0.25); r(0, 1, 34, 3, TEAL) } },
-  ...[0, 1, 2].map((i): Layer => ({ w: 48, h: 11, z: 0.5 + i * 0.08, x: 0.17, y: -1.6 - i * 1.22, draw(_g, r) { frame(r, 48, 11, 0.6); r(4, 4, 3, 3, i < 2 ? TEAL : 0.5); r(11, 4, 18, 1, 0.95); r(11, 6, 12, 1, 0.45); r(35, 4, 9, 3, i < 2 ? 0.9 : 0.35) } })),
+  { w: 48, h: 31, z: 0.4, x: 0.15, y: 2.85, draw(g, r) { frame(r, 48, 31, 0.8); tower(g, r, 14, 9, 9, 29, 0.7); tower(g, r, 25, 4, 9, 29, 0.95) } },
+  { w: 48, h: 24, z: 0.45, x: 0.15, y: -0.05, draw(_g, r) { write(r, 'Your', 1, 0); write(r, 'home', 1, 13) } },
+  { w: 48, h: 4, z: 0.5, x: 0.15, y: -1.7, draw(_g, r) { r(0, 0, 48, 3, 0.25); r(0, 0, 34, 3, TEAL) } },
+  ...[0, 1].map((i): Layer => ({ w: 48, h: 11, z: 0.5 + i * 0.08, x: 0.17, y: -2.75 - i * 1.22, draw(_g, r) { frame(r, 48, 11, 0.6); r(4, 4, 3, 3, i ? 0.5 : TEAL); r(11, 4, 18, 1, 0.95); r(11, 6, 12, 1, 0.45); r(35, 4, 9, 3, i ? 0.35 : 0.9) } })),
 ], 0.093)
 
-const MAKE: [(font: string) => P[], number, number][] = [[towers, -0.62, 0.3], [website, -0.42, 0.1], [software, -0.42, 0.1], [app, -0.5, 0.06]]
+const MAKE: [() => P[], number, number][] = [[towers, -0.62, 0.3], [website, -0.42, 0.1], [software, -0.42, 0.1], [app, -0.5, 0.06]]
 export const SHAPES = MAKE.length
 
 // ---- WebGL --------------------------------------------------------------------------------------
@@ -113,7 +140,7 @@ const FOV = (26 * Math.PI) / 180
 
 export type Pixels = { go(i: number): void; pointer(x: number, y: number, vx: number, vy: number): void; play(on: boolean): void; stop(): void }
 
-export function pixels(canvas: HTMLCanvasElement, o: { font: string; still: boolean; onShape(i: number): void; onFail(): void }): Pixels | null {
+export function pixels(canvas: HTMLCanvasElement, o: { still: boolean; onShape(i: number): void; onFail(): void }): Pixels | null {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true })
   if (!gl) return null
   const build = (v: string, f: string) => {
@@ -134,7 +161,7 @@ export function pixels(canvas: HTMLCanvasElement, o: { font: string; still: bool
     return a
   }
   const shapes: (Shape | undefined)[] = [{ pts: fit(raw), ry: MAKE[0][1], rx: MAKE[0][2] }]
-  const shape = (i: number) => (shapes[i] ||= { pts: fit(MAKE[i][0](o.font)), ry: MAKE[i][1], rx: MAKE[i][2] })
+  const shape = (i: number) => (shapes[i] ||= { pts: fit(MAKE[i][0]()), ry: MAKE[i][1], rx: MAKE[i][2] })
 
   const buf = (data: Float32Array) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b }
   const A = buf(shapes[0]!.pts), B = buf(shapes[0]!.pts), S = buf(Float32Array.from({ length: N }, r))
@@ -220,7 +247,8 @@ export function pixels(canvas: HTMLCanvasElement, o: { font: string; still: bool
   const run = () => { cancelAnimationFrame(raf); if (seen && !dead && !o.still) { last = performance.now(); raf = requestAnimationFrame(tick) } else if (!dead) draw(0) }
 
   const ro = new ResizeObserver(() => {
-    const q = Math.min(devicePixelRatio || 1, 2); W = Math.max(1, Math.round(canvas.clientWidth * q)); H = Math.max(1, Math.round(canvas.clientHeight * q))
+    // Drawn at twice the size on ordinary screens and scaled down, so the small squares stay even
+    const dpr = devicePixelRatio || 1, q = dpr < 1.75 ? dpr * 2 : Math.min(dpr, 3); W = Math.max(1, Math.round(canvas.clientWidth * q)); H = Math.max(1, Math.round(canvas.clientHeight * q))
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H }
     asp = W / H; view.clear(); d = 0; if (o.still || !seen) draw(0)
   })
