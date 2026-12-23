@@ -1,12 +1,12 @@
-// Architecture line-art for the hero: two towers, a building under construction,
-// a tower crane and a fading ground grid. Grouped by architectural layer so the
-// motion system can draw the skyline in calm, deliberate phases.
+// Architecture line-art for the hero: a tower, a building under construction and a tower crane that
+// holds the featured project cover by two slings. Grouped by layer so the motion system can draw it
+// in calm, deliberate phases. The cover (HeroStage) covers x 240-640, y 100-413 of this drawing.
 
 type Seg = [number, number, number, number]
 
 const W = 760
-const H = 560
-const GROUND = 470
+const H = 500
+const GROUND = 441
 
 function towerLayers(x: number, w: number, top: number, floor: number, mull: number) {
   const frame: Seg[] = [
@@ -55,37 +55,35 @@ function craneLayers(mx: number, mw: number, top: number, jibL: number, jibR: nu
     structure.push([x + 8, jibBot, x + 16, jibTop])
   }
   const apexX = mx + mw / 2
-  const apexY = top - 46
+  const apexY = top - 40
   structure.push([mx, jibTop, apexX, apexY], [mx + mw, jibTop, apexX, apexY])
   structure.push([apexX, apexY, jibL + 40, jibTop], [apexX, apexY, jibR - 6, jibTop])
   structure.push(
-    [jibR - 34, jibBot, jibR - 34, jibBot + 16],
-    [jibR - 34, jibBot + 16, jibR - 8, jibBot + 16],
-    [jibR - 8, jibBot + 16, jibR - 8, jibBot],
+    [jibR - 24, jibBot, jibR - 24, jibBot + 14],
+    [jibR - 24, jibBot + 14, jibR - 6, jibBot + 14],
+    [jibR - 6, jibBot + 14, jibR - 6, jibBot],
   )
 
-  const hookY = top + 128
+  const hookY = top + 26
   const hook: Seg[] = [
     [hookX, jibBot, hookX, hookY],
-    [hookX - 7, hookY, hookX + 7, hookY],
-    [hookX + 7, hookY, hookX + 7, hookY + 10],
-    [hookX + 7, hookY + 10, hookX - 7, hookY + 10],
-    [hookX - 7, hookY + 10, hookX - 7, hookY],
+    [hookX - 6, hookY, hookX + 6, hookY],
+    [hookX, hookY, 262, 100],
+    [hookX, hookY, 618, 100],
   ]
   return { structure, hook }
 }
 
-const T1 = towerLayers(50, 128, 150, 14, 26)
-const T2 = towerLayers(200, 150, 64, 14, 30)
-const CONS = constructionLayers(386, 150, 190)
-const CRANE = craneLayers(590, 14, 54, 300, 744, 450)
+const TOWER = towerLayers(150, 128, 196, 14, 32)
+const CONS = constructionLayers(560, 114, 161)
+const CRANE = craneLayers(696, 14, 48, 250, 758, 440)
 
-const FRAMES: Seg[] = [...T1.frame, ...T2.frame, ...CONS.frame]
-const DETAILS: Seg[] = [...T1.details, ...T2.details, ...CONS.details]
+const FRAMES: Seg[] = [...TOWER.frame, ...CONS.frame]
+const DETAILS: Seg[] = [...TOWER.details, ...CONS.details]
 
 const GROUND_LINES: { seg: Seg; o: number }[] = [
   { seg: [0, GROUND, W, GROUND], o: 1 },
-  ...[10, 22, 38, 58].map((d, i) => ({ seg: [0, GROUND + d, W, GROUND + d] as Seg, o: 0.55 - i * 0.12 })),
+  ...[10, 24].map((d, i) => ({ seg: [0, GROUND + d, W, GROUND + d] as Seg, o: 0.5 - i * 0.2 })),
 ]
 
 export function HeroArt({ className }: { className?: string }) {
@@ -104,11 +102,9 @@ export function HeroArt({ className }: { className?: string }) {
         {CRANE.structure.map(([x1, y1, x2, y2], i) => (
           <line key={`c${i}`} className="art-line art-crane" pathLength={1} x1={x1} y1={y1} x2={x2} y2={y2} />
         ))}
-        <g className="art-hook-group">
-          {CRANE.hook.map(([x1, y1, x2, y2], i) => (
-            <line key={`h${i}`} className="art-line art-hook" pathLength={1} x1={x1} y1={y1} x2={x2} y2={y2} />
-          ))}
-        </g>
+        {CRANE.hook.map(([x1, y1, x2, y2], i) => (
+          <line key={`h${i}`} className="art-line art-hook" pathLength={1} x1={x1} y1={y1} x2={x2} y2={y2} />
+        ))}
       </g>
     </svg>
   )

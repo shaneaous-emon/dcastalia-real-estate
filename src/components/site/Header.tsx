@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { BrandMark } from '../BrandMark'
+import { Wordmark } from '../Wordmark'
 
 const NAV = [
   { href: '#work', label: 'Work' },
@@ -33,8 +33,7 @@ export function Header({ meetingUrl, phone, email }: { meetingUrl: string; phone
     <header className={`site-header${solid ? ' is-solid' : ''}${open ? ' is-open' : ''}`}>
       <div className="site-header__inner">
         <a href="#top" className="brand" aria-label="Dcastalia, back to top" onClick={() => setOpen(false)}>
-          <BrandMark size={32} />
-          <span>Dcastalia</span>
+          <Wordmark />
         </a>
         <nav className="site-nav" aria-label="Sections">
           {NAV.map((n) => (

@@ -1,5 +1,5 @@
 import { EnquiryForm } from '../site/EnquiryForm'
-import { Mark } from './Mark'
+import { Wordmark } from '../Wordmark'
 
 export function ContactB({ title, phone, email, whatsapp, button, success, address, socials }: {
   title: string
@@ -25,7 +25,7 @@ export function ContactB({ title, phone, email, whatsapp, button, success, addre
         <div className="b-contact__form"><EnquiryForm whatsapp={whatsapp} button={button} success={success} /></div>
       </div>
       <footer className="b-wrap b-foot">
-        <Mark tone="white" height={44} />
+        <Wordmark />
         <p>© {new Date().getFullYear()} Dcastalia Limited{address && <span>{address}</span>}</p>
         {links.length > 0 && <ul>{links.map((s, i) => <li key={s.id || i}><a href={s.url!} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul>}
       </footer>

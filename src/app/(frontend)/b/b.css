@@ -40,7 +40,7 @@ html:has(.b), body:has(.b) { overflow-x: clip; }
 /* Header */
 .b-head { position: fixed; inset: 0 0 auto; z-index: 300; color: var(--white); transition: background-color .3s var(--ease), color .3s var(--ease); }
 .b-head__in { display: flex; align-items: center; gap: 36px; height: 76px; padding: 0 var(--b-gut); max-width: calc(var(--maxw) + var(--b-gut) * 2); margin: 0 auto; }
-.b-head__brand { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+.b-head__brand { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; }
 .b-head__nav { display: flex; gap: 32px; font-size: 16px; }
 .b-head__nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .b-head__nav a:hover { text-decoration: underline; text-underline-offset: 6px; }

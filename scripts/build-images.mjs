@@ -16,8 +16,8 @@ const root = path.resolve(import.meta.dirname, '..')
 const out = path.join(root, 'public/img')
 const SETS = [
   // A cover is 305px wide at most, so 640 is sharp on a 2x screen and 960/1280 on denser or zoomed ones.
-  { dir: 'seed/covers', widths: [400, 640, 960, 1280], webp: { quality: 86, smartSubsample: true, effort: 6 }, sharpen: true },
-  { dir: 'seed/logos', widths: [400], webp: { quality: 92, alphaQuality: 100, smartSubsample: true, effort: 6 } },
+  { dir: 'seed/covers', widths: [400, 500, 640, 960, 1280], webp: { quality: 86, smartSubsample: true, effort: 6 }, sharpen: true },
+  { dir: 'seed/logos', widths: [200, 400], webp: { quality: 88, alphaQuality: 90, smartSubsample: true, effort: 6 } },
 ]
 
 fs.rmSync(out, { recursive: true, force: true })

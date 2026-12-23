@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { Mark } from './Mark'
+import { Wordmark } from '../Wordmark'
 
 const NAV = [
   { href: '#work', label: 'Work' },
@@ -31,14 +31,12 @@ export function HeaderB({ meetingUrl, phone, email }: { meetingUrl: string; phon
   }, [open])
 
   const ext = /^https?:/.test(meetingUrl) ? { target: '_blank', rel: 'noreferrer' } : {}
-  const light = solid && !open
 
   return (
     <header className={`b-head${solid ? ' is-solid' : ''}${open ? ' is-open' : ''}`}>
       <div className="b-head__in">
         <a href="#top" className="b-head__brand" aria-label="Dcastalia, back to top" onClick={() => setOpen(false)}>
-          <Mark tone={light ? 'graphite' : 'white'} />
-          <span>Dcastalia</span>
+          <Wordmark />
         </a>
         <nav className="b-head__nav" aria-label="Sections">
           {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}

@@ -1,13 +1,14 @@
 'use client'
 import { useLayoutEffect, useRef } from 'react'
 import { EASE, gsap, prefersReducedMotion } from '../../lib/motion'
-import { HeroArt } from './HeroArt'
+import { HeroStage } from './HeroStage'
+import type { WorkItem } from './WorkGrid'
 
 type Stat = { value: number; suffix?: string | null; label: string; note?: string | null; id?: string | null }
 
 const useIso = typeof window === 'undefined' ? () => {} : useLayoutEffect
 
-export function Hero({ title, subtitle, stats }: { title: string; subtitle?: string | null; stats: Stat[] }) {
+export function Hero({ title, subtitle, stats, featured }: { title: string; subtitle?: string | null; stats: Stat[]; featured: WorkItem[] }) {
   const root = useRef<HTMLElement>(null)
   const lines = title.split('\n').map((l) => l.trim()).filter(Boolean)
 
@@ -32,19 +33,10 @@ export function Hero({ title, subtitle, stats }: { title: string; subtitle?: str
         .to(crane, { strokeDashoffset: 0, duration: 1.5, ease: EASE, stagger: { amount: 0.85, from: 'start' } }, 1.05)
         .to(hook, { strokeDashoffset: 0, duration: 1.15, ease: EASE, stagger: 0.08 }, 1.75)
 
-      // Subtle living motion on the suspended crane hook after it finishes drawing.
-      gsap.to('.art-hook-group', {
-        y: 5,
-        duration: 4.2,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-        delay: 2.9,
-      })
-
       const mm = gsap.matchMedia()
       mm.add('(min-width: 768px)', () => {
         gsap.from('.hero__line > span', { yPercent: 110, duration: 1.15, ease: EASE, stagger: 0.12, delay: 0.12 })
+        gsap.from('.hero__work', { y: -18, opacity: 0, duration: 1.2, ease: EASE, delay: 0.35 })
       })
       mm.add('(max-width: 767px)', () => {
         // Never hide H1 with opacity: 0 on mobile (protects LCP).
@@ -72,16 +64,18 @@ export function Hero({ title, subtitle, stats }: { title: string; subtitle?: str
 
   return (
     <section id="top" className="hero" ref={root}>
-      <HeroArt className="hero__art" />
-      <div className="wrap hero__body">
-        <h1 className="hero__title">
-          {lines.map((l, i) => (
-            <span key={i} className={`hero__line${i > 0 ? ' is-muted' : ''}`}>
-              <span>{l}</span>{' '}
-            </span>
-          ))}
-        </h1>
-        {subtitle && <p className="hero__sub">{subtitle}</p>}
+      <div className="wrap hero__main">
+        <div className="hero__copy">
+          <h1 className="hero__title">
+            {lines.map((l, i) => (
+              <span key={i} className={`hero__line${i > 0 ? ' is-muted' : ''}`}>
+                <span>{l}</span>{' '}
+              </span>
+            ))}
+          </h1>
+          {subtitle && <p className="hero__sub">{subtitle}</p>}
+        </div>
+        <HeroStage items={featured} />
       </div>
       <div className="wrap hero__stats">
         {stats.map((s, i) => (

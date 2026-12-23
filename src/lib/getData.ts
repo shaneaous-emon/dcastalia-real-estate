@@ -25,7 +25,7 @@ export function img(m: number | Media | null | undefined): Img {
   const ready = m.filename ? READY[m.filename] : undefined
   if (ready && ready.bytes === m.filesize) {
     const at = (w: number) => `/img/${ready.stem}-${w}.webp`
-    return { ...base, url: at(ready.widths[Math.min(1, ready.widths.length - 1)]), srcSet: ready.widths.length > 1 ? ready.widths.map((w) => `${at(w)} ${w}w`).join(', ') : undefined }
+    return { ...base, url: at(ready.widths.find((w) => w >= 640) || ready.widths[ready.widths.length - 1]), srcSet: ready.widths.length > 1 ? ready.widths.map((w) => `${at(w)} ${w}w`).join(', ') : undefined }
   }
   const sizes = [m.sizes?.thumb, m.sizes?.card, m.sizes?.large].flatMap((s) => (s?.url && s.width ? [{ url: local(s.url), w: s.width }] : []))
   if (!sizes.length) return { ...base, url: local(m.url) }

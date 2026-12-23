@@ -45,6 +45,7 @@ export default async function Page() {
     ],
   }
 
+  const projects = works.map((w) => ({ id: w.id, name: w.name, url: w.url, linkType: w.linkType, thumb: img(w.thumbnail) }))
   return (
     <>
       <SmoothScroll />
@@ -55,6 +56,7 @@ export default async function Page() {
           title={c.heroTitle || 'Digital flagship partner for\niconic real estate brands.'}
           subtitle={c.heroSubtitle}
           stats={(c.stats || []).map((x) => ({ ...x, value: x.value ?? 0 }))}
+          featured={projects.slice(0, 5)}
         />
         <Marquee
           title={c.marqueeTitle || 'Trusted by 150+ real estate brands'}
@@ -68,7 +70,7 @@ export default async function Page() {
           mobileInitial={c.worksMobileInitial}
           mobileLayout={c.worksMobileLayout === 'slider' ? 'slider' : 'stack'}
           moreLabel={c.worksMoreLabel}
-          items={works.map((w) => ({ id: w.id, name: w.name, url: w.url, linkType: w.linkType, thumb: img(w.thumbnail) }))}
+          items={projects}
         />
         <Services title={c.servicesTitle || ''} subtitle={c.servicesSubtitle} groups={c.serviceGroups || []} />
         <ClientWall
