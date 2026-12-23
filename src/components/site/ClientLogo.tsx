@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import type { Img } from '../../lib/getData'
 
@@ -41,19 +40,20 @@ export function ClientLogo({
   const p = PRESET[variant]
   const box = logoBox(logo.width, logo.height, p.area, p.maxW, p.maxH)
   return (
-    <Image
+    <img
       className={`logo-img ${className || ''}`}
       style={{ '--lw': box.w, '--lh': box.h } as CSSProperties}
-      src={logo.url}
-      alt={logo.alt || `${name} logo`}
-      width={logo.width}
-      height={logo.height}
-      sizes={`${Math.ceil(box.w)}px`}
       // The marquee keeps moving, so its logos load up front (at low priority) instead of popping in
       // as they slide into view. Wall logos stay lazy.
       loading={variant === 'marquee' ? 'eager' : 'lazy'}
       fetchPriority={variant === 'marquee' ? 'low' : undefined}
-      unoptimized={logo.url.endsWith('.svg')}
+      src={logo.url}
+      srcSet={logo.srcSet}
+      alt={logo.alt || `${name} logo`}
+      width={logo.width}
+      height={logo.height}
+      sizes={`${Math.ceil(box.w)}px`}
+      decoding="async"
     />
   )
 }

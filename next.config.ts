@@ -6,18 +6,13 @@ import { fileURLToPath } from 'url'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const nextConfig: NextConfig = {
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    // The stored covers are 960px wide, so larger candidates only made the HTML heavier.
-    deviceSizes: [640, 828, 1080, 1440, 1920],
-    imageSizes: [64, 128, 200, 256, 384],
-    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/brand/**' }],
-    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
-  },
+  // Pictures are ready-made (scripts/build-images.mjs). Vercel's image service has a monthly limit
+  // shared by every project in the account, and past it pictures fail, so it stays off.
+  images: { unoptimized: true },
   poweredByHeader: false,
   async headers() {
     return [
+      { source: '/img/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       {
         source: '/((?!admin|api).*)',
         headers: [

@@ -31,7 +31,7 @@ export default async function PageB() {
           stats={(c.stats || []).map((x) => ({ ...x, value: x.value ?? 0 }))}
           trust={c.marqueeTitle || ''}
           meetingUrl={meetingUrl}
-          covers={works.map((w) => ({ id: w.id, name: w.name, img: img(w.thumbnail, 'card'), href: w.url }))}
+          covers={works.map((w) => ({ id: w.id, name: w.name, img: img(w.thumbnail), href: w.url }))}
           logos={clients.filter((x) => x.inMarquee && x.logo && !inHero.has(x.name)).map((x) => ({ id: x.id, name: x.name, img: img(x.logo), href: bestLink(x) }))}
         />
         <WorkB
@@ -41,7 +41,7 @@ export default async function PageB() {
           mobileInitial={c.worksMobileInitial}
           mobileLayout={c.worksMobileLayout === 'slider' ? 'slider' : 'stack'}
           moreLabel={c.worksMoreLabel}
-          items={works.map((w) => ({ id: w.id, name: w.name, url: w.url, linkType: w.linkType, thumb: img(w.thumbnail, 'card') }))}
+          items={works.map((w) => ({ id: w.id, name: w.name, url: w.url, linkType: w.linkType, thumb: img(w.thumbnail) }))}
         />
         <ServicesB title={c.servicesTitle || ''} subtitle={c.servicesSubtitle} groups={c.serviceGroups || []} />
         <DirectoryB

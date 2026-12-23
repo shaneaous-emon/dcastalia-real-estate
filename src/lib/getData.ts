@@ -1,20 +1,35 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
+import images from './images.json'
 import type { Client, Media, PageContent, SiteSetting, Testimonial, Work } from '../payload-types'
 
-export type Img = { url: string; width: number; height: number; alt: string } | null
+export type Img = { url: string; width: number; height: number; alt: string; srcSet?: string } | null
 
-export function img(m: number | Media | null | undefined, size?: 'thumb' | 'card' | 'large'): Img {
-  if (!m || typeof m !== 'object' || !m.url) return null
-  const s = size && m.sizes?.[size]
-  let url = (s && s.url) || m.url
-  // Same-origin media is served by Payload; keep it relative so next/image treats it as local.
+const READY = images as Record<string, { bytes: number; stem: string; widths: number[] }>
+
+/** Same-origin media is served by Payload; keep the address relative. */
+function local(url: string) {
   const origin = process.env.NEXT_PUBLIC_SERVER_URL
-  if (origin && url.startsWith(origin)) url = url.slice(origin.length)
-  const width = (s && s.width) || m.width || 1
-  const height = (s && s.height) || m.height || 1
-  return { url, width, height, alt: m.alt || '' }
+  return origin && url.startsWith(origin) ? url.slice(origin.length) : url
+}
+
+/**
+ * Address and sizes of an image. Files that ship with the site use the ready-made ones in public/img
+ * (scripts/build-images.mjs). Anything uploaded in the admin uses the sizes Payload made on upload.
+ * Neither goes through Vercel's image service.
+ */
+export function img(m: number | Media | null | undefined): Img {
+  if (!m || typeof m !== 'object' || !m.url) return null
+  const base = { width: m.width || 1, height: m.height || 1, alt: m.alt || '' }
+  const ready = m.filename ? READY[m.filename] : undefined
+  if (ready && ready.bytes === m.filesize) {
+    const at = (w: number) => `/img/${ready.stem}-${w}.webp`
+    return { ...base, url: at(ready.widths[Math.min(1, ready.widths.length - 1)]), srcSet: ready.widths.length > 1 ? ready.widths.map((w) => `${at(w)} ${w}w`).join(', ') : undefined }
+  }
+  const sizes = [m.sizes?.thumb, m.sizes?.card, m.sizes?.large].flatMap((s) => (s?.url && s.width ? [{ url: local(s.url), w: s.width }] : []))
+  if (!sizes.length) return { ...base, url: local(m.url) }
+  return { ...base, url: sizes[Math.min(1, sizes.length - 1)].url, srcSet: sizes.map((s) => `${s.url} ${s.w}w`).join(', ') }
 }
 
 export const getPageData = cache(async () => {

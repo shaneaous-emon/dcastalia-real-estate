@@ -68,7 +68,7 @@ export default async function Page() {
           mobileInitial={c.worksMobileInitial}
           mobileLayout={c.worksMobileLayout === 'slider' ? 'slider' : 'stack'}
           moreLabel={c.worksMoreLabel}
-          items={works.map((w) => ({ id: w.id, name: w.name, url: w.url, linkType: w.linkType, thumb: img(w.thumbnail, 'card') }))}
+          items={works.map((w) => ({ id: w.id, name: w.name, url: w.url, linkType: w.linkType, thumb: img(w.thumbnail) }))}
         />
         <Services title={c.servicesTitle || ''} subtitle={c.servicesSubtitle} groups={c.serviceGroups || []} />
         <ClientWall

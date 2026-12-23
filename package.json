@@ -1,6 +1,6 @@
 {
   "name": "dcastalia-real-estate",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "description": "Dcastalia real estate landing page with Payload CMS admin",
   "type": "module",
@@ -13,6 +13,7 @@
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/seed.ts",
+    "images": "node scripts/build-images.mjs",
     "db:local": "node scripts/local-db.mjs",
     "version:save": "node scripts/version.mjs save",
     "version:restore": "node scripts/version.mjs restore",

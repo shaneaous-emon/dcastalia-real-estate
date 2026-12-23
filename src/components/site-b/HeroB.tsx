@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import type { Img } from '../../lib/getData'
 import { ClientLogo } from '../site/ClientLogo'
+import { Cover } from '../site/Cover'
 
 type Stat = { id?: string | null; value: number; suffix?: string | null; label: string; note?: string | null }
 export type Lit = { id: number | string; name: string; img: Img; href?: string | null }
@@ -63,7 +63,7 @@ export function HeroB({ title, subtitle, stats, trust, meetingUrl, covers, logos
           const item = kind === 'cover' ? covers[ci++] : logos[li++]
           if (!item?.img) return <span key={i} className={`b-bay b-bay--dark${kind === 'cover' ? ' b-bay--2' : ''}`} style={style} aria-hidden="true" />
           const body = kind === 'cover'
-            ? <Image src={item.img.url} alt="" fill sizes="(min-width: 1024px) 20vw, 50vw" loading={ci <= 2 ? 'eager' : 'lazy'} fetchPriority={ci === 1 ? 'high' : undefined} />
+            ? <Cover image={item.img} sizes="(min-width: 1024px) 20vw, 50vw" eager={ci <= 2} first={ci === 1} />
             : <ClientLogo logo={item.img} name={item.name} variant="bay" />
           const cls = `b-bay b-bay--${kind}${kind === 'cover' ? ' b-bay--2' : ''}`
           return item.href

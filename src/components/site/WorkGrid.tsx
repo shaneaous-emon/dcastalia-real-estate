@@ -1,7 +1,7 @@
 'use client'
-import Image from 'next/image'
 import { useState } from 'react'
 import type { Img } from '../../lib/getData'
+import { Cover } from './Cover'
 
 export type WorkItem = {
   id: number | string
@@ -48,7 +48,7 @@ export function WorkGrid({
             <>
               <span className="wgrid__img">
                 {w.thumb ? (
-                  <Image src={w.thumb.url} alt="" fill sizes="(min-width: 1440px) 305px, (min-width: 720px) 23vw, 46vw" />
+                  <Cover image={w.thumb} sizes="(min-width: 1440px) 305px, (min-width: 720px) 23vw, 46vw" />
                 ) : (
                   <span className="wgrid__empty">{w.name}</span>
                 )}
