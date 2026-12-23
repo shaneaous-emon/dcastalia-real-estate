@@ -90,6 +90,7 @@ _versions.md, _backups/    version log; saved content + media per version (`scri
    - H1 "Digital flagship partner for / iconic real estate brands." The second line is grey.
    - Subtitle, then 3 counters (17+, 150+, 250+).
    - Background: architecture line-art SVG (`HeroArt.tsx`) that draws itself with stroke-dashoffset.
+   - From 1024px wide the hero is the first screen (`min(100svh, 900px)`): title at the top, counters on the bottom edge, spacing from the screen height. Check 1366x768 and 1280x720 after any change here.
 3. **Marquee** "Trusted by 150+ real estate brands": two rows moving in opposite directions (40s; 30s on mobile). Logos are grey by default and turn original colour on hover; hovering also pauses the row. Clients appear here when `inMarquee = true`.
 4. **Selected work** (`#work`, paper `#F4F5F5`): 20 projects, all visible, in one compact grid shared by both designs (`WorkGrid.tsx`): 4 in a row from 720px, 2 on phones, only the name (plus link type on desktop) under each. Keep the count a multiple of 4. Thumbnails are case-study style covers (a designed mockup), never a plain homepage screenshot.
    - No scroll-linked motion here. How many show first (desktop / phones) and the phone layout are set in the admin; the rest open with "Show more".
@@ -106,9 +107,10 @@ _versions.md, _backups/    version log; saved content + media per version (`scri
    - Shows 16 cards on desktop and 10 on mobile, then a "Show all 150+ brands" button.
 7. **Reviews** (white):
    - Rating/award strip with 4 tiles.
-   - Testimonial slider: 3 cards visible on desktop with arrows; on mobile swipe plus dots.
-   - Video testimonial type is reserved for later.
-8. **Contact** (`#contact`, dark): phone and email, a 4-field form (Name, Phone/WhatsApp, Company, "What do you need?" select), "Send enquiry", and an "or chat on WhatsApp" text link.
+   - Review slider (`lib/useSlider.ts`, shared with `/b`): 3 cards visible on desktop with arrows, 2 on tablets, swipe on phones, and a thin position bar. It moves on by one card every 6.5s while on screen, waits while the pointer or focus is on the row, stops for good once the visitor moves it, and is off for reduced motion.
+   - 13 real estate reviews, each the headline line of a verified review on clutch.co/profile/dcastalia. Add more only from there or from the client; never write one.
+   - Video testimonial type is reserved for later (no client video reviews exist yet).
+8. **Contact** (`#contact`, dark): phone and email, a 4-field form (Name, Phone/WhatsApp, Company, "What do you need?" select), "Send enquiry", and an "or chat on WhatsApp" text link. The select is a real `<select>`: desktop Chrome and Edge open our own styled panel (`appearance: base-select`), other browsers the system list in matching colours, phones their own picker.
 9. **Footer**: © line, address, social links (empty URLs are hidden).
 
 ### Design option B (`/b`, draft, noindex)
@@ -244,11 +246,11 @@ A missing migration means the production build fails with `errorMissingColumn`.
 ## 11. Open tasks / known gaps
 
 1. **Clients.** 69 clients, all with logos, in the Figma sequence. "Visit site" appears only when the live site is Dcastalia's work (credit on the site, or linked from Dcastalia's case study). No link while a site is under construction or when another agency is credited.
-2. **Selected work covers.** 20 projects: 12 Behance covers, 8 scene covers (`*-v3.jpg`: Infinity Holdings, Signature11, Edison, Anwar Landmark; `*-v4.jpg`: Fortress, Concord, ACE, Mirana). Brissie, Green Land and Besthome are held back (`WORKS_HELD_BACK`). When a Behance case study is published for one of those, use its cover.
-3. **Clutch profile URL** (Reviews link) and LinkedIn/Facebook/Instagram URLs are empty in the admin.
+2. **Selected work covers.** 20 projects: 12 Behance covers, 8 scene covers (`*-v3.jpg`: Infinity Holdings, Signature11, Edison, Anwar Landmark; `*-v4.jpg`: Concord, ACE, Mirana; `*-v5.jpg`: Fortress, the site's opening screen). Brissie, Green Land and Besthome are held back (`WORKS_HELD_BACK`). When a Behance case study is published for one of those, use its cover.
+3. **Social URLs:** check LinkedIn/Facebook/Instagram in the admin. The Clutch link is set (it redirects to clutch.co/profile/dcastalia).
 4. **Logos** are PNG exports. Swap in SVGs when available ("Upload logos" button).
 5. **Graphik webfont:** if the licence allows, add `.woff2` files to `public/fonts` and point the `@font-face` rules at them.
 6. **Enquiry emails:** add `RESEND_API_KEY` and `EMAIL_FROM` on Vercel.
 7. **Vercel Web Analytics:** enable in the dashboard (Analytics tab).
-8. **Video testimonials:** the schema has a `type: video` option; the UI does not render it yet.
+8. **Video testimonials:** the schema has a `type: video` option; the UI does not render it yet. As of 2026-12-23 there are no client video reviews on Clutch, dcastalia.com or the YouTube channel (only project showcase films).
 9. **Optional:** move to `dcastalia.com/real-estate` or a subdomain.

@@ -125,7 +125,7 @@ export type SeedWork = {
 // made in the same manner for projects without one: a photographed scene with the client's real
 // website on the screen and their own logo.
 export const WORKS: SeedWork[] = [
-  { name: 'Fortress Developments', description: 'Cinematic website for a luxury residential developer', cover: 'cover-fortress-developments-v4', linkType: 'live', url: 'https://fortress.com.bd/' },
+  { name: 'Fortress Developments', description: 'Cinematic website for a luxury residential developer', cover: 'cover-fortress-developments-v5', linkType: 'live', url: 'https://fortress.com.bd/' },
   { name: 'InnStar Limited', description: 'Architectural digital experience and interactive buyer journey', cover: 'cover-innstar-limited', linkType: 'live', url: 'https://www.innstarbd.com/' },
   { name: 'Concord', description: 'Aerial-led website with ongoing, completed and upcoming projects', cover: 'cover-concord-v4', linkType: 'live', url: 'https://concordrealestatebd.com/' },
   { name: 'ACE Developers', description: 'Bright, type-led website built around everyday life', cover: 'cover-ace-developers-v4', linkType: 'live', url: 'https://ace.com.bd/' },
@@ -150,8 +150,20 @@ export const WORKS: SeedWork[] = [
 /** Not in Selected work for now (tick Published in the admin to bring one back). They stay in the client list with their links. */
 export const WORKS_HELD_BACK = ['Brissie Estate', 'Green Land Development', 'Besthome Properties']
 
+// Real estate client reviews, each the headline line of a verified review on Dcastalia's Clutch
+// profile (clutch.co/profile/dcastalia). Order = order in the slider.
 export const QUOTES = [
   { quote: 'The degree of professionalism in their project management style was outstanding.', author: 'Rahmanur Rashid Hillol', role: 'Senior Marketing Executive', company: 'Rangs Properties' },
+  { quote: 'Their professionalism and proficiency in their areas of expertise were truly commendable.', author: 'Shourov Ahmed', role: 'Senior Executive, Brand & Marketing', company: 'Sanmar Properties' },
+  { quote: 'They were highly knowledgeable on the basis of design, modern technology, and content development.', author: 'Abdullah Al Tushar', role: 'Manager & Head of Marketing', company: 'JCX Developments' },
   { quote: 'Dcastalia Limited was very engaging, and each member demonstrated great expertise in their respective area.', author: 'Rafid Khan', role: 'Director', company: 'Assurance Developments' },
+  { quote: 'They gave a lot of thought to each phase of the project as if they were the owners of the company.', author: 'Md. Maruf Hasan', role: 'Digital Marketing Specialist', company: 'Amin Mohammad Lands Development' },
+  { quote: 'They were always friendly and open to last-minute changes.', author: 'Pratik Sengupta', role: 'Brand Manager', company: 'InnStar Limited' },
   { quote: 'They provided consistent performance with their projects through the years, which was highly appreciated.', author: 'Md. Rafiuzzaman', role: 'Sr. Executive', company: 'Credence Housing' },
+  { quote: 'The team combined design sensibility with solid development skills, which made the launch smooth.', author: 'Ataullah Akram', role: 'Sr Creative Designer', company: 'Besthome Properties' },
+  { quote: 'They were very professional and highly experienced.', author: 'Nazmul Hasan', role: 'Head of Marketing & Branding', company: 'Anwar Landmark' },
+  { quote: 'We loved how innovative they were as they came up with more refined and sensible ideas than some of our ideas.', author: 'Kamrul Islam', role: 'General Manager', company: 'Nassa Holdings' },
+  { quote: 'We faced absolutely no issues regarding timely delivery and communication.', author: 'Md. Shoriful Islam', role: 'Sr. Executive', company: 'Kopotakkho Homes' },
+  { quote: 'They went out of their way to create a website and an application for me.', author: 'T M Tause Rana', role: 'Marketing Consultant', company: 'Coral Reef Properties' },
+  { quote: 'Working with Dcastalia Limited was incredibly satisfying.', author: 'Misbahur Rashid', role: 'IT Manager', company: 'Formonic Design & Construction' },
 ]

@@ -1,6 +1,7 @@
 'use client'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { EASE, gsap, prefersReducedMotion } from '../../lib/motion'
+import { REVIEW_MS, useSlider } from '../../lib/useSlider'
 import { Arrow } from './Arrow'
 
 type Rating = { id?: string | null; value?: string | null; title: string; note?: string | null; showStars?: boolean | null }
@@ -34,58 +35,8 @@ export function Reviews({ title, ratings, quotes, linkLabel, linkUrl }: {
 }) {
   const root = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState(0)
-  const [canPrev, setCanPrev] = useState(false)
-  const [canNext, setCanNext] = useState(false)
-
-  const update = useCallback(() => {
-    const t = track.current
-    if (!t) return
-    const card = t.firstElementChild as HTMLElement | null
-    const step = card ? card.offsetWidth + parseFloat(getComputedStyle(t).columnGap || '0') : 1
-    setActive(Math.round(t.scrollLeft / step))
-    setCanPrev(t.scrollLeft > 4)
-    setCanNext(t.scrollLeft + t.clientWidth < t.scrollWidth - 4)
-  }, [])
-
-  useEffect(() => {
-    update()
-    const t = track.current
-    if (!t) return
-    t.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-
-    // Mouse drag-to-scroll for testimonials track
-    let down = false
-    let startX = 0
-    let startLeft = 0
-    const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return
-      down = true
-      startX = e.clientX
-      startLeft = t.scrollLeft
-      t.classList.add('is-dragging')
-    }
-    const onMove = (e: PointerEvent) => {
-      if (!down) return
-      t.scrollLeft = startLeft - (e.clientX - startX)
-    }
-    const onUp = () => {
-      down = false
-      t.classList.remove('is-dragging')
-    }
-    t.addEventListener('pointerdown', onDown)
-    window.addEventListener('pointermove', onMove)
-    window.addEventListener('pointerup', onUp)
-
-    return () => {
-      t.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-      t.removeEventListener('pointerdown', onDown)
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerup', onUp)
-    }
-  }, [update])
+  const bar = useRef<HTMLDivElement>(null)
+  const { canPrev, canNext, go } = useSlider(track, bar, REVIEW_MS)
 
   useEffect(() => {
     const el = root.current
@@ -110,19 +61,6 @@ export function Reviews({ title, ratings, quotes, linkLabel, linkUrl }: {
     io.observe(el)
     return () => io.disconnect()
   }, [])
-
-  const go = (dir: number) => {
-    const t = track.current
-    if (!t) return
-    const card = t.firstElementChild as HTMLElement | null
-    const step = card ? card.offsetWidth + parseFloat(getComputedStyle(t).columnGap || '0') : t.clientWidth
-    t.scrollBy({ left: dir * step, behavior: 'smooth' })
-  }
-  const goTo = (i: number) => {
-    const t = track.current
-    const card = t?.children[i] as HTMLElement | undefined
-    if (t && card) t.scrollTo({ left: card.offsetLeft - t.offsetLeft, behavior: 'smooth' })
-  }
 
   const heading = title.split('\n')
   return (
@@ -174,11 +112,7 @@ export function Reviews({ title, ratings, quotes, linkLabel, linkUrl }: {
               ))}
             </div>
             <div className="reviews__foot">
-              <div className="dots" role="tablist" aria-label="Choose testimonial">
-                {quotes.map((q, i) => (
-                  <button key={q.id} type="button" role="tab" aria-selected={active === i} aria-label={`Testimonial ${i + 1}`} className={active === i ? 'is-active' : ''} onClick={() => goTo(i)} />
-                ))}
-              </div>
+              <div className="slider-bar" ref={bar} aria-hidden="true"><span /></div>
               {linkUrl && linkLabel && (
                 <a className="text-link text-link--dark" href={linkUrl} target="_blank" rel="noreferrer">{linkLabel}<Arrow /></a>
               )}

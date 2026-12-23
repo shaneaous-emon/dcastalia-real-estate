@@ -142,15 +142,30 @@ export async function updateWorks(ctx: Ctx) {
   })
 }
 
+/** Adds the reviews that are not there yet and puts the listed ones in order. Nothing is removed or reworded. */
+async function syncTestimonials({ payload, req }: Ctx) {
+  const listed = new Set<number | string>()
+  for (const [i, q] of QUOTES.entries()) {
+    const found = await payload.find({ collection: 'testimonials', where: { author: { equals: q.author } }, limit: 1, depth: 0, req })
+    if (found.docs[0]) {
+      await payload.update({ collection: 'testimonials', id: found.docs[0].id, data: orderKey(i), req })
+      listed.add(found.docs[0].id)
+    } else {
+      const created = await payload.create({ collection: 'testimonials', data: { ...q, type: 'text', source: 'Clutch', rating: 5, published: true, ...orderKey(i) }, req })
+      listed.add(created.id)
+      payload.logger.info(`Review added: ${q.author}, ${q.company}`)
+    }
+  }
+  const all = await payload.find({ collection: 'testimonials', sort: '_order', limit: 200, depth: 0, pagination: false, req })
+  let next = QUOTES.length
+  for (const doc of all.docs) if (!listed.has(doc.id)) await payload.update({ collection: 'testimonials', id: doc.id, data: orderKey(next++), req })
+}
+
 export async function seedContent(ctx: Ctx) {
   const { payload, req } = ctx
   await syncClients(ctx)
   await syncWorks(ctx)
-  for (const q of QUOTES) {
-    const found = await payload.find({ collection: 'testimonials', where: { author: { equals: q.author } }, limit: 1, depth: 0, req })
-    if (found.docs.length) continue
-    await payload.create({ collection: 'testimonials', data: { ...q, type: 'text', source: 'Clutch', rating: 5, published: true }, req })
-  }
+  await syncTestimonials(ctx)
   // Make sure the globals exist with their defaults.
   await payload.updateGlobal({ slug: 'page-content', data: {}, req })
   await payload.updateGlobal({ slug: 'site-settings', data: {}, req })
@@ -179,5 +194,22 @@ export async function updateContent(ctx: Ctx) {
     payload.logger.info('Services copy updated')
   } else {
     payload.logger.info('Services copy was edited in the admin, left as it is')
+  }
+}
+
+/** v2.2: ten more Clutch reviews for the slider, and the Fortress cover with the site's opening screen. */
+export async function updateV22(ctx: Ctx) {
+  const { payload, req } = ctx
+  const total = (await payload.count({ collection: 'clients', req })).totalDocs
+  if (!total) return
+  await syncTestimonials(ctx)
+  const fortress = WORKS.find((w) => w.name === 'Fortress Developments')
+  const found = await payload.find({ collection: 'works', where: { name: { equals: 'Fortress Developments' } }, limit: 1, depth: 1, req })
+  const work = found.docs[0]
+  const current = work && typeof work.thumbnail === 'object' ? work.thumbnail?.filename : null
+  // Only where the earlier cover is still in place, so a cover chosen in the admin stays.
+  if (fortress && work && (!current || current === 'cover-fortress-developments-v4.jpg')) {
+    const thumbnail = await upload(ctx, coverFile(fortress.cover), `${fortress.name} website case study cover`)
+    if (thumbnail) await payload.update({ collection: 'works', id: work.id, data: { thumbnail }, req })
   }
 }

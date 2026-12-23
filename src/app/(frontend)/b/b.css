@@ -135,8 +135,17 @@ html:has(.b), body:has(.b) { overflow-x: clip; }
 .b-rev__top ul { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
 .b-rev__top strong { display: block; font-size: 17px; font-weight: 500; }
 .b-rev__top li span { font-size: 15px; color: var(--mute); }
-.b-rev__quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(32px, 4.4vw, 64px); margin: clamp(48px, 6vw, 88px) 0 32px; }
-.b-rev figure { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.b-rev__quotes { --g: clamp(32px, 4.4vw, 64px); display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--g) * 2) / 3); column-gap: var(--g); margin: clamp(48px, 6vw, 88px) 0 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; user-select: none; }
+.b-rev__quotes::-webkit-scrollbar { display: none; }
+.b-rev__quotes.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.b-rev__quotes:focus-visible { outline-offset: 8px; }
+.b-rev__foot { display: flex; align-items: center; justify-content: space-between; gap: 24px 32px; }
+.b-rev__nav { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; }
+.b-rev__nav .slider-bar { margin-right: 16px; }
+.b-rev__nav button { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--b-line); border-radius: 4px; background: transparent; color: var(--ink); }
+.b-rev__nav button:hover:not(:disabled) { border-color: var(--ink); }
+.b-rev__nav button:disabled { opacity: .35; cursor: default; }
+.b-rev figure { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; scroll-snap-align: start; padding-top: 24px; border-top: 1px solid var(--ink); }
 .b-rev blockquote { font-size: clamp(20px, 1.75vw, 24px); font-weight: 300; line-height: 1.38; letter-spacing: -0.015em; }
 .b-rev figcaption strong { display: block; font-size: 16px; font-weight: 500; }
 .b-rev figcaption span { font-size: 15px; color: var(--mute); }
@@ -155,6 +164,16 @@ html:has(.b), body:has(.b) { overflow-x: clip; }
 .b .field input, .b .field select { color: var(--ink); font-size: 17px; font-weight: 400; }
 .b .field input::placeholder, .b .field select.is-empty { color: var(--mute); }
 .b .field--select svg { color: var(--mute); }
+.b .field select { color-scheme: light; }
+.b .field select option { background: var(--white); color: var(--ink); }
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    .b .field select::picker(select) { border-color: var(--b-line); border-radius: 4px; background: var(--white); color: var(--ink); box-shadow: 0 18px 44px rgba(23, 26, 28, .16); }
+    .b .field select option { background: transparent; color: var(--slate); font-size: 16px; }
+    .b .field select option:hover, .b .field select option:focus-visible { background: var(--paper); color: var(--ink); }
+    .b .field select option:checked { color: var(--ink); }
+  }
+}
 .b .form__actions { flex-wrap: wrap; gap: 12px 24px; }
 .b .form .btn--light { height: 50px; border-radius: 4px; background: var(--ink); color: var(--white); font-size: 16px; }
 .b .form .btn--light:disabled { opacity: .55; cursor: progress; }
@@ -198,9 +217,13 @@ html:has(.b), body:has(.b) { overflow-x: clip; }
   .b-floor ul, .b-floor:nth-of-type(n) ul { min-height: 104px; border-top: 1px solid var(--ink); }
   .b-floor li:first-child { border-left: 0; }
   .b-rev__top, .b-contact__in { grid-template-columns: minmax(0, 1fr); }
-  .b-rev__quotes { grid-template-columns: minmax(0, 1fr); }
+  .b-rev__quotes { grid-auto-columns: calc((100% - var(--g)) / 2); }
 }
 @media (max-width: 639px) {
+  .b-rev__quotes { --g: 20px; grid-auto-columns: 84%; margin-right: calc(var(--b-gut) * -1); padding-right: var(--b-gut); }
+  .b-rev__nav button { display: none; }
+  .b-rev__foot { flex-direction: column-reverse; align-items: stretch; }
+  .b-rev__nav .slider-bar { max-width: none; margin-right: 0; }
   /* Four bays wide on a phone: the last wing steps out so logos stay readable. */
   .b-hero { --gap: 7px; --bw: calc((100vw - var(--gap) * 5) / 4); }
   .b-tower { grid-template-columns: repeat(4, var(--bw)); }
@@ -219,5 +242,5 @@ html:has(.b), body:has(.b) { overflow-x: clip; }
   .b-more--m { display: flex; }
   .b-more .b-btn { width: 100%; }
   .b-foot { flex-wrap: wrap; }
-  .b-foot ul { margin-left: 0; width: 100%; }
+  .b-foot ul { margin-left: 0; width: 100%; flex-wrap: wrap; gap: 0 24px; }
 }

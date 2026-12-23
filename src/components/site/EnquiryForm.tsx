@@ -39,7 +39,7 @@ export function EnquiryForm({ whatsapp, button, success }: { whatsapp?: string |
       <label className="field field--select">
         <span className="sr-only">What do you need?</span>
         <select name="message" value={need} onChange={(e) => setNeed(e.target.value)} className={need ? '' : 'is-empty'}>
-          <option value="" disabled>What do you need?</option>
+          <option value="" disabled hidden>What do you need?</option>
           {NEEDS.map((n) => <option key={n} value={n}>{n}</option>)}
         </select>
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" stroke="currentColor" fill="none" strokeWidth="1.2" /></svg>

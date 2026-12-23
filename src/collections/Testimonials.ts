@@ -9,7 +9,7 @@ export const Testimonials: CollectionConfig = {
     group: 'Content',
     useAsTitle: 'author',
     defaultColumns: ['author', 'company', 'type', 'published'],
-    description: 'Client quotes in "Rated 4.9". Video testimonials can be added later.',
+    description: 'Client reviews in the "Rated 4.9" slider. Drag rows to change the order.',
   },
   access: { read: publishedOrLoggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
