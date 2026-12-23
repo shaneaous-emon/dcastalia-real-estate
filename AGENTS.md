@@ -87,11 +87,11 @@ _versions.md, _backups/    version log; saved content + media per version (`scri
 ## 4. Page sections (top to bottom)
 
 1. **Header** (fixed): the supplied text logo only, no icon (`Wordmark.tsx`, from `public/brand/dcastalia-wordmark-*.svg`; never redraw or retype it); transparent over the dark hero; turns white with blur after 80px of scroll. Nav: Work, Services, Clients, Contact, plus "Book a meeting" (link comes from Site Settings → meetingUrl). Below 1024px it collapses to a full-screen dark menu.
-2. **Hero** (dark `#171A1C`), copy left, stage right:
-   - H1 "Digital flagship partner for / iconic real estate brands." (62px at most; 8vw on phones so each line fits). The second line is grey. Subtitle below.
-   - Stage (`HeroStage.tsx`): a line-art tower crane (`HeroArt.tsx`) draws itself and holds a project cover by two slings. The covers are the first five of Selected work, in admin order. They change once through and rest on the first; paused under pointer or focus, still for reduced motion. `--cw` (cover width) scales the whole stage; the drawing's coordinates assume the cover at x 240-640, y 100-413.
+2. **Hero** (dark `#171A1C`), copy left, drawing right:
+   - H1 "Digital flagship partner for / iconic real estate brands." (58px at most; 8vw on phones so each line fits). The second line is grey. Subtitle below.
+   - Skyline line-art (`HeroArt.tsx`) that draws itself, standing on the counters' top rule; then a few windows light up. No project cover or client picture in this hero: the user asked for it to stay out.
    - 3 counters (17+, 150+, 250+) in a slim row on the bottom edge.
-   - From 1024px wide the hero is the first screen (`min(100svh, 860px)`). Check 1366x768, 1280x720 and 390 after any change here. On phones the stage comes first, then the words, then the counters in one row.
+   - From 1024px wide the hero is the first screen (`min(100svh, 800px)`). Check 1366x768, 1280x720 and 390 after any change here. On phones the drawing comes first, then the words, then the counters in one row.
 3. **Marquee** "Trusted by 150+ real estate brands": two rows moving in opposite directions (40s; 30s on mobile). Logos are grey by default and turn original colour on hover; hovering also pauses the row. Clients appear here when `inMarquee = true`.
 4. **Selected work** (`#work`, paper `#F4F5F5`): 20 projects, all visible, in one compact grid shared by both designs (`WorkGrid.tsx`): 4 in a row from 720px, 2 on phones, only the name (plus link type on desktop) under each. Keep the count a multiple of 4. Thumbnails are case-study style covers (a designed mockup), never a plain homepage screenshot.
    - No scroll-linked motion here. How many show first (desktop / phones) and the phone layout are set in the admin; the rest open with "Show more".

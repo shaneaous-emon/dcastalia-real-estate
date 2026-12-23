@@ -158,25 +158,19 @@ ul { padding: 0; list-style: none; }
 }
 @keyframes menuIn { from { opacity: 0; transform: translateY(14px); } }
 
-/* Hero: copy on the left; on the right a crane holds the featured project covers. --cw is the
-   cover's width and everything on the stage scales from it. From 1024px the hero is the first
-   screen, with the counters on its bottom edge; it stops at 860px so the logo row still shows. */
-.hero { --cw: min(36vw, 520px, 57svh); position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: min(100svh, 860px); padding-top: 92px; background: var(--ink); color: var(--white); }
-.hero__main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) var(--cw); gap: 0 40px; align-items: end; }
+/* Hero: copy on the left, the skyline drawing on the right, standing on the counters' top rule and
+   running a little past the page margin. From 1024px the hero is the first screen; it stops at
+   800px so the logo row still shows. */
+.hero { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: min(100svh, 800px); padding-top: 96px; background: var(--ink); color: var(--white); }
+.hero__main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) min(42vw, 610px, 92svh); align-items: end; }
 .hero__copy { position: relative; z-index: 1; align-self: center; padding: 24px 0 40px; }
-.hero__title { font-size: clamp(38px, 4.3vw, 62px); font-weight: 300; line-height: 1.06; letter-spacing: -0.034em; }
+.hero__title { font-size: clamp(38px, 4vw, 58px); font-weight: 300; line-height: 1.08; letter-spacing: -0.034em; text-wrap: balance; }
 .hero__line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
 .hero__line > span { display: inline-block; }
 .hero__line.is-muted { color: var(--grey); }
 .hero__sub { max-width: 440px; margin-top: 28px; font-size: 18px; font-weight: 300; line-height: 1.5; color: #d9dee0; }
-.hero__stage { position: relative; margin: calc(var(--cw) * .25) 0 calc(var(--cw) * .07); }
-.hero__art { position: absolute; left: -60%; top: calc(var(--cw) * -.25); width: 190%; height: auto; max-width: none; color: var(--white); opacity: .3; pointer-events: none; }
-.hero__work { position: relative; display: block; }
-.hero__frame { position: relative; display: block; aspect-ratio: 1840 / 1440; overflow: hidden; border-radius: 6px; background: var(--ink-2); }
-.hero__cover { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--ease); }
-.hero__cover.is-on { opacity: 1; }
-.hero__name { position: absolute; left: 0; top: 100%; padding: 7px 12px 8px 0; background: var(--ink); font-size: 14px; line-height: 1.3; color: var(--soft); }
-a.hero__work:hover .hero__name { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+.hero__art { display: block; width: calc(100% + var(--pad-x) * .8); height: auto; max-width: none; color: var(--white); opacity: .42; pointer-events: none; }
+.art-window { opacity: .62; }
 .hero__stats { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--ink); }
 .stat { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; padding: 28px 20px 36px 32px; border-left: 1px solid var(--line-dark); }
 .stat:first-child { padding-left: 0; border-left: 0; }
@@ -186,19 +180,16 @@ a.hero__work:hover .hero__name { color: var(--white); text-decoration: underline
 .stat__label { font-size: 15px; font-weight: 500; line-height: 1.3; }
 .stat__note { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--grey); }
 @media (max-width: 1023px) {
-  .hero { --cw: 40vw; min-height: 0; padding-top: 88px; }
-  .hero__name { padding: 4px 10px 0 0; font-size: 13px; }
+  .hero { min-height: 0; padding-top: 104px; }
   .stat { display: block; padding: 24px 20px 32px; }
   .stat__num { font-size: 44px; letter-spacing: -1.8px; }
   .stat__num sup { font-size: 20px; }
   .stat__text { margin-top: 12px; }
 }
 @media (max-width: 767px) {
-  /* Phones: the crane on top, then the words, then the three counters in one row. */
-  .hero { --cw: min(62vw, 300px); padding-top: 72px; }
+  /* Phones: the drawing on top, then the words, then the three counters in one row. */
+  .hero { padding-top: 72px; }
   .hero__main { display: flex; flex-direction: column-reverse; align-items: stretch; }
-  .hero__stage { width: var(--cw); margin-left: auto; margin-right: calc(var(--cw) * .12); margin-bottom: calc(var(--cw) * .07 + 26px); }
-  .hero__name { top: calc(100% + var(--cw) * .07 + 1px); right: 0; padding: 8px 0 0; }
   .hero__copy { align-self: auto; padding: 32px 0 32px; }
   .hero__line { overflow: visible; padding: 0; margin: 0; }
   .hero__line > span { display: inline; }

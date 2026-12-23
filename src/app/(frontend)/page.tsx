@@ -56,7 +56,6 @@ export default async function Page() {
           title={c.heroTitle || 'Digital flagship partner for\niconic real estate brands.'}
           subtitle={c.heroSubtitle}
           stats={(c.stats || []).map((x) => ({ ...x, value: x.value ?? 0 }))}
-          featured={projects.slice(0, 5)}
         />
         <Marquee
           title={c.marqueeTitle || 'Trusted by 150+ real estate brands'}
