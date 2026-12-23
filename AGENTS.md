@@ -92,10 +92,7 @@ _versions.md, _backups/    version log; saved content + media per version (`scri
    - Background: architecture line-art SVG (`HeroArt.tsx`) that draws itself with stroke-dashoffset.
 3. **Marquee** "Trusted by 150+ real estate brands": two rows moving in opposite directions (40s; 30s on mobile). Logos are grey by default and turn original colour on hover; hovering also pauses the row. Clients appear here when `inMarquee = true`.
 4. **Selected work** (`#work`, paper `#F4F5F5`): 20 projects, all visible, in one compact grid shared by both designs (`WorkGrid.tsx`): 4 in a row from 720px, 2 on phones, only the name (plus link type on desktop) under each. Keep the count a multiple of 4. Thumbnails are case-study style covers (a designed mockup), never a plain homepage screenshot.
-   - Desktop: two columns; column B starts lower (a fixed CSS offset). The columns never move on
-     scroll. Each cover only drifts a few pixels inside its own frame (`.work__img`), so gaps and the
-     "Show more" button stay where CSS puts them.
-   - Mobile: a single stacked list in order (no slider), no scroll-linked motion.
+   - No scroll-linked motion here. How many show first (desktop / phones) and the phone layout are set in the admin; the rest open with "Show more".
 5. **Services** (`#services`, dark): 3 short groups worded for real estate (Brand & launch, Websites, Software & apps), each a title and three or four items of a few words. Keep it short.
    - Desktop: three columns; title and list share rows (CSS subgrid) so the lists line up when a title wraps.
    - Mobile: accordion with one group open at a time.
