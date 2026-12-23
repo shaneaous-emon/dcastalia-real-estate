@@ -3,6 +3,8 @@ import * as migration_20261128_224441_blob_prefix from './20261128_224441_blob_p
 import * as migration_20261128_233321_layout_controls from './20261128_233321_layout_controls';
 import * as migration_20261222_194926_v1_2_defaults from './20261222_194926_v1_2_defaults';
 import * as migration_20261222_195000_v1_2_content from './20261222_195000_v1_2_content';
+import * as migration_20261223_112350_v2_1_work_defaults from './20261223_112350_v2_1_work_defaults';
+import * as migration_20261223_112400_v2_1_work_content from './20261223_112400_v2_1_work_content';
 
 export const migrations = [
   {
@@ -23,11 +25,21 @@ export const migrations = [
   {
     up: migration_20261222_194926_v1_2_defaults.up,
     down: migration_20261222_194926_v1_2_defaults.down,
-    name: '20261222_194926_v1_2_defaults'
+    name: '20261222_194926_v1_2_defaults',
   },
   {
     up: migration_20261222_195000_v1_2_content.up,
     down: migration_20261222_195000_v1_2_content.down,
     name: '20261222_195000_v1_2_content',
+  },
+  {
+    up: migration_20261223_112350_v2_1_work_defaults.up,
+    down: migration_20261223_112350_v2_1_work_defaults.down,
+    name: '20261223_112350_v2_1_work_defaults',
+  },
+  {
+    up: migration_20261223_112400_v2_1_work_content.up,
+    down: migration_20261223_112400_v2_1_work_content.down,
+    name: '20261223_112400_v2_1_work_content',
   },
 ];

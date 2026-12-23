@@ -121,29 +121,34 @@ export type SeedWork = {
   url: string
 }
 
-// Order = order on the page. Covers: Dcastalia's own Behance case-study covers, plus four (`*-v3`)
+// Order = order on the page. Covers: Dcastalia's own Behance case-study covers, plus eight (`*-v3`, `*-v4`)
 // made in the same manner for projects without one: a photographed scene with the client's real
 // website on the screen and their own logo.
 export const WORKS: SeedWork[] = [
+  { name: 'Fortress Developments', description: 'Cinematic website for a luxury residential developer', cover: 'cover-fortress-developments-v4', linkType: 'live', url: 'https://fortress.com.bd/' },
   { name: 'InnStar Limited', description: 'Architectural digital experience and interactive buyer journey', cover: 'cover-innstar-limited', linkType: 'live', url: 'https://www.innstarbd.com/' },
+  { name: 'Concord', description: 'Aerial-led website with ongoing, completed and upcoming projects', cover: 'cover-concord-v4', linkType: 'live', url: 'https://concordrealestatebd.com/' },
+  { name: 'ACE Developers', description: 'Bright, type-led website built around everyday life', cover: 'cover-ace-developers-v4', linkType: 'live', url: 'https://ace.com.bd/' },
+  { name: 'Edison Real Estate', description: 'Modern residential and commercial property showcase with quick search', cover: 'cover-edison-real-estate-v3', linkType: 'live', url: 'https://edisonrealestatebd.com/' },
   { name: 'Sanmar Properties', description: 'Lifestyle developer website with project and amenity maps', cover: 'cover-sanmar-properties-case', linkType: 'live', url: 'https://mysanmar.com/' },
-  { name: 'Rupayan Housing Estate', description: 'Project catalogue with filters, location map and lead capture', cover: 'cover-rupayan-housing-estate', linkType: 'live', url: 'https://rupayanhousingestateltd.com/' },
+  { name: 'Rangs Properties', description: 'Architectural website with a bold brand presence', cover: 'cover-rangs-properties-case', linkType: 'behance', url: 'https://www.behance.net/gallery/187847571/Rangs-Properties-Limited-real-estate-website-design' },
+  { name: 'Rancon Real Estate', description: 'Project-first website built for tablet and mobile', cover: 'cover-rancon-real-estate-case', linkType: 'behance', url: 'https://www.behance.net/gallery/187864463/Rancon-Developments-Real-Estate-WebsiteDesign' },
   { name: 'Infinity Holdings', description: 'Luxury residential flagship and curated project showcase', cover: 'cover-infinity-holdings-v3', linkType: 'live', url: 'https://infinityholdingsbd.com/' },
   { name: 'EMAA Real Estate', description: 'Editorial website built around trust and lifestyle', cover: 'cover-emaa-real-estate', linkType: 'live', url: 'https://emaarealestate.com.bd/' },
-  { name: 'Brissie Estate', description: 'High-end property platform led by interior photography', cover: 'cover-brissie-estate', linkType: 'live', url: 'https://brissie.com.bd/' },
   { name: 'Sheltech', description: 'Luxury developer website with a quiet, cinematic look', cover: 'cover-sheltech-case', linkType: 'behance', url: 'https://www.behance.net/gallery/186537217/Sheltech-Luxury-Real-Estate-Developer-website-design' },
-  { name: 'Anwar Landmark', description: 'Flagship developer portal for residential, commercial and landowner journeys', cover: 'cover-anwar-landmark-v3', linkType: 'live', url: 'https://anwarlandmark.com/' },
-  { name: 'Green Land Development', description: 'Premium land and housing website with a lifestyle-first look', cover: 'cover-green-land-development', linkType: 'live', url: 'https://greenlanddevelopment.com.bd/' },
-  { name: 'Signature11', description: 'Brand-led website for a boutique luxury developer', cover: 'cover-signature11-v3', linkType: 'live', url: 'https://signature11.com/' },
-  { name: 'Coral Reef Properties', description: 'Property and hotel website for a coastal brand', cover: 'cover-coral-reef-properties-case', linkType: 'behance', url: 'https://www.behance.net/gallery/195476499/Coral-Reef-Real-Estate-Hotel-Property-UXUI-Design' },
-  { name: 'Edison Real Estate', description: 'Modern residential and commercial property showcase with quick search', cover: 'cover-edison-real-estate-v3', linkType: 'live', url: 'https://edisonrealestatebd.com/' },
-  { name: 'Rupayan City', description: 'Township website that sells a way of living', cover: 'cover-rupayan-city-case', linkType: 'behance', url: 'https://www.behance.net/gallery/192952911/Rupayan-City-Real-estate-company-website-design' },
   { name: 'JCX Developments', description: 'Ongoing, upcoming and completed projects in one place', cover: 'cover-jcx-developments-case', linkType: 'case', url: 'https://dcastalia.com/case-studies/jcx-development-limited' },
+  { name: 'Anwar Landmark', description: 'Flagship developer portal for residential, commercial and landowner journeys', cover: 'cover-anwar-landmark-v3', linkType: 'live', url: 'https://anwarlandmark.com/' },
+  { name: 'Signature11', description: 'Brand-led website for a boutique luxury developer', cover: 'cover-signature11-v3', linkType: 'live', url: 'https://signature11.com/' },
+  { name: 'Rupayan Housing Estate', description: 'Project catalogue with filters, location map and lead capture', cover: 'cover-rupayan-housing-estate', linkType: 'live', url: 'https://rupayanhousingestateltd.com/' },
+  { name: 'Mirana Holdings', description: 'Warm, interior-led website for a boutique developer', cover: 'cover-mirana-holdings-v4', linkType: 'live', url: 'https://miranaholdings.com.bd/' },
+  { name: 'Formonic', description: 'Construction and design studio website', cover: 'cover-formonic-case', linkType: 'behance', url: 'https://www.behance.net/gallery/187086023/Formonic-Construction-and-Real-Estate-Website-Design' },
+  { name: 'Coral Reef Properties', description: 'Property and hotel website for a coastal brand', cover: 'cover-coral-reef-properties-case', linkType: 'behance', url: 'https://www.behance.net/gallery/195476499/Coral-Reef-Real-Estate-Hotel-Property-UXUI-Design' },
+  { name: 'Rupayan City', description: 'Township website that sells a way of living', cover: 'cover-rupayan-city-case', linkType: 'behance', url: 'https://www.behance.net/gallery/192952911/Rupayan-City-Real-estate-company-website-design' },
   { name: 'Kopotakkho Homes', description: 'Dark, minimal showcase for a residential developer', cover: 'cover-kopotakkho-homes-case', linkType: 'live', url: 'https://kopotakkhohomes.com.bd/' },
-  { name: 'Besthome Properties', description: 'Luxury residential website with a calm, material-led design', cover: 'cover-besthome-properties', linkType: 'live', url: 'https://www.besthomepropertiesltd.com/' },
-  { name: 'Rancon Real Estate', description: 'Project-first website built for tablet and mobile', cover: 'cover-rancon-real-estate-case', linkType: 'behance', url: 'https://www.behance.net/gallery/187864463/Rancon-Developments-Real-Estate-WebsiteDesign' },
-  { name: 'Rangs Properties', description: 'Architectural website with a bold brand presence', cover: 'cover-rangs-properties-case', linkType: 'behance', url: 'https://www.behance.net/gallery/187847571/Rangs-Properties-Limited-real-estate-website-design' },
 ]
+
+/** Not in Selected work for now (tick Published in the admin to bring one back). They stay in the client list with their links. */
+export const WORKS_HELD_BACK = ['Brissie Estate', 'Green Land Development', 'Besthome Properties']
 
 export const QUOTES = [
   { quote: 'The degree of professionalism in their project management style was outstanding.', author: 'Rahmanur Rashid Hillol', role: 'Senior Marketing Executive', company: 'Rangs Properties' },

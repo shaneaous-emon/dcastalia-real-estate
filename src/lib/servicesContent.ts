@@ -14,3 +14,5 @@ export const SERVICES_DEFAULT = {
 
 /** The generic copy this replaces. Used to recognise untouched content before updating it. */
 export const SERVICES_OLD_TITLES = ['Brand & design', 'Websites', 'Software & apps']
+
+export const WORK_SUBTITLE = 'Recent websites for developers across Bangladesh.'

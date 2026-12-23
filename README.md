@@ -15,7 +15,7 @@ Profile-style landing page for Dcastalia's real estate clients, with a built-in 
 | Client wall (150+ brands): name, logo, live / case study / Behance links, archive flag, marquee flag, drag-and-drop order | **Content → Clients** |
 | Copy the client list for WhatsApp (numbered, best link per client) | Button on top of **Clients** |
 | Import / export clients as CSV, bulk-upload logos by file name | Buttons on top of **Clients** |
-| Selected work (6 projects, thumbnail, one-liner, link) | **Content → Selected work** |
+| Selected work (20 projects: cover, name, link, order) | **Content → Selected work** |
 | Testimonials (text now, video type reserved) | **Content → Testimonials** |
 | Every heading, hero counters, services list, ratings & awards, form texts | **Content → Page content** |
 | Phone, email, WhatsApp, address, meeting link, socials, SEO title/description | **Settings → Contact & SEO** |

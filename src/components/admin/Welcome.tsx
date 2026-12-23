@@ -34,8 +34,8 @@ export async function Welcome({ payload, user }: ServerProps) {
   ])
 
   const name = (user as { name?: string } | null)?.name
-  const worksDesktopInitial = pageContent?.worksDesktopInitial || 6
-  const worksMobileInitial = pageContent?.worksMobileInitial || 4
+  const worksDesktopInitial = pageContent?.worksDesktopInitial || 20
+  const worksMobileInitial = pageContent?.worksMobileInitial || 20
   const worksMobileLayout = pageContent?.worksMobileLayout === 'slider' ? 'slider' : 'stack'
   const clientsInitial = pageContent?.clientsInitial || 16
   const clientsMobileInitial = pageContent?.clientsMobileInitial || 10
@@ -52,7 +52,7 @@ export async function Welcome({ payload, user }: ServerProps) {
       href: '/admin/collections/works',
       value: works.totalDocs,
       label: 'Selected work',
-      note: `Desktop ${worksDesktopInitial} · Mobile ${worksMobileInitial} (${worksMobileLayout === 'slider' ? 'Drag slider' : 'Stack + Load more'})`,
+      note: `Desktop ${worksDesktopInitial} · Mobile ${worksMobileInitial} (${worksMobileLayout === 'slider' ? 'Drag slider' : 'Grid'})`,
       accent: false,
     },
     {

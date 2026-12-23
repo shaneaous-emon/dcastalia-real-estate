@@ -89,8 +89,8 @@ export function DashboardActions({ initial }: { initial: LayoutProps }) {
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          worksDesktopInitial: Math.max(2, Number(worksDesktop) || 6),
-          worksMobileInitial: Math.max(1, Number(worksMobile) || 4),
+          worksDesktopInitial: Math.max(2, Number(worksDesktop) || 20),
+          worksMobileInitial: Math.max(1, Number(worksMobile) || 20),
           worksMobileLayout: mobileLayout,
           clientsInitial: Math.max(4, Number(clientsDesktop) || 16),
           clientsMobileInitial: Math.max(4, Number(clientsMobile) || 10),
@@ -155,7 +155,7 @@ export function DashboardActions({ initial }: { initial: LayoutProps }) {
             <input
               type="number"
               min={2}
-              max={24}
+              max={48}
               value={worksDesktop}
               onChange={(e) => setWorksDesktop(Number(e.target.value))}
             />
@@ -165,7 +165,7 @@ export function DashboardActions({ initial }: { initial: LayoutProps }) {
             <input
               type="number"
               min={1}
-              max={24}
+              max={48}
               value={worksMobile}
               onChange={(e) => setWorksMobile(Number(e.target.value))}
             />

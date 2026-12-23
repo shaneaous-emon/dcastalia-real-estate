@@ -163,6 +163,7 @@ export interface Client {
 export interface Media {
   id: number;
   alt?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -460,6 +461,7 @@ export interface LeadsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -606,15 +608,15 @@ export interface PageContent {
   workTitle?: string | null;
   workSubtitle?: string | null;
   /**
-   * How many projects appear before "Load more" on desktop (e.g. 6 or 8).
+   * How many projects appear before "Load more" on desktop (4 in a row, so 16, 20 or 24 fill the grid).
    */
   worksDesktopInitial?: number | null;
   /**
-   * How many projects appear initially on mobile in stacked mode (e.g. 4).
+   * How many projects appear initially on mobile (2 in a row, so an even number).
    */
   worksMobileInitial?: number | null;
   /**
-   * Switch between vertical stack with Load more or horizontal drag-to-scroll on mobile.
+   * How the projects show on phones: a compact grid, or one row you swipe sideways.
    */
   worksMobileLayout?: ('stack' | 'slider') | null;
   worksMoreLabel?: string | null;

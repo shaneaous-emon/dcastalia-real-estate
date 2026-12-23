@@ -12,8 +12,8 @@
 import fs from 'fs'
 import path from 'path'
 import type { BasePayload, PayloadRequest } from 'payload'
-import { SERVICES_DEFAULT, SERVICES_OLD_TITLES } from '../lib/servicesContent'
-import { CLIENTS, QUOTES, RETIRED_LIVE_LINKS, WORKS, type SeedClient } from './data'
+import { SERVICES_DEFAULT, SERVICES_OLD_TITLES, WORK_SUBTITLE } from '../lib/servicesContent'
+import { CLIENTS, QUOTES, RETIRED_LIVE_LINKS, WORKS, WORKS_HELD_BACK, type SeedClient } from './data'
 
 const seedDir = path.resolve(process.cwd(), 'seed')
 type Ctx = { payload: BasePayload; req?: PayloadRequest }
@@ -94,6 +94,7 @@ async function syncClients(ctx: Ctx) {
 
 async function syncWorks(ctx: Ctx) {
   const { payload, req } = ctx
+  const listed = new Set<number | string>()
   for (const [i, w] of WORKS.entries()) {
     const thumbnail = await upload(ctx, coverFile(w.cover), `${w.name} website case study cover`)
     if (!thumbnail) {
@@ -103,12 +104,42 @@ async function syncWorks(ctx: Ctx) {
     const found = await payload.find({ collection: 'works', where: { name: { equals: w.name } }, limit: 1, depth: 0, req })
     if (found.docs[0]) {
       // Keep the description and link as they are in the admin; only the cover and position change.
-      await payload.update({ collection: 'works', id: found.docs[0].id, data: { thumbnail, ...orderKey(i) }, req })
+      await payload.update({ collection: 'works', id: found.docs[0].id, data: { thumbnail, published: true, ...orderKey(i) }, req })
+      listed.add(found.docs[0].id)
     } else {
-      await payload.create({ collection: 'works', data: { name: w.name, description: w.description, thumbnail, linkType: w.linkType, url: w.url, published: true, ...orderKey(i) }, req })
+      const created = await payload.create({ collection: 'works', data: { name: w.name, description: w.description, thumbnail, linkType: w.linkType, url: w.url, published: true, ...orderKey(i) }, req })
+      listed.add(created.id)
       payload.logger.info(`Work added: ${w.name}`)
     }
   }
+  // Other projects already in the admin come after the list; the ones held back are unpublished, not deleted.
+  const all = await payload.find({ collection: 'works', sort: '_order', limit: 200, depth: 0, pagination: false, req })
+  let next = WORKS.length
+  for (const doc of all.docs) {
+    if (listed.has(doc.id)) continue
+    const held = WORKS_HELD_BACK.includes(doc.name)
+    await payload.update({ collection: 'works', id: doc.id, data: { ...(held ? { published: false } : {}), ...orderKey(next++) }, req })
+  }
+}
+
+const OLD_WORK_SUBTITLE = 'A look at recent engagements spanning luxury residential websites, interactive maps, and integrated buyer platforms.'
+
+/** v2.1: the agreed 20 projects in order, all visible at once in the compact grid. */
+export async function updateWorks(ctx: Ctx) {
+  const { payload, req } = ctx
+  const total = (await payload.count({ collection: 'works', req })).totalDocs
+  if (!total) return
+  await syncWorks(ctx)
+  const content = await payload.findGlobal({ slug: 'page-content', depth: 0, req })
+  await payload.updateGlobal({
+    slug: 'page-content',
+    data: {
+      worksDesktopInitial: WORKS.length,
+      worksMobileInitial: WORKS.length,
+      ...(content.workSubtitle === OLD_WORK_SUBTITLE ? { workSubtitle: WORK_SUBTITLE } : {}),
+    },
+    req,
+  })
 }
 
 export async function seedContent(ctx: Ctx) {

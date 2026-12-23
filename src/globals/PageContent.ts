@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { loggedIn } from '../lib/access'
-import { SERVICES_DEFAULT } from '../lib/servicesContent'
+import { SERVICES_DEFAULT, WORK_SUBTITLE } from '../lib/servicesContent'
 import { revalidateGlobal } from '../lib/revalidate'
 
 const heading = (name: string, label: string, defaultValue: string) => ({
@@ -68,7 +68,7 @@ export const PageContent: GlobalConfig = {
           label: 'Selected work',
           fields: [
             heading('workTitle', 'Heading', 'Digital flagships\nbuilt for real estate.'),
-            { name: 'workSubtitle', type: 'textarea', defaultValue: 'A look at recent engagements spanning luxury residential websites, interactive maps, and integrated buyer platforms.' },
+            { name: 'workSubtitle', type: 'textarea', defaultValue: WORK_SUBTITLE },
             {
               type: 'row',
               fields: [
@@ -76,19 +76,19 @@ export const PageContent: GlobalConfig = {
                   name: 'worksDesktopInitial',
                   label: 'Projects shown initially (Desktop)',
                   type: 'number',
-                  defaultValue: 6,
+                  defaultValue: 20,
                   min: 2,
-                  max: 24,
-                  admin: { description: 'How many projects appear before "Load more" on desktop (e.g. 6 or 8).' },
+                  max: 48,
+                  admin: { description: 'How many projects appear before "Load more" on desktop (4 in a row, so 16, 20 or 24 fill the grid).' },
                 },
                 {
                   name: 'worksMobileInitial',
                   label: 'Projects shown initially (Mobile)',
                   type: 'number',
-                  defaultValue: 4,
+                  defaultValue: 20,
                   min: 1,
-                  max: 24,
-                  admin: { description: 'How many projects appear initially on mobile in stacked mode (e.g. 4).' },
+                  max: 48,
+                  admin: { description: 'How many projects appear initially on mobile (2 in a row, so an even number).' },
                 },
               ],
             },
@@ -101,10 +101,10 @@ export const PageContent: GlobalConfig = {
                   type: 'select',
                   defaultValue: 'stack',
                   options: [
-                    { label: 'Stacked list with "Load more" (like desktop)', value: 'stack' },
+                    { label: 'Two-column grid (like desktop)', value: 'stack' },
                     { label: 'Horizontal drag-to-scroll slider', value: 'slider' },
                   ],
-                  admin: { description: 'Switch between vertical stack with Load more or horizontal drag-to-scroll on mobile.' },
+                  admin: { description: 'How the projects show on phones: a compact grid, or one row you swipe sideways.' },
                 },
                 {
                   name: 'worksMoreLabel',

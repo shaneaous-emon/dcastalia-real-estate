@@ -18,6 +18,8 @@ export const metadata: Metadata = { robots: { index: false, follow: false } }
 export default async function PageB() {
   const { content: c, settings: s, clients, works, testimonials } = await getPageData()
   const meetingUrl = s.meetingUrl || '#contact'
+  // The hero shows the first six covers; a brand already there does not also take a logo window.
+  const inHero = new Set(works.slice(0, 6).map((w) => w.name))
   return (
     <div className="b">
       <a className="skip-link" href="#work">Skip to content</a>
@@ -30,14 +32,16 @@ export default async function PageB() {
           trust={c.marqueeTitle || ''}
           meetingUrl={meetingUrl}
           covers={works.map((w) => ({ id: w.id, name: w.name, img: img(w.thumbnail, 'card'), href: w.url }))}
-          logos={clients.filter((x) => x.inMarquee && x.logo).map((x) => ({ id: x.id, name: x.name, img: img(x.logo), href: bestLink(x) }))}
+          logos={clients.filter((x) => x.inMarquee && x.logo && !inHero.has(x.name)).map((x) => ({ id: x.id, name: x.name, img: img(x.logo), href: bestLink(x) }))}
         />
         <WorkB
           title={c.workTitle || ''}
           subtitle={c.workSubtitle}
-          initial={c.worksDesktopInitial || 6}
-          moreLabel={c.worksMoreLabel || 'Show more projects'}
-          items={works.map((w) => ({ id: w.id, name: w.name, description: w.description, url: w.url, linkType: w.linkType, thumb: img(w.thumbnail, 'large') }))}
+          desktopInitial={c.worksDesktopInitial}
+          mobileInitial={c.worksMobileInitial}
+          mobileLayout={c.worksMobileLayout === 'slider' ? 'slider' : 'stack'}
+          moreLabel={c.worksMoreLabel}
+          items={works.map((w) => ({ id: w.id, name: w.name, url: w.url, linkType: w.linkType, thumb: img(w.thumbnail, 'card') }))}
         />
         <ServicesB title={c.servicesTitle || ''} subtitle={c.servicesSubtitle} groups={c.serviceGroups || []} />
         <DirectoryB

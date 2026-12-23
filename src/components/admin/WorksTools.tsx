@@ -10,8 +10,8 @@ type PageContentSlice = {
 }
 
 export function WorksTools() {
-  const [desktop, setDesktop] = useState(6)
-  const [mobile, setMobile] = useState(4)
+  const [desktop, setDesktop] = useState(20)
+  const [mobile, setMobile] = useState(20)
   const [layout, setLayout] = useState<'stack' | 'slider'>('stack')
   const [moreLabel, setMoreLabel] = useState('Show more projects')
   const [loaded, setLoaded] = useState(false)
@@ -38,8 +38,8 @@ export function WorksTools() {
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          worksDesktopInitial: Math.max(2, Number(desktop) || 6),
-          worksMobileInitial: Math.max(1, Number(mobile) || 4),
+          worksDesktopInitial: Math.max(2, Number(desktop) || 20),
+          worksMobileInitial: Math.max(1, Number(mobile) || 20),
           worksMobileLayout: layout,
           worksMoreLabel: moreLabel.trim() || 'Show more projects',
         }),
@@ -69,17 +69,17 @@ export function WorksTools() {
       <div className="dre-works-bar">
         <label className="dre-inline-field">
           <span>Desktop initial</span>
-          <input type="number" min={2} max={24} value={desktop} onChange={(e) => setDesktop(Number(e.target.value))} />
+          <input type="number" min={2} max={48} value={desktop} onChange={(e) => setDesktop(Number(e.target.value))} />
         </label>
         <label className="dre-inline-field">
           <span>Mobile initial</span>
-          <input type="number" min={1} max={24} value={mobile} onChange={(e) => setMobile(Number(e.target.value))} />
+          <input type="number" min={1} max={48} value={mobile} onChange={(e) => setMobile(Number(e.target.value))} />
         </label>
         <label className="dre-inline-field">
           <span>Mobile layout</span>
           <select value={layout} onChange={(e) => setLayout(e.target.value as 'stack' | 'slider')}>
-            <option value="stack">Stacked list + Load more</option>
-            <option value="slider">Horizontal drag-to-scroll</option>
+            <option value="stack">Two-column grid</option>
+            <option value="slider">One row, swipe sideways</option>
           </select>
         </label>
         <label className="dre-inline-field dre-inline-field--wide">

@@ -91,7 +91,7 @@ _versions.md, _backups/    version log; saved content + media per version (`scri
    - Subtitle, then 3 counters (17+, 150+, 250+).
    - Background: architecture line-art SVG (`HeroArt.tsx`) that draws itself with stroke-dashoffset.
 3. **Marquee** "Trusted by 150+ real estate brands": two rows moving in opposite directions (40s; 30s on mobile). Logos are grey by default and turn original colour on hover; hovering also pauses the row. Clients appear here when `inMarquee = true`.
-4. **Selected work** (`#work`, paper `#F4F5F5`): 6 projects shown first, 18 in total. Thumbnails are case-study style covers (a designed mockup), never a plain homepage screenshot.
+4. **Selected work** (`#work`, paper `#F4F5F5`): 20 projects, all visible, in one compact grid shared by both designs (`WorkGrid.tsx`): 4 in a row from 720px, 2 on phones, only the name (plus link type on desktop) under each. Keep the count a multiple of 4. Thumbnails are case-study style covers (a designed mockup), never a plain homepage screenshot.
    - Desktop: two columns; column B starts lower (a fixed CSS offset). The columns never move on
      scroll. Each cover only drifts a few pixels inside its own frame (`.work__img`), so gaps and the
      "Show more" button stay where CSS puts them.
@@ -153,7 +153,7 @@ If B is chosen, move its page to `/` and drop `noindex`; if not, delete the two 
 - **Motion:**
   - One easing everywhere: `cubic-bezier(0.16,1,0.3,1)` (GSAP `expo.out`).
   - Hero: line-art draws over 1.6s; H1 lines rise from a mask with a 120ms stagger; counters count from 0 over 1.4s once while the top rules draw (scaleX) 150ms apart.
-  - Works: thumbnails reveal with clip-path and zoom to 1.04 on hover. No parallax that moves layout: never animate a column, card or section with scroll (it caused overlaps). Scroll-linked motion must stay inside an `overflow: hidden` frame.
+  - Works: no scroll motion, covers only zoom to 1.03 on hover. No parallax that moves layout: never animate a column, card or section with scroll (it caused overlaps). Scroll-linked motion must stay inside an `overflow: hidden` frame.
   - Everything must respect `prefers-reduced-motion`.
   - Avoid generic fade-up-on-every-section effects.
 - **Performance budget:** mobile Lighthouse ≥ 95, LCP < 2.5s, CLS < 0.1. Current results: 97 on mobile, 99 on desktop, SEO 100.
@@ -247,7 +247,7 @@ A missing migration means the production build fails with `errorMissingColumn`.
 ## 11. Open tasks / known gaps
 
 1. **Clients.** 69 clients, all with logos, in the Figma sequence. "Visit site" appears only when the live site is Dcastalia's work (credit on the site, or linked from Dcastalia's case study). No link while a site is under construction or when another agency is credited.
-2. **Selected work covers.** 18 projects: 14 Behance covers, 4 scene covers (`*-v3.jpg`: Infinity Holdings, Signature11, Edison, Anwar Landmark). When a Behance case study is published for one of those, use its cover.
+2. **Selected work covers.** 20 projects: 12 Behance covers, 8 scene covers (`*-v3.jpg`: Infinity Holdings, Signature11, Edison, Anwar Landmark; `*-v4.jpg`: Fortress, Concord, ACE, Mirana). Brissie, Green Land and Besthome are held back (`WORKS_HELD_BACK`). When a Behance case study is published for one of those, use its cover.
 3. **Clutch profile URL** (Reviews link) and LinkedIn/Facebook/Instagram URLs are empty in the admin.
 4. **Logos** are PNG exports. Swap in SVGs when available ("Upload logos" button).
 5. **Graphik webfont:** if the licence allows, add `.woff2` files to `public/fonts` and point the `@font-face` rules at them.
