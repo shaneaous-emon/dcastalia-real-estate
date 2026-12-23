@@ -27,6 +27,13 @@ export const PageContent: GlobalConfig = {
             heading('heroTitle', 'Headline', 'Digital flagship partner for\niconic real estate brands.'),
             { name: 'heroSubtitle', type: 'textarea', defaultValue: 'Websites, sales journeys and digital services for property brands since 2009.' },
             {
+              name: 'heroPixelLabels',
+              label: 'Picture labels',
+              type: 'textarea',
+              defaultValue: 'Project\nWebsite\nSales software\nApp',
+              admin: { description: 'Names of the four pictures the pixels form, one per line and in this order: the towers, the website, the sales software, the app. Keep them short.', rows: 4 },
+            },
+            {
               name: 'stats',
               label: 'Counters',
               type: 'array',

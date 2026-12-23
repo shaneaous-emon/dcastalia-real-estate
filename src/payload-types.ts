@@ -227,7 +227,7 @@ export interface Work {
   createdAt: string;
 }
 /**
- * Client quotes in "Rated 4.9". Video testimonials can be added later.
+ * Client reviews in the "Rated 4.9" slider. Drag rows to change the order.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
@@ -586,6 +586,10 @@ export interface PageContent {
   heroTitle?: string | null;
   heroSubtitle?: string | null;
   /**
+   * Names of the four pictures the pixels form, one per line and in this order: the towers, the website, the sales software, the app. Keep them short.
+   */
+  heroPixelLabels?: string | null;
+  /**
    * Numbers count up when the page loads.
    */
   stats?:
@@ -719,6 +723,7 @@ export interface SiteSetting {
 export interface PageContentSelect<T extends boolean = true> {
   heroTitle?: T;
   heroSubtitle?: T;
+  heroPixelLabels?: T;
   stats?:
     | T
     | {

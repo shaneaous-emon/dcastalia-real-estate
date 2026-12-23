@@ -1,13 +1,15 @@
 'use client'
 import { useLayoutEffect, useRef } from 'react'
 import { EASE, gsap, prefersReducedMotion } from '../../lib/motion'
-import { HeroArt } from './HeroArt'
+import { HeroPixels } from './HeroPixels'
 
 type Stat = { value: number; suffix?: string | null; label: string; note?: string | null; id?: string | null }
 
+const LABELS = ['Project', 'Website', 'Sales software', 'App']
+
 const useIso = typeof window === 'undefined' ? () => {} : useLayoutEffect
 
-export function Hero({ title, subtitle, stats }: { title: string; subtitle?: string | null; stats: Stat[] }) {
+export function Hero({ title, subtitle, labels, stats }: { title: string; subtitle?: string | null; labels: string[]; stats: Stat[] }) {
   const root = useRef<HTMLElement>(null)
   const lines = title.split('\n').map((l) => l.trim()).filter(Boolean)
 
@@ -15,26 +17,6 @@ export function Hero({ title, subtitle, stats }: { title: string; subtitle?: str
     const el = root.current
     if (!el || prefersReducedMotion()) return
     const ctx = gsap.context(() => {
-      const ground = el.querySelectorAll<SVGLineElement>('.art-ground')
-      const frames = el.querySelectorAll<SVGLineElement>('.art-frame')
-      const details = el.querySelectorAll<SVGLineElement>('.art-detail')
-      const crane = el.querySelectorAll<SVGLineElement>('.art-crane')
-      const hook = el.querySelectorAll<SVGLineElement>('.art-hook')
-      const allLines = el.querySelectorAll<SVGLineElement>('.art-line')
-
-      // Architectural blueprint draw sequence: calm, deliberate, layered.
-      gsap.set(allLines, { strokeDasharray: 1.04, strokeDashoffset: 1.04 })
-      const artTl = gsap.timeline({ delay: 0.15 })
-      artTl
-        .to(ground, { strokeDashoffset: 0, duration: 1.35, ease: EASE, stagger: 0.1 }, 0)
-        .to(frames, { strokeDashoffset: 0, duration: 1.55, ease: EASE, stagger: { amount: 0.55, from: 'start' } }, 0.25)
-        .to(details, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', stagger: { amount: 1.1, from: 'start' } }, 0.65)
-        .to(crane, { strokeDashoffset: 0, duration: 1.5, ease: EASE, stagger: { amount: 0.85, from: 'start' } }, 1.05)
-        .to(hook, { strokeDashoffset: 0, duration: 1.15, ease: EASE, stagger: 0.08 }, 1.75)
-
-      // Then the windows light up, in a loose order.
-      gsap.from('.art-window', { opacity: 0, duration: 0.7, ease: 'power1.out', delay: 1.9, stagger: { each: 0.11, from: 'random' } })
-
       const mm = gsap.matchMedia()
       mm.add('(min-width: 768px)', () => {
         gsap.from('.hero__line > span', { yPercent: 110, duration: 1.15, ease: EASE, stagger: 0.12, delay: 0.12 })
@@ -76,7 +58,7 @@ export function Hero({ title, subtitle, stats }: { title: string; subtitle?: str
           </h1>
           {subtitle && <p className="hero__sub">{subtitle}</p>}
         </div>
-        <HeroArt className="hero__art" />
+        <HeroPixels labels={LABELS.map((l, i) => labels[i]?.trim() || l)} />
       </div>
       <div className="wrap hero__stats">
         {stats.map((s, i) => (

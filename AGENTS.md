@@ -54,7 +54,7 @@ src/
   collections/             Clients, Works, Testimonials, Leads, Media, Users
   globals/                 PageContent (all section copy), SiteSettings (contact, socials, SEO)
   components/
-    site/                  one component per section (Header, Hero, HeroArt, Marquee, Works,
+    site/                  one component per section (Header, Hero, HeroPixels, Marquee, Works,
                            Services, ClientWall, Reviews, Contact, Footer, SmoothScroll, ...)
     admin/                 Logo, Icon, Welcome (dashboard), ClientTools (WhatsApp/CSV/logos), Hint
     BrandMark.tsx          Dcastalia mark (currentColor)
@@ -87,11 +87,12 @@ _versions.md, _backups/    version log; saved content + media per version (`scri
 ## 4. Page sections (top to bottom)
 
 1. **Header** (fixed): the supplied text logo only, no icon (`Wordmark.tsx`, from `public/brand/dcastalia-wordmark-*.svg`; never redraw or retype it); transparent over the dark hero; turns white with blur after 80px of scroll. Nav: Work, Services, Clients, Contact, plus "Book a meeting" (link comes from Site Settings → meetingUrl). Below 1024px it collapses to a full-screen dark menu.
-2. **Hero** (dark `#171A1C`), copy left, drawing right:
+2. **Hero** (dark `#171A1C`), copy left, pixels right:
    - H1 "Digital flagship partner for / iconic real estate brands." (58px at most; 8vw on phones so each line fits). The second line is grey. Subtitle below.
-   - Skyline line-art (`HeroArt.tsx`) that draws itself, standing on the counters' top rule; then a few windows light up. No project cover or client picture in this hero: the user asked for it to stay out.
+   - Pixels (`HeroPixels.tsx`, engine in `src/lib/pixels.ts`): the same points form the project (towers), its website, its sales software (unit board and buyers) and its app. Plain WebGL without a library; it loads after the words. It moves on every 5s, a click on a name holds it for 12s, and a pause button stops it. Reduced motion: no movement, the names still work. No WebGL: a still picture (`public/brand/hero-pixels.webp`). `frameFor()` fits each shape to any canvas size, so change the box in CSS, not the camera. The names come from the admin (`heroPixelLabels`, one per line, this order).
+   - No client's project, logo or data in this picture, and no construction drawing: the user asked for the hero to show a software company that works for real estate.
    - 3 counters (17+, 150+, 250+) in a slim row on the bottom edge.
-   - From 1024px wide the hero is the first screen (`min(100svh, 800px)`). Check 1366x768, 1280x720 and 390 after any change here. On phones the drawing comes first, then the words, then the counters in one row.
+   - From 1024px wide the hero is the first screen (`min(100svh, 800px)`). Check 1366x768, 1280x720 and 390 after any change here. On phones the pixels come first, then the words, then the counters in one row.
 3. **Marquee** "Trusted by 150+ real estate brands": two rows moving in opposite directions (40s; 30s on mobile). Logos are grey by default and turn original colour on hover; hovering also pauses the row. Clients appear here when `inMarquee = true`.
 4. **Selected work** (`#work`, paper `#F4F5F5`): 20 projects, all visible, in one compact grid shared by both designs (`WorkGrid.tsx`): 4 in a row from 720px, 2 on phones, only the name (plus link type on desktop) under each. Keep the count a multiple of 4. Thumbnails are case-study style covers (a designed mockup), never a plain homepage screenshot.
    - No scroll-linked motion here. How many show first (desktop / phones) and the phone layout are set in the admin; the rest open with "Show more".
@@ -152,7 +153,7 @@ If B is chosen, move its page to `/` and drop `noindex`; if not, delete the two 
   - Hover: card lifts with a soft shadow; links turn dark and underlined.
 - **Motion:**
   - One easing everywhere: `cubic-bezier(0.16,1,0.3,1)` (GSAP `expo.out`).
-  - Hero: line-art draws over about 2s; H1 lines rise from a mask with a 120ms stagger; counters count from 0 over 1.4s once while the top rules draw (scaleX) 150ms apart.
+  - Hero: pixels rise into the towers over 1.7s, change shape in 1.9s; H1 lines rise from a mask with a 120ms stagger; counters count from 0 over 1.4s once while the top rules draw (scaleX) 150ms apart.
   - Works: no scroll motion, covers only zoom to 1.03 on hover. No parallax that moves layout: never animate a column, card or section with scroll (it caused overlaps). Scroll-linked motion must stay inside an `overflow: hidden` frame.
   - Everything must respect `prefers-reduced-motion`.
   - Avoid generic fade-up-on-every-section effects.

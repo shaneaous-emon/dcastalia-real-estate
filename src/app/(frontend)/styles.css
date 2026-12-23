@@ -158,19 +158,26 @@ ul { padding: 0; list-style: none; }
 }
 @keyframes menuIn { from { opacity: 0; transform: translateY(14px); } }
 
-/* Hero: copy on the left, the skyline drawing on the right, standing on the counters' top rule and
-   running a little past the page margin. From 1024px the hero is the first screen; it stops at
-   800px so the logo row still shows. */
+/* Hero: words on the left, the pixels (HeroPixels.tsx) on the right between the header and the counters.
+   From 1024px the hero is the first screen; it stops at 800px so the logo row still shows. */
 .hero { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: min(100svh, 800px); padding-top: 96px; background: var(--ink); color: var(--white); }
-.hero__main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) min(42vw, 610px, 92svh); align-items: end; }
-.hero__copy { position: relative; z-index: 1; align-self: center; padding: 24px 0 40px; }
+.hero__main { position: relative; flex: 1; display: flex; align-items: center; }
+.hero__copy { position: relative; z-index: 1; width: 51%; padding: 24px 0 40px; pointer-events: none; }
 .hero__title { font-size: clamp(38px, 4vw, 58px); font-weight: 300; line-height: 1.08; letter-spacing: -0.034em; text-wrap: balance; }
 .hero__line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
 .hero__line > span { display: inline-block; }
 .hero__line.is-muted { color: var(--grey); }
 .hero__sub { max-width: 440px; margin-top: 28px; font-size: 18px; font-weight: 300; line-height: 1.5; color: #d9dee0; }
-.hero__art { display: block; width: calc(100% + var(--pad-x) * .8); height: auto; max-width: none; color: var(--white); opacity: .42; pointer-events: none; }
-.art-window { opacity: .62; }
+.pixels { position: absolute; inset: 0 calc(var(--pad-x) - 24px) 0 calc(var(--pad-x) + (100% - var(--pad-x) * 2) * .5); display: flex; flex-direction: column; }
+.pixels__view { flex: 1; position: relative; min-height: 0; }
+.pixels__view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pixels__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pixels__nav { display: flex; justify-content: flex-end; align-items: center; gap: 28px; min-height: 60px; padding-right: 24px; }
+.pixels__nav button { min-width: 0; height: 44px; padding: 0; border: 0; background: none; font-size: 14px; color: var(--grey); white-space: nowrap; transition: color .3s var(--ease), opacity .5s; }
+.pixels__nav button:hover, .pixels__nav button[aria-pressed='true'] { color: var(--white); }
+.pixels__pause { display: grid; place-items: center; width: 44px; margin: 0 -16px 0 -14px; }
+.pixels[data-state='wait'] .pixels__nav { opacity: 0; }
+.pixels__nav { transition: opacity .6s var(--ease); }
 .hero__stats { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--ink); }
 .stat { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; padding: 28px 20px 36px 32px; border-left: 1px solid var(--line-dark); }
 .stat:first-child { padding-left: 0; border-left: 0; }
@@ -180,17 +187,23 @@ ul { padding: 0; list-style: none; }
 .stat__label { font-size: 15px; font-weight: 500; line-height: 1.3; }
 .stat__note { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--grey); }
 @media (max-width: 1023px) {
-  .hero { min-height: 0; padding-top: 104px; }
+  .hero { min-height: 0; padding-top: 80px; }
+  .hero__main { min-height: 440px; }
   .stat { display: block; padding: 24px 20px 32px; }
   .stat__num { font-size: 44px; letter-spacing: -1.8px; }
   .stat__num sup { font-size: 20px; }
   .stat__text { margin-top: 12px; }
 }
 @media (max-width: 767px) {
-  /* Phones: the drawing on top, then the words, then the three counters in one row. */
-  .hero { padding-top: 72px; }
-  .hero__main { display: flex; flex-direction: column-reverse; align-items: stretch; }
-  .hero__copy { align-self: auto; padding: 32px 0 32px; }
+  /* Phones: the pixels on top, then the words, then the three counters in one row. */
+  .hero { padding-top: 64px; }
+  .hero__main { min-height: 0; flex-direction: column-reverse; align-items: stretch; }
+  .hero__copy { width: auto; padding: 16px 0 32px; }
+  .pixels { position: relative; inset: auto; }
+  .pixels__view { flex: none; height: min(78vw, 46svh, 420px); min-height: 220px; margin: 0 -12px; }
+  .pixels__nav { justify-content: space-between; gap: 8px; min-height: 52px; padding: 0; }
+  .pixels__nav button { font-size: 13px; }
+  .pixels__pause { margin: 0 -16px 0 0; }
   .hero__line { overflow: visible; padding: 0; margin: 0; }
   .hero__line > span { display: inline; }
   .hero__title { font-size: min(8vw, 44px); line-height: 1.12; text-wrap: balance; }
