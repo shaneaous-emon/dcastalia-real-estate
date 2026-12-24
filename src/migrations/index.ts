@@ -9,6 +9,7 @@ import * as migration_20261223_130000_v2_2_content from './20261223_130000_v2_2_
 import * as migration_20261223_140000_v2_2_mobile_grid from './20261223_140000_v2_2_mobile_grid';
 import * as migration_20261223_175759_v2_4_hero_labels from './20261223_175759_v2_4_hero_labels';
 import * as migration_20261224_073000_v2_7_covers from './20261224_073000_v2_7_covers';
+import * as migration_20261224_120346_v3_0_admin_and_email from './20261224_120346_v3_0_admin_and_email';
 
 export const migrations = [
   {
@@ -59,11 +60,16 @@ export const migrations = [
   {
     up: migration_20261223_175759_v2_4_hero_labels.up,
     down: migration_20261223_175759_v2_4_hero_labels.down,
-    name: '20261223_175759_v2_4_hero_labels'
+    name: '20261223_175759_v2_4_hero_labels',
   },
   {
     up: migration_20261224_073000_v2_7_covers.up,
     down: migration_20261224_073000_v2_7_covers.down,
-    name: '20261224_073000_v2_7_covers'
+    name: '20261224_073000_v2_7_covers',
+  },
+  {
+    up: migration_20261224_120346_v3_0_admin_and_email.up,
+    down: migration_20261224_120346_v3_0_admin_and_email.down,
+    name: '20261224_120346_v3_0_admin_and_email'
   },
 ];

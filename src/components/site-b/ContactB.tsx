@@ -1,8 +1,9 @@
 import { EnquiryForm } from '../site/EnquiryForm'
 import { Wordmark } from '../Wordmark'
 
-export function ContactB({ title, phone, email, whatsapp, button, success, address, socials }: {
+export function ContactB({ title, needs, phone, email, whatsapp, button, success, address, socials }: {
   title: string
+  needs: string[]
   phone?: string | null
   email?: string | null
   whatsapp?: string | null
@@ -22,7 +23,7 @@ export function ContactB({ title, phone, email, whatsapp, button, success, addre
             {email && <a href={`mailto:${email}`}>{email}</a>}
           </p>
         </div>
-        <div className="b-contact__form"><EnquiryForm whatsapp={whatsapp} button={button} success={success} /></div>
+        <div className="b-contact__form"><EnquiryForm needs={needs} whatsapp={whatsapp} button={button} success={success} /></div>
       </div>
       <footer className="b-wrap b-foot">
         <Wordmark />

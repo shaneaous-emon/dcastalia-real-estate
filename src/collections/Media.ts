@@ -3,9 +3,10 @@ import { loggedIn } from '../lib/access'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  admin: { group: 'Settings', description: 'Logos, thumbnails and images used on the page.' },
+  labels: { singular: 'Picture', plural: 'Pictures' },
+  admin: { group: false, hideAPIURL: true, defaultColumns: ['filename', 'alt', 'updatedAt'], components: { Description: '@/components/admin/PageHead#MediaHead' } },
   access: { read: () => true, create: loggedIn, update: loggedIn, delete: loggedIn },
-  fields: [{ name: 'alt', type: 'text', label: 'Alt text (for SEO and screen readers)' }],
+  fields: [{ name: 'alt', type: 'text', label: 'What the picture shows', admin: { description: 'One short line. Google and screen readers use it.' } }],
   upload: {
     mimeTypes: ['image/*'],
     imageSizes: [

@@ -1,15 +1,9 @@
 'use client'
 import { useEffect, useState } from 'react'
+import type { MenuItem } from '../../lib/sections'
 import { Wordmark } from '../Wordmark'
 
-const NAV = [
-  { href: '#work', label: 'Work' },
-  { href: '#services', label: 'Services' },
-  { href: '#clients', label: 'Clients' },
-  { href: '#contact', label: 'Contact' },
-]
-
-export function Header({ meetingUrl, phone, email }: { meetingUrl: string; phone?: string | null; email?: string | null }) {
+export function Header({ menu, meetingUrl, meetingLabel, phone, email }: { menu: MenuItem[]; meetingUrl: string; meetingLabel: string; phone?: string | null; email?: string | null }) {
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -36,12 +30,12 @@ export function Header({ meetingUrl, phone, email }: { meetingUrl: string; phone
           <Wordmark />
         </a>
         <nav className="site-nav" aria-label="Sections">
-          {NAV.map((n) => (
+          {menu.map((n) => (
             <a key={n.href} href={n.href}>{n.label}</a>
           ))}
         </nav>
         <a className="btn btn--header" href={meetingUrl} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-          Book a meeting
+          {meetingLabel}
         </a>
         <button
           type="button"
@@ -56,14 +50,14 @@ export function Header({ meetingUrl, phone, email }: { meetingUrl: string; phone
       </div>
       <div id="mobile-menu" className="mobile-menu" hidden={!open}>
         <nav aria-label="Sections">
-          {NAV.map((n, i) => (
+          {menu.map((n, i) => (
             <a key={n.href} href={n.href} onClick={() => setOpen(false)} style={{ transitionDelay: `${60 + i * 50}ms` }}>
               {n.label}
             </a>
           ))}
         </nav>
         <div className="mobile-menu__foot">
-          <a className="btn btn--light" href={meetingUrl} onClick={() => setOpen(false)}>Book a meeting</a>
+          <a className="btn btn--light" href={meetingUrl} onClick={() => setOpen(false)}>{meetingLabel}</a>
           {phone && <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a>}
           {email && <a href={`mailto:${email}`}>{email}</a>}
         </div>

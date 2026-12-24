@@ -1,7 +1,8 @@
 import { EnquiryForm } from './EnquiryForm'
 
-export function Contact({ title, phone, email, whatsapp, button, success }: {
+export function Contact({ title, needs, phone, email, whatsapp, button, success }: {
   title: string
+  needs: string[]
   phone?: string | null
   email?: string | null
   whatsapp?: string | null
@@ -23,7 +24,7 @@ export function Contact({ title, phone, email, whatsapp, button, success }: {
           </p>
         </div>
 
-        <EnquiryForm whatsapp={whatsapp} button={button} success={success} />
+        <EnquiryForm needs={needs} whatsapp={whatsapp} button={button} success={success} />
       </div>
     </section>
   )

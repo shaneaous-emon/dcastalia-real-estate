@@ -14,6 +14,7 @@
 | v2.5 | 2026-12-24 | The still picture that stands in for the hero's pixels (browsers without WebGL) is see-through, so no box shows behind it. | live |
 | v2.6 | 2026-12-24 | Hero pixels: the words are drawn by hand, no longer with the visitor's font (an installed Graphik made them unreadable), so they read the same on every device; sales software shows the chart view from the demo again; squares are drawn finer on ordinary screens. | live |
 | v2.7 | 2026-12-24 | Selected work: all 20 covers replaced with the WebP files the user supplied (nine remade brighter, the rest the same pictures as WebP). Names, order and links unchanged; earlier covers stay in Media. | live |
+| v3.0 | 2026-12-24 | Admin rebuilt: a menu with the page's own sections in page order, a Home screen with an on/off switch per section, latest enquiries and the client list to copy, clearer lists and plain words, light and dark, also on phones. New in the admin: menu names, form choices, the header button. New enquiries can also be emailed to emon@dcastalia.com (connect Resend once in Email alerts). Google now gets the page's own address; the old one pointed to a page that does not exist. The public page looks the same. | live |
 
 ## Going back to a version
 

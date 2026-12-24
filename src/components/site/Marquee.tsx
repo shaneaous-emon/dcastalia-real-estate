@@ -34,7 +34,7 @@ export function Marquee({ title, items, speed = 40 }: { title: string; items: It
   const a = items.slice(0, half)
   const b = items.slice(half)
   return (
-    <section className="marquee" aria-label={title}>
+    <section id="logos" className="marquee" aria-label={title}>
       <p className="marquee__title wrap">{title}</p>
       <Row items={a} dir="left" speed={dur} />
       {b.length > 0 && <Row items={b} dir="right" speed={dur} />}

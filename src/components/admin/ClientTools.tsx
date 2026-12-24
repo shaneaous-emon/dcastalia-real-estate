@@ -1,8 +1,9 @@
 'use client'
-import { Button, toast } from '@payloadcms/ui'
+import { toast } from '@payloadcms/ui'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
-import { type CopyMode, parseCSV, slugify, toCSV, whatsappList } from '../../lib/clientLinks'
+import { parseCSV, slugify, toCSV } from '../../lib/clientLinks'
+import { ShareList } from './ShareList'
 
 type Client = {
   id: number | string
@@ -23,9 +24,8 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>
 }
 
-async function allClients(publishedOnly = false): Promise<Client[]> {
-  const where = publishedOnly ? '&where[published][equals]=true' : ''
-  const data = await api<{ docs: Client[] }>(`/clients?limit=2000&depth=0&sort=_order${where}`)
+async function allClients(): Promise<Client[]> {
+  const data = await api<{ docs: Client[] }>('/clients?limit=2000&depth=0&sort=_order')
   return data.docs
 }
 
@@ -34,41 +34,6 @@ export function ClientTools() {
   const csvInput = useRef<HTMLInputElement>(null)
   const logoInput = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState<string | null>(null)
-  const [mode, setMode] = useState<CopyMode>('best')
-  const [preview, setPreview] = useState<string | null>(null)
-
-  const copyWhatsApp = async () => {
-    setBusy('copy')
-    try {
-      const list = whatsappList(await allClients(true), mode)
-      if (!list) {
-        toast.info('No matching clients found.')
-        return
-      }
-      await navigator.clipboard.writeText(list)
-      toast.success(`Copied ${list.split('\n').length} clients. Ready to paste into WhatsApp.`)
-    } catch (e) {
-      toast.error(`Could not copy: ${(e as Error).message}`)
-    } finally {
-      setBusy(null)
-    }
-  }
-
-  const togglePreview = async () => {
-    if (preview !== null) {
-      setPreview(null)
-      return
-    }
-    setBusy('preview')
-    try {
-      const list = whatsappList(await allClients(true), mode)
-      setPreview(list || 'No published clients match this filter.')
-    } catch (e) {
-      toast.error((e as Error).message)
-    } finally {
-      setBusy(null)
-    }
-  }
 
   const exportCSV = async () => {
     const rows = await allClients()
@@ -147,48 +112,29 @@ export function ClientTools() {
   }
 
   return (
-    <div className="dre-tools">
-      <div className="dre-tools__main">
-        <Button buttonStyle="primary" size="small" margin={false} onClick={copyWhatsApp} disabled={!!busy}>
-          {busy === 'copy' ? 'Copying…' : 'Copy for WhatsApp'}
-        </Button>
-        <select
-          className="dre-select"
-          aria-label="Copy format"
-          value={mode}
-          onChange={(e) => { setMode(e.target.value as CopyMode); setPreview(null) }}
-        >
-          <option value="best">Best link (Live → Case study → Behance)</option>
-          <option value="live">Live websites only</option>
-          <option value="case">Case studies only</option>
-          <option value="all">All links per client</option>
-          <option value="names">Brand names only</option>
-        </select>
-        <Button buttonStyle="secondary" size="small" margin={false} onClick={togglePreview} disabled={!!busy}>
-          {preview !== null ? 'Hide preview' : 'Preview'}
-        </Button>
-      </div>
-
-      {preview !== null && <pre className="dre-preview">{preview}</pre>}
-
-      <div className="dre-tools__more">
-        <Button buttonStyle="secondary" size="small" margin={false} onClick={() => csvInput.current?.click()} disabled={!!busy}>
-          {busy === 'csv' ? 'Importing…' : 'Import CSV'}
-        </Button>
-        <Button buttonStyle="secondary" size="small" margin={false} onClick={() => logoInput.current?.click()} disabled={!!busy}>
-          {busy === 'logos' ? 'Uploading…' : 'Bulk upload logos'}
-        </Button>
-        <Button buttonStyle="subtle" size="small" margin={false} onClick={exportCSV} disabled={!!busy}>
-          Download CSV
-        </Button>
-        <a className="dre-tools__help" href="/admin-help/clients-template.csv" download>CSV template ↓</a>
+    <details className="dre-more">
+      <summary>More: copy the list, add many clients or logos at once</summary>
+      <div className="dre-more__grid">
+        <section>
+          <h3>Copy the list</h3>
+          <ShareList />
+        </section>
+        <section>
+          <h3>Add many logos</h3>
+          <p>Name each file after its client, for example sheltech.svg. Each logo finds its client by itself.</p>
+          <button type="button" className="dre-btn dre-btn--ghost" onClick={() => logoInput.current?.click()} disabled={!!busy}>{busy === 'logos' ? 'Uploading…' : 'Choose logos'}</button>
+        </section>
+        <section>
+          <h3>Add many clients</h3>
+          <p>Fill in the <a href="/admin-help/clients-template.csv" download>sample sheet</a> and bring it back as a CSV file. A client already in the list is updated, not added twice.</p>
+          <div className="dre-share__row">
+            <button type="button" className="dre-btn dre-btn--ghost" onClick={() => csvInput.current?.click()} disabled={!!busy}>{busy === 'csv' ? 'Adding…' : 'Choose CSV file'}</button>
+            <button type="button" className="dre-btn dre-btn--ghost" onClick={exportCSV} disabled={!!busy}>Download the list</button>
+          </div>
+        </section>
       </div>
       <input ref={csvInput} type="file" accept=".csv,text/csv" hidden onChange={(e) => e.target.files?.[0] && importCSV(e.target.files[0])} />
       <input ref={logoInput} type="file" accept="image/*" multiple hidden onChange={(e) => e.target.files?.length && uploadLogos(e.target.files)} />
-      <p className="dre-tools__hint">
-        <strong>Serial order:</strong> Drag rows by the handle on the left to rearrange both the live Client Wall and the WhatsApp copy list.{' '}
-        <strong>Bulk logos:</strong> Name each file after the client (e.g. <code>sheltech.svg</code>) to auto-match.
-      </p>
-    </div>
+    </details>
   )
 }

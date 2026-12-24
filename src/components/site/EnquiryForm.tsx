@@ -2,10 +2,8 @@
 import { useActionState, useEffect, useState } from 'react'
 import { submitEnquiry, type EnquiryState } from '../../app/(frontend)/actions'
 
-const NEEDS = ['New website', 'Website redesign', 'Interactive map or virtual tour', 'CRM or sales software', 'ERP system', 'Customer or landowner portal', 'Mobile app', 'Branding & content', 'Something else']
-
 /** The enquiry form, shared by both page designs. Look comes from the surrounding section's CSS. */
-export function EnquiryForm({ whatsapp, button, success }: { whatsapp?: string | null; button: string; success: string }) {
+export function EnquiryForm({ needs, whatsapp, button, success }: { needs: string[]; whatsapp?: string | null; button: string; success: string }) {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, { ok: false })
   const [started, setStarted] = useState('')
   const [need, setNeed] = useState(state.fields?.message || '')
@@ -36,14 +34,14 @@ export function EnquiryForm({ whatsapp, button, success }: { whatsapp?: string |
         <span className="sr-only">Company</span>
         <input name="company" placeholder="Company" autoComplete="organization" defaultValue={f.company} />
       </label>
-      <label className="field field--select">
+      {needs.length > 0 && <label className="field field--select">
         <span className="sr-only">What do you need?</span>
         <select name="message" value={need} onChange={(e) => setNeed(e.target.value)} className={need ? '' : 'is-empty'}>
           <option value="" disabled hidden>What do you need?</option>
-          {NEEDS.map((n) => <option key={n} value={n}>{n}</option>)}
+          {needs.map((n) => <option key={n} value={n}>{n}</option>)}
         </select>
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" stroke="currentColor" fill="none" strokeWidth="1.2" /></svg>
-      </label>
+      </label>}
       {state.error && <p className="form-error" role="alert">{state.error}</p>}
       <div className="form__actions">
         <button type="submit" className="btn btn--light" disabled={pending}>{pending ? 'Sending…' : button}</button>

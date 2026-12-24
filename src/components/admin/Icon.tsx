@@ -1,9 +1,4 @@
 import { BrandMark } from '../BrandMark'
 
-export function Icon() {
-  return (
-    <span className="dre-nav-icon">
-      <BrandMark size={20} />
-    </span>
-  )
-}
+/** The mark at the start of the path at the top of each screen. */
+export const Icon = () => <span className="dre-crumb"><BrandMark size={20} /></span>

@@ -33,7 +33,7 @@ The project has two parts:
 - **Plain CSS**: no Tailwind. A single stylesheet `src/app/(frontend)/styles.css` holds the CSS variables / design tokens.
 - `@vercel/analytics`
 - `@payloadcms/storage-vercel-blob` (active only when `BLOB_READ_WRITE_TOKEN` is set)
-- `@payloadcms/email-resend` (active only when `RESEND_API_KEY` is set)
+- Email: our own small adapter, `src/lib/mailer.ts`, through the Resend API. The key is pasted in the admin (Email alerts) and kept encrypted in the database
 - Package manager: **pnpm**
 
 ## 3. Folder map
@@ -52,11 +52,12 @@ src/
       admin/importMap.js   GENERATED: run `pnpm generate:importmap` after adding admin components
     robots.ts, sitemap.ts
   collections/             Clients, Works, Testimonials, Leads, Media, Users
-  globals/                 PageContent (all section copy), SiteSettings (contact, socials, SEO)
+  globals/                 PageContent (all section copy), SiteSettings (contact, socials, Google), EmailSettings
   components/
     site/                  one component per section (Header, Hero, HeroPixels, Marquee, Works,
                            Services, ClientWall, Reviews, Contact, Footer, SmoothScroll, ...)
-    admin/                 Logo, Icon, Welcome (dashboard), ClientTools (WhatsApp/CSV/logos), Hint
+    admin/                 the admin's own screens: SideNav (menu), Home, PageHead (screen headings), Cells and
+                           PictureCell (list columns), EmailPanel, LeadActions, ClientTools, ShareList
     BrandMark.tsx          Dcastalia mark (currentColor)
   lib/
     getData.ts             one cached loader for the whole page (Payload Local API)
@@ -64,6 +65,8 @@ src/
     clientLinks.ts         bestLink(), whatsappList(), CSV parse/export, slugify
     motion.ts              gsap + ScrollTrigger registration, EASE, prefersReducedMotion
     access.ts              loggedIn / publishedOrLoggedIn
+    sections.ts            the page's sections, top to bottom: menu, Home and editors all read this list
+    mailer.ts, phone.ts    enquiry alerts and "Forgot password" emails; WhatsApp number format
   content/
     data.ts                starter content: clients in the Figma sequence (verified links, logo files),
                            selected work, quotes
@@ -172,13 +175,20 @@ If B is chosen, move its page to `/` and drop `noindex`; if not, delete the two 
     - **Download CSV**.
 - **Works**: `name`, `description`, `thumbnail`, `linkType` (live/case/behance), `url`, `published`, orderable.
 - **Testimonials**: `type` (text/video), `quote`, `video`, `author`, `role`, `company`, `source`, `rating`, `published`, orderable.
-- **Leads** (shown as "Enquiries"): submitted by the server action only, never via the public API. Fields: `status`, `notes`. An email goes to `SiteSettings.notifyEmail` if `RESEND_API_KEY` is set.
+- **Leads** (shown as "Enquiries"): submitted by the server action only, never via the public API. Fields: `status`, `notes`, `alert` and `alertNote` (what happened to the email). After the visitor gets the answer, `alertEnquiry()` emails every address in EmailSettings; a failed email never loses the enquiry.
 - **Media**: uploads go to Blob in production. Image sizes: thumb 480, card 960, large 1600.
 - **Users**: auth, no roles.
 
 **Globals**
-- **PageContent**: every heading, subtitle, counter, service group, rating tile and form text on the page.
-- **SiteSettings**: phone, email, WhatsApp, address, meeting URL, notify email, socials, meta title/description, canonical URL.
+- **PageContent**: a switch for each section (`showWork` etc.), the names in the top menu (empty = not in the menu), the choices in the form (`formNeeds`), every heading, subtitle, counter, service group, rating tile and form text on the page.
+- **SiteSettings**: phone, email, WhatsApp, address, header button name and link, socials, title and text for Google, canonical URL (empty = the page's own address).
+- **EmailSettings**: recipients (default emon@dcastalia.com), sender, and the encrypted Resend key (`keySecret`, never readable through the API). Endpoints `status`, `connect`, `test`, `disconnect` are for signed-in staff only. With the sender `onboarding@resend.dev` Resend only delivers to the address of the Resend account itself; other recipients need a verified domain.
+
+**The admin's look and rules**
+- The menu lists the page's sections in page order, not Payload's collections (`admin.group: false` hides those). Add a section to `SECTIONS` in `lib/sections.ts` and it appears in the menu and on Home.
+- `/admin/globals/page-content?section=work` opens one section of the long form; `PageHead` clicks its tab and the tab strip is hidden.
+- Plain words everywhere: no technical terms, no file names or raw links in lists. Switches and the status can be changed in the list itself.
+- Colours are the `--dre-*` tokens in `custom.css`, with a light and a dark set. Check both, and 390, 768, 1366 and 1707 wide.
 
 **Behaviour**
 - Every collection and global has an `afterChange` hook that calls `revalidatePath('/')`, so saving in the admin updates the live page within seconds.
@@ -231,10 +241,9 @@ A missing migration means the production build fails with `errorMissingColumn`.
   - `PAYLOAD_SECRET`
   - `NEXT_PUBLIC_SERVER_URL=https://dcastalia-real-estate.vercel.app`
   - `BLOB_READ_WRITE_TOKEN`
-  - optional `RESEND_API_KEY`, `EMAIL_FROM`
+  - optional `RESEND_API_KEY` (wins over the key saved in the admin)
 - When a custom domain or `dcastalia.com/real-estate` is added:
   - update `NEXT_PUBLIC_SERVER_URL`.
-  - update the canonical URL in admin → Contact & SEO.
   - a subfolder setup needs a rewrite on the main dcastalia.com server.
 
 ## 10. Rules for agents
@@ -259,7 +268,7 @@ A missing migration means the production build fails with `errorMissingColumn`.
 3. **Social URLs:** check LinkedIn/Facebook/Instagram in the admin. The Clutch link is set (it redirects to clutch.co/profile/dcastalia).
 4. **Logos** are PNG exports. Swap in SVGs when available ("Upload logos" button).
 5. **Graphik webfont:** if the licence allows, add `.woff2` files to `public/fonts` and point the `@font-face` rules at them.
-6. **Enquiry emails:** add `RESEND_API_KEY` and `EMAIL_FROM` on Vercel.
+6. **Enquiry emails:** ready; the user connects his free Resend account once in admin > Email alerts.
 7. **Vercel Web Analytics:** enable in the dashboard (Analytics tab).
 8. **Video testimonials:** the schema has a `type: video` option; the UI does not render it yet. As of 2026-12-23 there are no client video reviews on Clutch, dcastalia.com or the YouTube channel (only project showcase films).
 9. **Optional:** move to `dcastalia.com/real-estate` or a subdomain.

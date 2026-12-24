@@ -98,10 +98,12 @@ export interface Config {
   globals: {
     'page-content': PageContent;
     'site-settings': SiteSetting;
+    'email-settings': EmailSetting;
   };
   globalsSelect: {
     'page-content': PageContentSelect<false> | PageContentSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'email-settings': EmailSettingsSelect<false> | EmailSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -132,8 +134,6 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Every client on the "150+ brands" wall and the logo marquee. Drag rows by the handle to change the sequence: the page follows this order everywhere. Links are optional: a card shows only the links you fill in.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "clients".
  */
@@ -142,7 +142,7 @@ export interface Client {
   _order?: string | null;
   name: string;
   /**
-   * Original-colour logo. SVG or transparent PNG works best.
+   * In its original colours. SVG or a PNG without background works best.
    */
   logo?: (number | null) | Media;
   liveUrl?: string | null;
@@ -155,13 +155,14 @@ export interface Client {
   createdAt: string;
 }
 /**
- * Logos, thumbnails and images used on the page.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
+  /**
+   * One short line. Google and screen readers use it.
+   */
   alt?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -202,8 +203,6 @@ export interface Media {
   };
 }
 /**
- * Featured projects in "Digital flagships". Drag rows by the handle to change the live serial order.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "works".
  */
@@ -212,11 +211,11 @@ export interface Work {
   _order?: string | null;
   name: string;
   /**
-   * One short line.
+   * Not shown on the page at the moment.
    */
-  description: string;
+  description?: string | null;
   /**
-   * Case-study style cover (a designed mockup, not a plain homepage screenshot). 4:3, at least 1600px wide.
+   * WebP, JPG or PNG, 4:3, about 1450 px wide or more.
    */
   thumbnail: number | Media;
   linkType?: ('live' | 'case' | 'behance') | null;
@@ -226,8 +225,6 @@ export interface Work {
   createdAt: string;
 }
 /**
- * Client reviews in the "Rated 4.9" slider. Drag rows to change the order.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
@@ -235,14 +232,14 @@ export interface Testimonial {
   id: number;
   _order?: string | null;
   type?: ('text' | 'video') | null;
+  /**
+   * Word for word, as the client wrote it.
+   */
   quote: string;
   video?: string | null;
   author: string;
   role?: string | null;
   company?: string | null;
-  /**
-   * e.g. Clutch, Google
-   */
   source?: string | null;
   rating?: number | null;
   published?: boolean | null;
@@ -250,8 +247,6 @@ export interface Testimonial {
   createdAt: string;
 }
 /**
- * Submissions from the contact form. Update the status as you follow up.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
  */
@@ -262,12 +257,14 @@ export interface Lead {
   phone: string;
   email?: string | null;
   message?: string | null;
-  source?: string | null;
   status?: ('new' | 'contacted' | 'proposal' | 'won' | 'closed') | null;
   /**
-   * Internal notes
+   * Only your team sees these.
    */
   notes?: string | null;
+  alert?: ('sent' | 'failed' | 'off') | null;
+  alertNote?: string | null;
+  source?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -448,9 +445,11 @@ export interface LeadsSelect<T extends boolean = true> {
   phone?: T;
   email?: T;
   message?: T;
-  source?: T;
   status?: T;
   notes?: T;
+  alert?: T;
+  alertNote?: T;
+  source?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -571,20 +570,18 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Headings and copy for every section of the landing page.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "page-content".
  */
 export interface PageContent {
   id: number;
   /**
-   * Press Enter where the line should break on desktop.
+   * Press Enter where the second, grey line should start.
    */
   heroTitle?: string | null;
   heroSubtitle?: string | null;
   /**
-   * Names of the four pictures the pixels form, one per line and in this order: the towers, the website, the sales software, the app. Keep them short.
+   * Four short names, one per line, in this order: the towers, the website, the sales software, the app.
    */
   heroPixelLabels?: string | null;
   /**
@@ -599,36 +596,44 @@ export interface PageContent {
         id?: string | null;
       }[]
     | null;
+  showMarquee?: boolean | null;
   marqueeTitle?: string | null;
   /**
-   * Lower is faster. Default is 40s on desktop (30s on mobile).
+   * A smaller number moves faster. 40 is the usual speed.
    */
   marqueeSpeed?: number | null;
+  showWork?: boolean | null;
   /**
-   * Press Enter where the line should break on desktop.
+   * Press Enter where the second, grey line should start.
    */
   workTitle?: string | null;
   workSubtitle?: string | null;
   /**
-   * How many projects appear before "Load more" on desktop (4 in a row, so 16, 20 or 24 fill the grid).
+   * Leave empty to take it out of the menu.
+   */
+  workMenu?: string | null;
+  /**
+   * Four fit in a row, so 16, 20 or 24 look best. The rest open with the button.
    */
   worksDesktopInitial?: number | null;
   /**
-   * How many projects appear initially on mobile (2 in a row, so an even number).
+   * Two fit in a row, so use an even number.
    */
   worksMobileInitial?: number | null;
-  /**
-   * How the projects show on phones: a compact grid, or one row you swipe sideways.
-   */
   worksMobileLayout?: ('stack' | 'slider') | null;
   worksMoreLabel?: string | null;
+  showServices?: boolean | null;
   /**
-   * Press Enter where the line should break on desktop.
+   * Press Enter where the second, grey line should start.
    */
   servicesTitle?: string | null;
   servicesSubtitle?: string | null;
   /**
-   * Keep it short: a group name and three or four items of a few words each.
+   * Leave empty to take it out of the menu.
+   */
+  servicesMenu?: string | null;
+  /**
+   * Three groups look best, each with three or four short items.
    */
   serviceGroups?:
     | {
@@ -642,25 +647,31 @@ export interface PageContent {
         id?: string | null;
       }[]
     | null;
+  showClients?: boolean | null;
   /**
-   * Press Enter where the line should break on desktop.
+   * Press Enter where the second, grey line should start.
    */
   clientsTitle?: string | null;
   clientsSubtitle?: string | null;
+  /**
+   * Leave empty to take it out of the menu.
+   */
+  clientsMenu?: string | null;
   clientsInitial?: number | null;
   clientsMobileInitial?: number | null;
   clientsMoreLabel?: string | null;
+  showReviews?: boolean | null;
   /**
-   * Press Enter where the line should break on desktop.
+   * Press Enter where the second, grey line should start.
    */
   reviewsTitle?: string | null;
   ratings?:
     | {
+        title: string;
         /**
-         * e.g. 4.9 (leave empty for awards)
+         * For example 4.9. Leave empty for an award.
          */
         value?: string | null;
-        title: string;
         note?: string | null;
         showStars?: boolean | null;
         id?: string | null;
@@ -668,13 +679,21 @@ export interface PageContent {
     | null;
   reviewsLinkLabel?: string | null;
   /**
-   * Your Clutch profile link. Hidden when empty.
+   * Hidden when empty.
    */
   reviewsLinkUrl?: string | null;
   /**
-   * Press Enter where the line should break on desktop.
+   * Press Enter where the second, grey line should start.
    */
   contactTitle?: string | null;
+  /**
+   * Leave empty to take it out of the menu.
+   */
+  contactMenu?: string | null;
+  /**
+   * One choice per line.
+   */
+  formNeeds?: string | null;
   formButton?: string | null;
   formSuccess?: string | null;
   updatedAt?: string | null;
@@ -688,16 +707,16 @@ export interface SiteSetting {
   id: number;
   phone?: string | null;
   email?: string | null;
+  /**
+   * With country code, for example 8801400999666.
+   */
   whatsapp?: string | null;
   address?: string | null;
+  meetingLabel?: string | null;
   /**
-   * Calendly or similar. Leave #contact to scroll to the form.
+   * A Calendly or other link. #contact goes to the form.
    */
   meetingUrl?: string | null;
-  /**
-   * Needs RESEND_API_KEY on the server to send.
-   */
-  notifyEmail?: string | null;
   socials?:
     | {
         label: string;
@@ -710,7 +729,26 @@ export interface SiteSetting {
     | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  /**
+   * Leave empty. Fill it only if the same page also lives at another address that Google should show instead.
+   */
   canonicalUrl?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-settings".
+ */
+export interface EmailSetting {
+  id: number;
+  /**
+   * For more than one person, put a comma between the addresses.
+   */
+  recipients: string;
+  fromName?: string | null;
+  fromAddress?: string | null;
+  keySecret?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -731,16 +769,21 @@ export interface PageContentSelect<T extends boolean = true> {
         note?: T;
         id?: T;
       };
+  showMarquee?: T;
   marqueeTitle?: T;
   marqueeSpeed?: T;
+  showWork?: T;
   workTitle?: T;
   workSubtitle?: T;
+  workMenu?: T;
   worksDesktopInitial?: T;
   worksMobileInitial?: T;
   worksMobileLayout?: T;
   worksMoreLabel?: T;
+  showServices?: T;
   servicesTitle?: T;
   servicesSubtitle?: T;
+  servicesMenu?: T;
   serviceGroups?:
     | T
     | {
@@ -753,17 +796,20 @@ export interface PageContentSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  showClients?: T;
   clientsTitle?: T;
   clientsSubtitle?: T;
+  clientsMenu?: T;
   clientsInitial?: T;
   clientsMobileInitial?: T;
   clientsMoreLabel?: T;
+  showReviews?: T;
   reviewsTitle?: T;
   ratings?:
     | T
     | {
-        value?: T;
         title?: T;
+        value?: T;
         note?: T;
         showStars?: T;
         id?: T;
@@ -771,6 +817,8 @@ export interface PageContentSelect<T extends boolean = true> {
   reviewsLinkLabel?: T;
   reviewsLinkUrl?: T;
   contactTitle?: T;
+  contactMenu?: T;
+  formNeeds?: T;
   formButton?: T;
   formSuccess?: T;
   updatedAt?: T;
@@ -786,8 +834,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   email?: T;
   whatsapp?: T;
   address?: T;
+  meetingLabel?: T;
   meetingUrl?: T;
-  notifyEmail?: T;
   socials?:
     | T
     | {
@@ -798,6 +846,19 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   metaTitle?: T;
   metaDescription?: T;
   canonicalUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-settings_select".
+ */
+export interface EmailSettingsSelect<T extends boolean = true> {
+  recipients?: T;
+  fromName?: T;
+  fromAddress?: T;
+  keySecret?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

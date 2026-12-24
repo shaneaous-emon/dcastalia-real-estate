@@ -1,7 +1,9 @@
 'use server'
 import config from '@payload-config'
 import { headers } from 'next/headers'
+import { after } from 'next/server'
 import { getPayload } from 'payload'
+import { alertEnquiry } from '../../lib/mailer'
 
 export type EnquiryState = { ok: boolean; error?: string; fields?: Record<string, string> }
 
@@ -33,11 +35,13 @@ export async function submitEnquiry(_prev: EnquiryState, form: FormData): Promis
 
   try {
     const payload = await getPayload({ config })
-    await payload.create({
+    const lead = await payload.create({
       collection: 'leads',
       overrideAccess: true,
       data: { ...fields, source: 'Real estate landing page', status: 'new' },
     })
+    // The visitor gets the answer at once; the email goes out right after.
+    after(() => alertEnquiry(payload, lead))
     return { ok: true }
   } catch (err) {
     console.error('Enquiry failed', err)

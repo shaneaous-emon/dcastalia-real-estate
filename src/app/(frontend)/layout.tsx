@@ -26,7 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(base),
     title,
     description,
-    alternates: settings.canonicalUrl ? { canonical: settings.canonicalUrl } : undefined,
+    // The page's own address, unless the admin names another main address.
+    alternates: { canonical: settings.canonicalUrl || '/' },
     icons: { icon: '/brand/dcastalia-icon.svg' },
     openGraph: {
       type: 'website',

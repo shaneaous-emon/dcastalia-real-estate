@@ -52,7 +52,7 @@ export function HeroB({ title, subtitle, stats, trust, meetingUrl, covers, logos
         </p>
       </div>
 
-      <div className="b-tower" role="group" aria-label={trust}>
+      <div className="b-tower" role="group" aria-label={trust || undefined}>
         {WINGS.map(([c, r, w]) => (
           <span key={c} className="b-tower__wing" style={{ '--c': c, '--r': r, '--w': w } as CSSProperties} aria-hidden="true" />
         ))}

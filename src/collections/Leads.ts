@@ -5,18 +5,21 @@ export const Leads: CollectionConfig = {
   slug: 'leads',
   labels: { singular: 'Enquiry', plural: 'Enquiries' },
   admin: {
-    group: 'Enquiries',
+    group: false,
+    hideAPIURL: true,
     useAsTitle: 'name',
-    defaultColumns: ['name', 'company', 'phone', 'status', 'createdAt'],
-    description: 'Submissions from the contact form. Update the status as you follow up.',
+    defaultColumns: ['name', 'phone', 'company', 'message', 'status', 'createdAt'],
+    listSearchableFields: ['name', 'phone', 'company', 'message'],
+    components: { Description: '@/components/admin/PageHead#LeadsHead' },
   },
-  // Public form submissions go through a server action, never this API directly.
-  access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
+  defaultSort: '-createdAt',
+  // Only the form on the page adds enquiries (a server action), never this API.
+  access: { read: loggedIn, create: () => false, update: loggedIn, delete: loggedIn },
   fields: [
+    { name: 'actions', type: 'ui', admin: { disableListColumn: true, components: { Field: '@/components/admin/LeadActions#LeadActions' } } },
     { type: 'row', fields: [{ name: 'name', type: 'text', required: true }, { name: 'company', type: 'text' }] },
-    { type: 'row', fields: [{ name: 'phone', type: 'text', required: true, label: 'Phone or WhatsApp' }, { name: 'email', type: 'email' }] },
+    { type: 'row', fields: [{ name: 'phone', type: 'text', required: true, label: 'Phone or WhatsApp', admin: { components: { Cell: '@/components/admin/Cells#PhoneCell' } } }, { name: 'email', type: 'email' }] },
     { name: 'message', type: 'textarea', label: 'What they need' },
-    { name: 'source', type: 'text', admin: { readOnly: true, position: 'sidebar' } },
     {
       name: 'status',
       type: 'select',
@@ -28,36 +31,22 @@ export const Leads: CollectionConfig = {
         { label: 'Won', value: 'won' },
         { label: 'Closed', value: 'closed' },
       ],
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', isClearable: false, components: { Cell: '@/components/admin/Cells#StatusCell' } },
     },
-    { name: 'notes', type: 'textarea', admin: { position: 'sidebar', description: 'Internal notes' } },
+    { name: 'notes', type: 'textarea', label: 'Your notes', admin: { position: 'sidebar', description: 'Only your team sees these.', rows: 5 } },
+    {
+      name: 'alert',
+      label: 'Email alert',
+      type: 'select',
+      defaultValue: 'off',
+      options: [
+        { label: 'Sent', value: 'sent' },
+        { label: 'Failed', value: 'failed' },
+        { label: 'Not sent', value: 'off' },
+      ],
+      admin: { hidden: true, components: { Cell: '@/components/admin/Cells#AlertCell' } },
+    },
+    { name: 'alertNote', type: 'text', admin: { hidden: true, disableListColumn: true } },
+    { name: 'source', type: 'text', admin: { hidden: true, disableListColumn: true } },
   ],
-  hooks: {
-    afterChange: [
-      async ({ doc, operation, req }) => {
-        if (operation !== 'create') return doc
-        const settings = await req.payload.findGlobal({ slug: 'site-settings', req })
-        const to = settings?.notifyEmail
-        if (!to || !process.env.RESEND_API_KEY) return doc
-        try {
-          await req.payload.sendEmail({
-            to,
-            ...(doc.email ? { replyTo: doc.email } : {}),
-            subject: `New enquiry: ${doc.name}${doc.company ? ` (${doc.company})` : ''}`,
-            text: [
-              `Name: ${doc.name}`,
-              `Company: ${doc.company || '-'}`,
-              `Email: ${doc.email || '-'}`,
-              `Phone: ${doc.phone || '-'}`,
-              '',
-              doc.message || '',
-            ].join('\n'),
-          })
-        } catch (err) {
-          req.payload.logger.error({ err }, 'Enquiry email failed')
-        }
-        return doc
-      },
-    ],
-  },
 }
