@@ -2,8 +2,8 @@
 import { useListRelationships } from '@payloadcms/ui'
 import type { DefaultCellComponentProps } from 'payload'
 import { useEffect } from 'react'
-
-type Pic = { url?: string | null; alt?: string | null; sizes?: { thumb?: { url?: string | null } } }
+import { img } from '../../lib/img'
+import type { Media } from '../../payload-types'
 
 /** The picture itself, without its file name. */
 export function PictureCell({ cellData, rowData, collectionSlug }: DefaultCellComponentProps) {
@@ -12,11 +12,11 @@ export function PictureCell({ cellData, rowData, collectionSlug }: DefaultCellCo
   useEffect(() => {
     if (id) getRelationships([{ relationTo: 'media', value: id }])
   }, [id, getRelationships])
-  const pic = id ? (documents.media?.[id] as unknown as Pic | null | undefined | false) : null
-  const src = pic ? pic.sizes?.thumb?.url || pic.url : null
+  // The same small files the page uses, so a long list opens fast.
+  const pic = img(((id && documents.media?.[id]) || null) as Media | null)
   return (
     <span className={`dre-pic dre-pic--${collectionSlug}`}>
-      {src ? <img src={src} alt={pic ? pic.alt || rowData?.name || '' : ''} loading="lazy" /> : <span className="dre-none">{id ? '' : 'None'}</span>}
+      {pic ? <img src={pic.url} srcSet={pic.srcSet} sizes="88px" alt={pic.alt || rowData?.name || ''} /> : <span className="dre-none">{id ? '' : 'None'}</span>}
     </span>
   )
 }

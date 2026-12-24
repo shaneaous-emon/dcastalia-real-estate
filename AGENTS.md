@@ -61,6 +61,7 @@ src/
     BrandMark.tsx          Dcastalia mark (currentColor)
   lib/
     getData.ts             one cached loader for the whole page (Payload Local API)
+    img.ts                 picks the ready-made or uploaded sizes of a picture (page and admin lists)
     revalidate.ts          afterChange hooks -> revalidatePath('/') (on-demand ISR)
     clientLinks.ts         bestLink(), whatsappList(), CSV parse/export, slugify
     motion.ts              gsap + ScrollTrigger registration, EASE, prefersReducedMotion
