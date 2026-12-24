@@ -174,6 +174,10 @@ html:has(.b), body:has(.b) { overflow-x: clip; }
     .b .field select option:checked { color: var(--ink); }
   }
 }
+.b .field textarea { color: var(--ink); font-size: 17px; font-weight: 400; }
+.b .field textarea::placeholder { color: var(--mute); }
+.b .files { --b-on: var(--ink); --b-off: #c7ced1; --b-dim: var(--mute); font-size: 15px; }
+.b .files p { color: var(--b-error); }
 .b .budget { --b-on: var(--ink); --b-off: #c7ced1; --b-dim: var(--mute); --b-bg: var(--white); }
 .b .budget legend { font-size: 17px; font-weight: 400; }
 .b .budget__pick span, .b .budget__now button, .b .budget__ends { font-size: 15px; }

@@ -241,6 +241,10 @@ export const PageContent: GlobalConfig = {
               admin: { description: 'One choice per line.', rows: 9 },
             },
             { name: 'emailRequired', label: 'Visitors must give an email address', type: 'checkbox', defaultValue: true, admin: { description: 'Without it you can only answer by phone or WhatsApp.' } },
+            { type: 'row', fields: [
+              { name: 'showMessage', label: 'Show the message box', type: 'checkbox', defaultValue: true },
+              { name: 'showFiles', label: 'Let visitors attach files', type: 'checkbox', defaultValue: true },
+            ] },
             { name: 'showBudget', label: 'Ask for a budget', type: 'checkbox', defaultValue: true },
             { name: 'budgetLabel', label: 'Words above the budget bar', type: 'text', defaultValue: 'Your budget', admin: { condition: (d: { showBudget?: boolean }) => d?.showBudget !== false } },
             { type: 'row', fields: [bar('budgetBdt', 'Amounts on the bar in taka', BUDGET_BDT), bar('budgetUsd', 'Amounts on the bar in dollars', BUDGET_USD)] },

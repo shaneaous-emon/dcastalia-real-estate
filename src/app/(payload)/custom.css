@@ -173,6 +173,30 @@ html[data-theme='dark'] {
 .dre-reply { display: grid; gap: 12px; margin-bottom: 8px; font-size: 14px; }
 .dre-reply__btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .dre-reply p { margin: 0; color: var(--dre-mute); }
+.dre-files { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dre-files li { display: flex; gap: 8px; padding: 8px 14px; border: 1px solid var(--dre-line); border-radius: 8px; background: var(--dre-card); }
+.dre-files span { color: var(--dre-mute); }
+.dre-write { display: grid; gap: 24px; }
+.dre-write > div { display: grid; align-content: start; gap: 12px; min-width: 0; }
+.dre-write textarea { width: 100%; padding: 12px; border: 1px solid var(--dre-line); border-radius: 8px; background: var(--dre-card); color: var(--theme-text); font: 400 14px/1.55 var(--font-body); resize: vertical; }
+.dre-write textarea:focus-visible, .dre-sent summary:focus-visible, .dre-files a:focus-visible { outline: 2px solid var(--dre-teal); outline-offset: 2px; }
+.dre-write__see > span { font-size: 13px; color: var(--dre-mute); }
+.dre-write__see > div { padding: 20px; border-radius: 12px; background: var(--dre-soft); }
+.dre-write__see p { margin: 0; color: var(--theme-text); white-space: pre-line; overflow-wrap: anywhere; }
+.dre-write dl { margin: 16px 0; padding: 4px 16px; border: 1px solid var(--dre-line); border-radius: 12px; background: var(--dre-card); }
+.dre-write dl div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 0; }
+.dre-write dl div + div { border-top: 1px solid var(--dre-line); }
+.dre-write dt { color: var(--dre-mute); }
+.dre-write dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.dre-sent summary { cursor: pointer; }
+.dre-sent > div { display: grid; gap: 4px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--dre-line); }
+.dre-sent strong { font-weight: 500; }
+.dre-sent small { font-size: 13px; color: var(--dre-mute); }
+.dre-sent p { white-space: pre-line; }
+.dre-card .dre-say--wait { background: var(--dre-teal-soft); color: var(--theme-text); }
+.dre-say--wait strong { font-weight: 500; }
+.dre-card .dre-say--wait ol { margin: 12px 0 0; }
+@media (min-width: 1360px) { .dre-write { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .dre-email { max-width: 760px; margin-bottom: 8px; }
 .dre-email ol { margin: 16px 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.5; }
 .dre-email__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 16px; }

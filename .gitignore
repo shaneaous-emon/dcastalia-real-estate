@@ -55,3 +55,6 @@ node_modules/
 # version backups (content + media), kept locally
 /_backups
 /_downloads
+
+# files from enquiries (local only)
+/enquiry-files

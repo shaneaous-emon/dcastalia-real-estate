@@ -248,7 +248,7 @@ export function pixels(canvas: HTMLCanvasElement, o: { still: boolean; onShape(i
 
   const ro = new ResizeObserver(() => {
     // Drawn at twice the size on ordinary screens and scaled down, so the small squares stay even
-    const dpr = devicePixelRatio || 1, q = dpr < 1.75 ? dpr * 2 : Math.min(dpr, 3); W = Math.max(1, Math.round(canvas.clientWidth * q)); H = Math.max(1, Math.round(canvas.clientHeight * q))
+    const dpr = devicePixelRatio || 1, q = dpr < 1.75 ? dpr * 2 : Math.min(dpr, innerWidth < 768 ? 2.25 : 3); W = Math.max(1, Math.round(canvas.clientWidth * q)); H = Math.max(1, Math.round(canvas.clientHeight * q))
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H }
     asp = W / H; view.clear(); d = 0; if (o.still || !seen) draw(0)
   })

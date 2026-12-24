@@ -71,6 +71,7 @@ export interface Config {
     works: Work;
     testimonials: Testimonial;
     leads: Lead;
+    'enquiry-files': EnquiryFile;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -84,6 +85,7 @@ export interface Config {
     works: WorksSelect<false> | WorksSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
+    'enquiry-files': EnquiryFilesSelect<false> | EnquiryFilesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -258,6 +260,18 @@ export interface Lead {
   email?: string | null;
   message?: string | null;
   budget?: string | null;
+  details?: string | null;
+  files?: (number | EnquiryFile)[] | null;
+  token?: string | null;
+  replies?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   status?: ('new' | 'contacted' | 'proposal' | 'won' | 'closed') | null;
   /**
    * Only your team sees these.
@@ -268,6 +282,23 @@ export interface Lead {
   source?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiry-files".
+ */
+export interface EnquiryFile {
+  id: number;
+  original?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -335,6 +366,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'leads';
         value: number | Lead;
+      } | null)
+    | ({
+        relationTo: 'enquiry-files';
+        value: number | EnquiryFile;
       } | null)
     | ({
         relationTo: 'media';
@@ -447,6 +482,10 @@ export interface LeadsSelect<T extends boolean = true> {
   email?: T;
   message?: T;
   budget?: T;
+  details?: T;
+  files?: T;
+  token?: T;
+  replies?: T;
   status?: T;
   notes?: T;
   alert?: T;
@@ -454,6 +493,22 @@ export interface LeadsSelect<T extends boolean = true> {
   source?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiry-files_select".
+ */
+export interface EnquiryFilesSelect<T extends boolean = true> {
+  original?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -700,6 +755,8 @@ export interface PageContent {
    * Without it you can only answer by phone or WhatsApp.
    */
   emailRequired?: boolean | null;
+  showMessage?: boolean | null;
+  showFiles?: boolean | null;
   showBudget?: boolean | null;
   budgetLabel?: string | null;
   /**
@@ -763,6 +820,15 @@ export interface EmailSetting {
    */
   recipients: string;
   fromName?: string | null;
+  confirmClient?: boolean | null;
+  /**
+   * The reference number is added after it.
+   */
+  confirmSubject?: string | null;
+  /**
+   * {name} becomes the client's name and {enquiry} becomes a box with what they sent.
+   */
+  confirmText?: string | null;
   /**
    * What the client needs is added after it.
    */
@@ -771,6 +837,9 @@ export interface EmailSetting {
    * Opens ready to send when you press Reply by email or Reply on WhatsApp. {name} becomes the client's name and {enquiry} becomes what they sent.
    */
   replyText?: string | null;
+  /**
+   * After verifying a domain in Resend, for example hello@mail.dcastalia.com.
+   */
   fromAddress?: string | null;
   keySecret?: string | null;
   updatedAt?: string | null;
@@ -844,6 +913,8 @@ export interface PageContentSelect<T extends boolean = true> {
   contactMenu?: T;
   formNeeds?: T;
   emailRequired?: T;
+  showMessage?: T;
+  showFiles?: T;
   showBudget?: T;
   budgetLabel?: T;
   budgetBdt?: T;
@@ -886,6 +957,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
 export interface EmailSettingsSelect<T extends boolean = true> {
   recipients?: T;
   fromName?: T;
+  confirmClient?: T;
+  confirmSubject?: T;
+  confirmText?: T;
   replySubject?: T;
   replyText?: T;
   fromAddress?: T;

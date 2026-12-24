@@ -1,5 +1,5 @@
 'use client'
-import Lenis from 'lenis'
+import type Lenis from 'lenis'
 import { useEffect } from 'react'
 import { gsap, prefersReducedMotion, ScrollTrigger } from '../../lib/motion'
 
@@ -11,13 +11,16 @@ export function SmoothScroll() {
     const desktop = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches
     let lenis: Lenis | null = null
     let tick: ((t: number) => void) | null = null
-    if (desktop && !prefersReducedMotion()) {
-      lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4) })
+    let gone = false
+    // Phones never download it.
+    if (desktop && !prefersReducedMotion()) void import('lenis').then(({ default: Smooth }) => {
+      if (gone) return
+      lenis = new Smooth({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4) })
       lenis.on('scroll', ScrollTrigger.update)
       tick = (t: number) => lenis?.raf(t * 1000)
       gsap.ticker.add(tick)
       gsap.ticker.lagSmoothing(0)
-    }
+    })
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null
       if (!a) return
@@ -34,6 +37,7 @@ export function SmoothScroll() {
     }
     document.addEventListener('click', onClick)
     return () => {
+      gone = true
       document.removeEventListener('click', onClick)
       if (tick) gsap.ticker.remove(tick)
       lenis?.destroy()

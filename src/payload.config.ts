@@ -7,6 +7,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { Clients } from './collections/Clients'
+import { EnquiryFiles } from './collections/EnquiryFiles'
 import { Leads } from './collections/Leads'
 import { Media } from './collections/Media'
 import { Testimonials } from './collections/Testimonials'
@@ -44,7 +45,7 @@ export default buildConfig({
       beforeNavLinks: ['@/components/admin/SideNav#SideNav'],
     },
   },
-  collections: [Clients, Works, Testimonials, Leads, Media, Users],
+  collections: [Clients, Works, Testimonials, Leads, EnquiryFiles, Media, Users],
   globals: [PageContent, SiteSettings, EmailSettings],
   editor: lexicalEditor(),
   i18n: { translations: { en: { general: { createNew: 'Add new', dashboard: 'Home', createdAt: 'Added', updatedAt: 'Changed', lastModified: 'Changed', creatingNewLabel: 'Fill in and save', noResultsFound: 'Nothing here', noResultsDescription: 'There is nothing yet, or nothing matches your search.' } } } },
@@ -61,7 +62,7 @@ export default buildConfig({
   plugins: [
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      collections: { media: true },
+      collections: { media: true, 'enquiry-files': true },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
       clientUploads: true,
     }),

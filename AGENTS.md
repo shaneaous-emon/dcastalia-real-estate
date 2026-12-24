@@ -68,7 +68,9 @@ src/
     access.ts              loggedIn / publishedOrLoggedIn
     sections.ts            the page's sections, top to bottom: menu, Home and editors all read this list
     budget.ts              amounts, wording ("BDT 1 to 1.5 lakh") and checks of the budget bar (`site/Budget.tsx`)
-    reply.ts               the ready reply to a client (mailto and WhatsApp), used by the alert email and the admin
+    reply.ts               what the client sees of an enquiry (rows, reference number) and the ready reply for email and WhatsApp
+    files.ts               what visitors can attach (`site/Files.tsx`); type is read from the bytes
+    enquiryByToken.ts      the client's own page `/enquiry/[token]` and its card for WhatsApp; never shows phone or email
     mailer.ts, phone.ts    enquiry alerts and "Forgot password" emails; WhatsApp number format
   content/
     data.ts                starter content: clients in the Figma sequence (verified links, logo files),
@@ -118,7 +120,7 @@ _versions.md, _backups/    version log; saved content + media per version (`scri
    - Review slider (`lib/useSlider.ts`, shared with `/b`): 3 cards visible on desktop with arrows, 2 on tablets, swipe on phones, and a thin position bar. It moves on by one card every 6.5s while on screen, waits while the pointer or focus is on the row, stops for good once the visitor moves it, and is off for reduced motion.
    - 13 real estate reviews, each the headline line of a verified review on clutch.co/profile/dcastalia. Add more only from there or from the client; never write one.
    - Video testimonial type is reserved for later (no client video reviews exist yet).
-8. **Contact** (`#contact`, dark): phone and email, a form (Name, Company, Phone/WhatsApp, Email, "What do you need?" select, budget bar), "Send enquiry", and an "or chat on WhatsApp" text link. The select is a real `<select>`: desktop Chrome and Edge open our own styled panel (`appearance: base-select`), other browsers the system list in matching colours, phones their own picker.
+8. **Contact** (`#contact`, dark): phone and email, a form (Name, Company, Phone/WhatsApp, Email, "What do you need?" select, message, attachments, budget bar), "Send enquiry", and an "or chat on WhatsApp" text link. The select is a real `<select>`: desktop Chrome and Edge open our own styled panel (`appearance: base-select`), other browsers the system list in matching colours, phones their own picker.
 9. **Footer**: © line, address, social links (empty URLs are hidden).
 
 ### Design option B (`/b`, draft, noindex)
@@ -185,7 +187,8 @@ If B is chosen, move its page to `/` and drop `noindex`; if not, delete the two 
 **Globals**
 - **PageContent**: a switch for each section (`showWork` etc.), the names in the top menu (empty = not in the menu), the choices in the form (`formNeeds`), whether email is required, the budget bar (switch, label, amounts in BDT and USD), every heading, subtitle, counter, service group, rating tile and form text on the page.
 - **SiteSettings**: phone, email, WhatsApp, address, header button name and link, socials, title and text for Google, canonical URL (empty = the page's own address).
-- **EmailSettings**: recipients (default emon@dcastalia.com), sender name in the inbox ("Client enquiry"), the reply text with `{name}` and `{enquiry}`, sender address, and the encrypted Resend key (`keySecret`, never readable through the API). Endpoints `status`, `connect`, `test`, `disconnect` are for signed-in staff only. With the sender `onboarding@resend.dev` Resend only delivers to the address of the Resend account itself; other recipients need a verified domain.
+- **EnquiryFiles** (`enquiry-files`): files from the form, readable only when signed in, created only by the server action.
+- **EmailSettings**: recipients (default emon@dcastalia.com, turzo@dcastalia.com), the automatic email to the client (off while the sender is `@resend.dev`; words with links are left out of it, at most 3 a day per address), sender name in the inbox ("Client enquiry"), the reply text with `{name}` and `{enquiry}`, sender address, and the encrypted Resend key (`keySecret`, never readable through the API). Endpoints `status`, `connect`, `test`, `disconnect` are for signed-in staff only. With the sender `onboarding@resend.dev` Resend only delivers to the address of the Resend account itself; other recipients need a verified domain.
 
 **The admin's look and rules**
 - The menu lists the page's sections in page order, not Payload's collections (`admin.group: false` hides those). Add a section to `SECTIONS` in `lib/sections.ts` and it appears in the menu and on Home.

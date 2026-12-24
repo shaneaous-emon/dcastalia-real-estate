@@ -42,6 +42,17 @@ export function EmailPanel() {
       {status.connected ? (
         <>
           <p>New enquiries go to {to || 'nobody yet. Add an address below and save'}.</p>
+          {status.testSender && (
+            <div className="dre-say dre-say--wait">
+              <strong>One step left, so that email reaches everyone</strong>
+              <p>The sender is still Resend&rsquo;s test address, and that one can only write to the owner of the Resend account. Other people on the list and your clients get nothing yet.</p>
+              <ol>
+                <li>In Resend, open <a href="https://resend.com/domains" target="_blank" rel="noreferrer">Domains</a>, press Add domain and type mail.dcastalia.com.</li>
+                <li>Choose to set it up through Cloudflare and approve it with the Cloudflare login of dcastalia.com. Your normal Gmail is not touched.</li>
+                <li>When it says Verified, set the sender address below to hello@mail.dcastalia.com, save, and send a test.</li>
+              </ol>
+            </div>
+          )}
           <div className="dre-email__row">
             <button type="button" className="dre-btn" disabled={!!busy} onClick={() => run('test')}>{busy === 'test' ? 'Sending…' : 'Send a test email'}</button>
             {!status.fromServer && <button type="button" className="dre-btn dre-btn--ghost" disabled={!!busy} onClick={() => run('disconnect')}>{busy === 'disconnect' ? 'Turning off…' : 'Turn off alerts'}</button>}

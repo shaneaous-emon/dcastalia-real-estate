@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   // shared by every project in the account, and past it pictures fail, so it stays off.
   images: { unoptimized: true },
   poweredByHeader: false,
+  // Files in the enquiry form: 4 MB, plus a little for the rest of the form.
+  experimental: { serverActions: { bodySizeLimit: '4.4mb' } },
   async headers() {
     return [
       { source: '/img/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },

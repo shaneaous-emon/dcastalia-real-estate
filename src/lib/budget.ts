@@ -31,11 +31,13 @@ export function budgetText(currency: Currency, min: number, max: number, top: nu
 export type FormOptions = {
   needs: string[]
   emailRequired: boolean
+  message: boolean
+  files: boolean
   budget: { label: string; steps: Record<Currency, number[]> } | null
 }
 
 type FormContent = {
-  formNeeds?: string | null; emailRequired?: boolean | null
+  formNeeds?: string | null; emailRequired?: boolean | null; showMessage?: boolean | null; showFiles?: boolean | null
   showBudget?: boolean | null; budgetLabel?: string | null; budgetBdt?: string | null; budgetUsd?: string | null
 }
 
@@ -44,6 +46,8 @@ export function formOptions(c: FormContent): FormOptions {
   return {
     needs: (c.formNeeds || '').split('\n').map((x) => x.trim()).filter(Boolean),
     emailRequired: c.emailRequired !== false,
+    message: c.showMessage !== false,
+    files: c.showFiles !== false,
     budget: c.showBudget !== false && steps.BDT.length > 2 && steps.USD.length > 2 ? { label: c.budgetLabel?.trim() || 'Your budget', steps } : null,
   }
 }
