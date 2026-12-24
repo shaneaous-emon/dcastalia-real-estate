@@ -13,6 +13,7 @@
 | v2.4 | 2026-12-24 | Hero: pixels form the project, its website, its sales software and its app in turn (plain WebGL, 5 KB, no 3D library), with four buttons and a pause button; the skyline line drawing is gone. The four names can be edited in the admin (Page content > Hero > Picture labels). | live |
 | v2.5 | 2026-12-24 | The still picture that stands in for the hero's pixels (browsers without WebGL) is see-through, so no box shows behind it. | live |
 | v2.6 | 2026-12-24 | Hero pixels: the words are drawn by hand, no longer with the visitor's font (an installed Graphik made them unreadable), so they read the same on every device; sales software shows the chart view from the demo again; squares are drawn finer on ordinary screens. | live |
+| v2.7 | 2026-12-24 | Selected work: all 20 covers replaced with the WebP files the user supplied (nine remade brighter, the rest the same pictures as WebP). Names, order and links unchanged; earlier covers stay in Media. | live |
 
 ## Going back to a version
 

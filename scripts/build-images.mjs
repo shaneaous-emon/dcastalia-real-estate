@@ -27,7 +27,7 @@ for (const set of SETS) {
   for (const file of fs.readdirSync(path.join(root, set.dir)).sort()) {
     if (!/\.(png|jpe?g|webp)$/i.test(file)) continue
     const src = fs.readFileSync(path.join(root, set.dir, file))
-    const { width } = await sharp(src).metadata()
+    const { width, height } = await sharp(src).metadata()
     const hash = crypto.createHash('sha1').update(src).update(JSON.stringify(set)).digest('hex').slice(0, 8)
     const stem = `${path.parse(file).name}.${hash}`
     const widths = [...new Set(set.widths.map((w) => Math.min(w, width)))]
@@ -36,9 +36,9 @@ for (const set of SETS) {
       if (set.sharpen) im = im.sharpen({ sigma: 0.6, m1: 0.6, m2: 1.4 })
       await im.webp(set.webp).toFile(path.join(out, `${stem}-${w}.webp`))
     }
-    // The size in bytes ties the entry to this exact file: a replacement uploaded under the same
+    // The size in bytes (picture size for a WebP) ties the entry to this exact file: a replacement uploaded under the same
     // name in the admin is not mistaken for it.
-    manifest[file] = { bytes: src.length, stem, widths }
+    manifest[file] = { bytes: src.length, size: [width, height], stem, widths }
   }
 }
 fs.writeFileSync(path.join(root, 'src/lib/images.json'), JSON.stringify(manifest, null, 1) + '\n')

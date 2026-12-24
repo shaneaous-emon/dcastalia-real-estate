@@ -6,7 +6,7 @@ import type { Client, Media, PageContent, SiteSetting, Testimonial, Work } from 
 
 export type Img = { url: string; width: number; height: number; alt: string; srcSet?: string } | null
 
-const READY = images as Record<string, { bytes: number; stem: string; widths: number[] }>
+const READY = images as unknown as Record<string, { bytes: number; size: [number, number]; stem: string; widths: number[] }>
 
 /** Same-origin media is served by Payload; keep the address relative. */
 function local(url: string) {
@@ -23,7 +23,9 @@ export function img(m: number | Media | null | undefined): Img {
   if (!m || typeof m !== 'object' || !m.url) return null
   const base = { width: m.width || 1, height: m.height || 1, alt: m.alt || '' }
   const ready = m.filename ? READY[m.filename] : undefined
-  if (ready && ready.bytes === m.filesize) {
+  // Payload saves a WebP again on upload, so its byte size changes; compare the picture size there.
+  const same = ready && (m.filename!.endsWith('.webp') ? ready.size[0] === m.width && ready.size[1] === m.height : ready.bytes === m.filesize)
+  if (ready && same) {
     const at = (w: number) => `/img/${ready.stem}-${w}.webp`
     return { ...base, url: at(ready.widths.find((w) => w >= 640) || ready.widths[ready.widths.length - 1]), srcSet: ready.widths.length > 1 ? ready.widths.map((w) => `${at(w)} ${w}w`).join(', ') : undefined }
   }

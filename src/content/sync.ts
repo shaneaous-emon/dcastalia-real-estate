@@ -27,7 +27,7 @@ async function upload({ payload, req }: Ctx, file: string, alt: string) {
 }
 
 const logoFile = (c: SeedClient) => path.join(seedDir, 'logos', `${c.file}.png`)
-const coverFile = (cover: string) => path.join(seedDir, 'covers', `${cover}.jpg`)
+const coverFile = (cover: string) => path.join(seedDir, 'covers', cover)
 
 /**
  * Position keys for Payload's drag-and-drop order. Digits only and equal length, so they sort the
@@ -221,4 +221,16 @@ export async function updateV22(ctx: Ctx) {
 export async function useMobileGrid({ payload, req }: Ctx) {
   const content = await payload.findGlobal({ slug: 'page-content', depth: 0, req })
   if (content.worksMobileLayout === 'slider') await payload.updateGlobal({ slug: 'page-content', data: { worksMobileLayout: 'stack' }, req })
+}
+
+/** v2.7: the covers the user supplied as WebP for all 20 projects. Only the picture changes. */
+export async function updateV27(ctx: Ctx) {
+  const { payload, req } = ctx
+  for (const w of WORKS) {
+    const found = await payload.find({ collection: 'works', where: { name: { equals: w.name } }, limit: 1, depth: 0, req })
+    if (!found.docs[0]) continue
+    const thumbnail = await upload(ctx, coverFile(w.cover), `${w.name} website case study cover`)
+    if (!thumbnail) throw new Error(`Cover missing: ${w.cover}`)
+    await payload.update({ collection: 'works', id: found.docs[0].id, data: { thumbnail }, req })
+  }
 }
