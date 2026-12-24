@@ -16,6 +16,7 @@
 | v2.7 | 2026-12-24 | Selected work: all 20 covers replaced with the WebP files the user supplied (nine remade brighter, the rest the same pictures as WebP). Names, order and links unchanged; earlier covers stay in Media. | live |
 | v3.0 | 2026-12-24 | Admin rebuilt: a menu with the page's own sections in page order, a Home screen with an on/off switch per section, latest enquiries and the client list to copy, clearer lists and plain words, light and dark, also on phones. New in the admin: menu names, form choices, the header button. New enquiries can also be emailed to emon@dcastalia.com (connect Resend once in Email alerts). Google now gets the page's own address; the old one pointed to a page that does not exist. The public page looks the same. | live |
 | v3.1 | 2026-12-24 | Admin: the logos and covers in the lists use the page's small ready-made pictures, so a long list opens fast. | live |
+| v3.2 | 2026-12-24 | Contact form (both designs): an email field and a budget bar, as a range or one amount, in BDT or USD; what a visitor filled in stays when something needs correcting. Alerts arrive from "Client enquiry" with the name, need and budget in the subject. Reply by email and Reply on WhatsApp open a ready text that repeats the client's own enquiry; the text, the amounts on the bar and whether email is required can be changed in the admin. | live |
 
 ## Going back to a version
 

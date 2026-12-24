@@ -48,6 +48,8 @@ export function LinksCell({ rowData }: Cell) {
   )
 }
 
+export const TextCell = ({ cellData }: Cell) => (cellData ? <span>{String(cellData)}</span> : <span className="dre-none">Not given</span>)
+
 export function PhoneCell({ cellData }: Cell) {
   const phone = String(cellData || '')
   return phone ? <a className="dre-phone" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a> : <span className="dre-none">None</span>

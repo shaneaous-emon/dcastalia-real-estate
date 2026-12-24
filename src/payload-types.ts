@@ -257,6 +257,7 @@ export interface Lead {
   phone: string;
   email?: string | null;
   message?: string | null;
+  budget?: string | null;
   status?: ('new' | 'contacted' | 'proposal' | 'won' | 'closed') | null;
   /**
    * Only your team sees these.
@@ -445,6 +446,7 @@ export interface LeadsSelect<T extends boolean = true> {
   phone?: T;
   email?: T;
   message?: T;
+  budget?: T;
   status?: T;
   notes?: T;
   alert?: T;
@@ -694,6 +696,20 @@ export interface PageContent {
    * One choice per line.
    */
   formNeeds?: string | null;
+  /**
+   * Without it you can only answer by phone or WhatsApp.
+   */
+  emailRequired?: boolean | null;
+  showBudget?: boolean | null;
+  budgetLabel?: string | null;
+  /**
+   * One amount per line. The last one also means "or more".
+   */
+  budgetBdt?: string | null;
+  /**
+   * One amount per line. The last one also means "or more".
+   */
+  budgetUsd?: string | null;
   formButton?: string | null;
   formSuccess?: string | null;
   updatedAt?: string | null;
@@ -747,6 +763,14 @@ export interface EmailSetting {
    */
   recipients: string;
   fromName?: string | null;
+  /**
+   * What the client needs is added after it.
+   */
+  replySubject?: string | null;
+  /**
+   * Opens ready to send when you press Reply by email or Reply on WhatsApp. {name} becomes the client's name and {enquiry} becomes what they sent.
+   */
+  replyText?: string | null;
   fromAddress?: string | null;
   keySecret?: string | null;
   updatedAt?: string | null;
@@ -819,6 +843,11 @@ export interface PageContentSelect<T extends boolean = true> {
   contactTitle?: T;
   contactMenu?: T;
   formNeeds?: T;
+  emailRequired?: T;
+  showBudget?: T;
+  budgetLabel?: T;
+  budgetBdt?: T;
+  budgetUsd?: T;
   formButton?: T;
   formSuccess?: T;
   updatedAt?: T;
@@ -857,6 +886,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
 export interface EmailSettingsSelect<T extends boolean = true> {
   recipients?: T;
   fromName?: T;
+  replySubject?: T;
+  replyText?: T;
   fromAddress?: T;
   keySecret?: T;
   updatedAt?: T;

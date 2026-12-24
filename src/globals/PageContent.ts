@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 import { loggedIn } from '../lib/access'
 import { SERVICES_DEFAULT, WORK_SUBTITLE } from '../lib/servicesContent'
+import { amounts, BUDGET_BDT, BUDGET_USD } from '../lib/budget'
 import { FORM_NEEDS } from '../lib/sections'
 import { revalidateGlobal } from '../lib/revalidate'
 
@@ -17,6 +18,15 @@ const menuName = (name: string, defaultValue: string) => ({
   type: 'text' as const,
   defaultValue,
   admin: { description: 'Leave empty to take it out of the menu.' },
+})
+
+const bar = (name: string, label: string, defaultValue: string) => ({
+  name,
+  label,
+  type: 'textarea' as const,
+  defaultValue,
+  validate: (v: string | null | undefined) => (amounts(v).length > 2 ? true : 'Add at least three amounts, one per line'),
+  admin: { rows: 8, description: 'One amount per line. The last one also means "or more".', condition: (d: { showBudget?: boolean }) => d?.showBudget !== false },
 })
 
 const heading = (name: string, label: string, defaultValue: string) => ({
@@ -230,6 +240,10 @@ export const PageContent: GlobalConfig = {
               defaultValue: FORM_NEEDS,
               admin: { description: 'One choice per line.', rows: 9 },
             },
+            { name: 'emailRequired', label: 'Visitors must give an email address', type: 'checkbox', defaultValue: true, admin: { description: 'Without it you can only answer by phone or WhatsApp.' } },
+            { name: 'showBudget', label: 'Ask for a budget', type: 'checkbox', defaultValue: true },
+            { name: 'budgetLabel', label: 'Words above the budget bar', type: 'text', defaultValue: 'Your budget', admin: { condition: (d: { showBudget?: boolean }) => d?.showBudget !== false } },
+            { type: 'row', fields: [bar('budgetBdt', 'Amounts on the bar in taka', BUDGET_BDT), bar('budgetUsd', 'Amounts on the bar in dollars', BUDGET_USD)] },
             { name: 'formButton', label: 'Button', type: 'text', defaultValue: 'Send enquiry' },
             { name: 'formSuccess', label: 'Message after sending', type: 'text', defaultValue: 'Thanks. We will call you within one working day.' },
           ],

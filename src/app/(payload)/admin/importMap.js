@@ -8,6 +8,7 @@ import { WorksHead as WorksHead_c3c1dfdc6498b4a381efe39ef1a19da8 } from '@/compo
 import { ReviewsHead as ReviewsHead_c3c1dfdc6498b4a381efe39ef1a19da8 } from '@/components/admin/PageHead'
 import { LeadActions as LeadActions_fa4df62a1a6050e910bae0f898071da5 } from '@/components/admin/LeadActions'
 import { PhoneCell as PhoneCell_68a4d230a10102795b681afa70a55650 } from '@/components/admin/Cells'
+import { TextCell as TextCell_68a4d230a10102795b681afa70a55650 } from '@/components/admin/Cells'
 import { StatusCell as StatusCell_68a4d230a10102795b681afa70a55650 } from '@/components/admin/Cells'
 import { AlertCell as AlertCell_68a4d230a10102795b681afa70a55650 } from '@/components/admin/Cells'
 import { LeadsHead as LeadsHead_c3c1dfdc6498b4a381efe39ef1a19da8 } from '@/components/admin/PageHead'
@@ -41,6 +42,7 @@ export const importMap = {
   "@/components/admin/PageHead#ReviewsHead": ReviewsHead_c3c1dfdc6498b4a381efe39ef1a19da8,
   "@/components/admin/LeadActions#LeadActions": LeadActions_fa4df62a1a6050e910bae0f898071da5,
   "@/components/admin/Cells#PhoneCell": PhoneCell_68a4d230a10102795b681afa70a55650,
+  "@/components/admin/Cells#TextCell": TextCell_68a4d230a10102795b681afa70a55650,
   "@/components/admin/Cells#StatusCell": StatusCell_68a4d230a10102795b681afa70a55650,
   "@/components/admin/Cells#AlertCell": AlertCell_68a4d230a10102795b681afa70a55650,
   "@/components/admin/PageHead#LeadsHead": LeadsHead_c3c1dfdc6498b4a381efe39ef1a19da8,

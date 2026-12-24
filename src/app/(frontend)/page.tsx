@@ -8,9 +8,10 @@ import { Reviews } from '../../components/site/Reviews'
 import { Services } from '../../components/site/Services'
 import { SmoothScroll } from '../../components/site/SmoothScroll'
 import { Works } from '../../components/site/Works'
+import { formOptions } from '../../lib/budget'
 import { bestLink } from '../../lib/clientLinks'
 import { getPageData, img } from '../../lib/getData'
-import { lines, menuFrom } from '../../lib/sections'
+import { menuFrom } from '../../lib/sections'
 
 // Static page, rebuilt on demand whenever content is saved in the admin (see lib/revalidate.ts).
 export const revalidate = 3600
@@ -103,7 +104,7 @@ export default async function Page() {
         )}
         <Contact
           title={c.contactTitle || ''}
-          needs={lines(c.formNeeds)}
+          form={formOptions(c)}
           phone={s.phone}
           email={s.email}
           whatsapp={s.whatsapp}

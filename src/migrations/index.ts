@@ -10,6 +10,7 @@ import * as migration_20261223_140000_v2_2_mobile_grid from './20261223_140000_v
 import * as migration_20261223_175759_v2_4_hero_labels from './20261223_175759_v2_4_hero_labels';
 import * as migration_20261224_073000_v2_7_covers from './20261224_073000_v2_7_covers';
 import * as migration_20261224_120346_v3_0_admin_and_email from './20261224_120346_v3_0_admin_and_email';
+import * as migration_20261224_130954_v3_2_budget_and_reply from './20261224_130954_v3_2_budget_and_reply';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20261224_120346_v3_0_admin_and_email.up,
     down: migration_20261224_120346_v3_0_admin_and_email.down,
-    name: '20261224_120346_v3_0_admin_and_email'
+    name: '20261224_120346_v3_0_admin_and_email',
+  },
+  {
+    up: migration_20261224_130954_v3_2_budget_and_reply.up,
+    down: migration_20261224_130954_v3_2_budget_and_reply.down,
+    name: '20261224_130954_v3_2_budget_and_reply'
   },
 ];

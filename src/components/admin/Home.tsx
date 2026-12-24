@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import type { ServerProps } from 'payload'
 import { emailStatus } from '../../lib/mailer'
-import { waNumber } from '../../lib/phone'
-import { contentUrl, lines, SECTIONS, type SectionKey, sectionUrl } from '../../lib/sections'
+import { formOptions } from '../../lib/budget'
+import { replyLinks } from '../../lib/reply'
+import { contentUrl, SECTIONS, type SectionKey, sectionUrl } from '../../lib/sections'
 import { SectionSwitch } from './SectionSwitch'
 import { ShareList } from './ShareList'
 import { Status } from './Status'
@@ -12,7 +13,7 @@ const many = (n: number, one: string, more = `${one}s`) => `${n} ${n === 1 ? one
 
 export async function Home({ payload }: ServerProps) {
   const shown = { published: { equals: true } }
-  const [clients, strip, works, reviews, leads, content, email] = await Promise.all([
+  const [clients, strip, works, reviews, leads, content, email, template] = await Promise.all([
     payload.count({ collection: 'clients', where: shown }),
     payload.count({ collection: 'clients', where: { and: [shown, { inMarquee: { equals: true } }] } }),
     payload.count({ collection: 'works', where: shown }),
@@ -20,6 +21,7 @@ export async function Home({ payload }: ServerProps) {
     payload.find({ collection: 'leads', sort: '-createdAt', limit: 5, depth: 0 }),
     payload.findGlobal({ slug: 'page-content', depth: 0 }),
     emailStatus(payload),
+    payload.findGlobal({ slug: 'email-settings', depth: 0 }),
   ])
 
   const facts: Record<SectionKey, string> = {
@@ -29,7 +31,7 @@ export async function Home({ payload }: ServerProps) {
     services: many(content.serviceGroups?.length || 0, 'group'),
     clients: many(clients.totalDocs, 'client'),
     reviews: many(reviews.totalDocs, 'review'),
-    contact: `Form with ${many(lines(content.formNeeds).length, 'choice')}`,
+    contact: `Form with ${many(formOptions(content).needs.length, 'choice')}`,
   }
 
   return (
@@ -73,9 +75,9 @@ export async function Home({ payload }: ServerProps) {
                   <li key={l.id}>
                     <Link className="dre-enq__who" href={`/admin/collections/leads/${l.id}`} prefetch={false}>
                       <strong>{l.name}</strong>
-                      <span>{[l.message, when(l.createdAt)].filter(Boolean).join(', ')}</span>
+                      <span>{[l.message, l.budget, when(l.createdAt)].filter(Boolean).join(', ')}</span>
                     </Link>
-                    <a href={`https://wa.me/${waNumber(l.phone)}`} target="_blank" rel="noreferrer">WhatsApp<span className="dre-sr"> {l.name}</span></a>
+                    <a href={replyLinks(l, template).whatsapp} target="_blank" rel="noreferrer">WhatsApp<span className="dre-sr"> {l.name}</span></a>
                     <Status id={l.id} value={l.status} name={l.name} />
                   </li>
                 ))}

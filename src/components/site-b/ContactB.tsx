@@ -1,9 +1,10 @@
+import type { FormOptions } from '../../lib/budget'
 import { EnquiryForm } from '../site/EnquiryForm'
 import { Wordmark } from '../Wordmark'
 
-export function ContactB({ title, needs, phone, email, whatsapp, button, success, address, socials }: {
+export function ContactB({ title, form, phone, email, whatsapp, button, success, address, socials }: {
   title: string
-  needs: string[]
+  form: FormOptions
   phone?: string | null
   email?: string | null
   whatsapp?: string | null
@@ -23,7 +24,7 @@ export function ContactB({ title, needs, phone, email, whatsapp, button, success
             {email && <a href={`mailto:${email}`}>{email}</a>}
           </p>
         </div>
-        <div className="b-contact__form"><EnquiryForm needs={needs} whatsapp={whatsapp} button={button} success={success} /></div>
+        <div className="b-contact__form"><EnquiryForm options={form} whatsapp={whatsapp} button={button} success={success} /></div>
       </div>
       <footer className="b-wrap b-foot">
         <Wordmark />

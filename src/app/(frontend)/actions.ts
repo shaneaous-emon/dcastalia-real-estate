@@ -3,7 +3,8 @@ import config from '@payload-config'
 import { headers } from 'next/headers'
 import { after } from 'next/server'
 import { getPayload } from 'payload'
-import { alertEnquiry } from '../../lib/mailer'
+import { budgetFrom, formOptions } from '../../lib/budget'
+import { alertEnquiry, isEmail } from '../../lib/mailer'
 
 export type EnquiryState = { ok: boolean; error?: string; fields?: Record<string, string> }
 
@@ -19,7 +20,7 @@ function rateLimited(key: string) {
 
 export async function submitEnquiry(_prev: EnquiryState, form: FormData): Promise<EnquiryState> {
   const get = (k: string) => String(form.get(k) || '').trim().slice(0, 2000)
-  const fields = { name: get('name'), phone: get('phone'), company: get('company'), message: get('message') }
+  const fields = { name: get('name'), phone: get('phone'), email: get('email').slice(0, 200), company: get('company'), message: get('message') }
 
   // Honeypot and minimum fill time stop most bots without a captcha.
   if (get('website')) return { ok: true }
@@ -35,10 +36,13 @@ export async function submitEnquiry(_prev: EnquiryState, form: FormData): Promis
 
   try {
     const payload = await getPayload({ config })
+    const options = formOptions(await payload.findGlobal({ slug: 'page-content', depth: 0 }))
+    if (!fields.email && options.emailRequired) return { ok: false, error: 'Please add your email address so we can reply.', fields }
+    if (fields.email && !isEmail(fields.email)) return { ok: false, error: 'Please check your email address.', fields }
     const lead = await payload.create({
       collection: 'leads',
       overrideAccess: true,
-      data: { ...fields, source: 'Real estate landing page', status: 'new' },
+      data: { ...fields, email: fields.email || undefined, budget: budgetFrom(get, options), source: 'Real estate landing page', status: 'new' },
     })
     // The visitor gets the answer at once; the email goes out right after.
     after(() => alertEnquiry(payload, lead))

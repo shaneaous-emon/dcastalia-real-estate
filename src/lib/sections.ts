@@ -23,7 +23,7 @@ export const SECTIONS: Section[] = [
   { key: 'services', tab: 3, label: 'Services', about: 'Heading and the service groups', anchor: '/#services', toggle: 'showServices' },
   { key: 'clients', tab: 4, label: 'Clients', about: 'Heading, menu name and how many clients show first', anchor: '/#clients', toggle: 'showClients', list: { slug: 'clients', label: 'Client list' } },
   { key: 'reviews', tab: 5, label: 'Reviews', about: 'Heading, ratings, awards and the Clutch link', anchor: '/#reviews', toggle: 'showReviews', list: { slug: 'testimonials', label: 'Reviews' } },
-  { key: 'contact', tab: 6, label: 'Contact form', about: 'Heading, choices in the form and the message after sending', anchor: '/#contact' },
+  { key: 'contact', tab: 6, label: 'Contact form', about: 'Heading, choices, budget bar and the message after sending', anchor: '/#contact' },
 ]
 
 export const contentUrl = (key: SectionKey) => `/admin/globals/page-content?section=${key}`
@@ -48,5 +48,3 @@ export function menuFrom(c: MenuContent): MenuItem[] {
   ]
   return items.flatMap(([href, label, on]) => (on && label?.trim() ? [{ href, label: label.trim() }] : []))
 }
-
-export const lines = (v?: string | null) => (v || '').split('\n').map((x) => x.trim()).filter(Boolean)

@@ -6,9 +6,10 @@ import { HeroB } from '../../../components/site-b/HeroB'
 import { ReviewsB } from '../../../components/site-b/ReviewsB'
 import { ServicesB } from '../../../components/site-b/ServicesB'
 import { WorkB } from '../../../components/site-b/WorkB'
+import { formOptions } from '../../../lib/budget'
 import { bestLink } from '../../../lib/clientLinks'
 import { getPageData, img } from '../../../lib/getData'
-import { lines, menuFrom } from '../../../lib/sections'
+import { menuFrom } from '../../../lib/sections'
 import './b.css'
 
 // Design option B: the same admin content as `/`, shown a different way. Kept out of search
@@ -69,7 +70,7 @@ export default async function PageB() {
         )}
         <ContactB
           title={c.contactTitle || ''}
-          needs={lines(c.formNeeds)}
+          form={formOptions(c)}
           phone={s.phone}
           email={s.email}
           whatsapp={s.whatsapp}
